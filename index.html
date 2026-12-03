@@ -56,7 +56,7 @@ header .sub{color:#c7d4ff}
 .tabs button{color:#dbe4ff;border:0;border-radius:10px 10px 0 0;padding:12px 22px;display:flex;align-items:center;gap:8px}
 .tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
 .tabs svg{width:18px;height:18px}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:16px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;position:relative;overflow:hidden}
 .kpi small{color:var(--mute);font-size:12.5px;font-weight:600}
 .kpi b{display:block;font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin-top:2px;font-variant-numeric:tabular-nums}
@@ -90,6 +90,34 @@ header .sub{color:#c7d4ff}
 @media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){svg a circle{transition:none}}
+.wrap{position:relative}
+.field{font:15px Inter,sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:42px;width:100%;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.field.on{border-color:var(--acc);color:var(--acc);font-weight:600}
+.pop{position:absolute;top:calc(100% + 6px);left:0;z-index:6;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.18);padding:14px;width:min(320px,90vw);display:none;color:var(--ink);font-weight:400}
+.pop.open{display:block}
+.nav{display:flex;gap:6px;align-items:center;margin-bottom:10px}
+.nav select{min-width:0;flex:1;min-height:38px;padding:6px 8px}
+.nav button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:8px;width:38px;height:38px;cursor:pointer;font-size:16px;flex:none}
+.dow,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.dow span{font-size:11.5px;color:var(--mute);font-weight:600;padding:4px 0}
+.days button{border:0;background:none;color:var(--ink);height:38px;border-radius:8px;font:14px Inter,sans-serif;cursor:pointer}
+.days button:hover{background:var(--q1)}
+.days button.in{background:var(--q1);border-radius:0}
+.days button.edge{background:var(--acc);color:#fff;font-weight:700;border-radius:8px}
+.days button.has::after{content:"";display:block;width:4px;height:4px;border-radius:50%;background:var(--acc);margin:-2px auto 0}
+.days button.edge.has::after{background:#fff}
+.days span{height:38px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--mute)}
+.foot button{font:600 14px Inter,sans-serif;border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+.ok{background:var(--acc);color:#fff}.clr{background:none;color:var(--mute)}
+select:disabled{opacity:.45}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:13px;color:var(--mute)}
+.chips button{font:600 13px Inter,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:34px}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.kpi .sm{font-size:12.5px;color:var(--mute);font-weight:500}
+.tc .meta b{color:var(--ink);font-weight:600}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -108,27 +136,36 @@ header .sub{color:#c7d4ff}
 <label>Periodo<select id="f-per">
 <option value="all">Total fechas</option><option value="y">Año</option><option value="m">Mes</option><option value="q">Trimestre (Q)</option><option value="w">Semana del año</option></select></label>
 <label id="l-pv" hidden><span id="pv-lab">Semana</span><select id="f-pv"></select></label>
+<label>Fechas libres<div class="wrap"><button class="field" id="cal-f" type="button">Elegir fechas…</button>
+<div class="pop" id="pop" role="dialog" aria-label="Elegir rango de fechas">
+<div class="nav"><button id="cal-prev" type="button" aria-label="Mes anterior">‹</button><select id="cal-m"></select><select id="cal-y"></select><button id="cal-next" type="button" aria-label="Mes siguiente">›</button></div>
+<div class="dow"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+<div class="days" id="cal-d"></div>
+<div class="foot"><span id="cal-s">Elige el día de inicio</span><span><button class="clr" id="cal-clr" type="button">Borrar</button><button class="ok" id="cal-ok" type="button">Aplicar</button></span></div>
+</div></div></label>
 <label>Tipo de contenido<select id="f-ct"></select></label>
 <label>Campaña<select id="f-camp"></select></label>
-<label>Tipo de creatividad<select id="f-cre"></select></label>
-<label>Audience segment<select id="f-aud"></select></label>
 <button class="reset" id="reset">Limpiar filtros</button>
 </section>
 <section class="kpis" id="kpis"></section>
 <div class="grid">
 <section class="card">
 <div class="head"><h2 id="ttl"></h2><span id="cnt"></span></div>
+<div class="chips" id="chips" role="group" aria-label="Colorear puntos por"><span>Colorear por:</span><button data-m="div" aria-pressed="true">División</button><button data-m="ct">Tipo de contenido</button><button data-m="camp">Campaña</button><button data-m="cre">Tipo de creatividad</button><button data-m="aud">Audience segment</button></div>
 <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Matriz de cuadrantes"></svg><div class="tip" id="tip"></div><div class="empty" id="empty">No hay posteos con estos filtros.</div></div>
 <div class="legend" id="leg"></div>
 <p class="note" id="note"></p>
 </section>
 <aside class="card side">
 <div class="qs" id="qs"></div>
-<h3>Posteos por división <span style="font-weight:400">(parte oscura = Q1)</span></h3><div id="bydiv"></div>
-<h3 id="avg-h">Promedios</h3><div id="avg"></div>
+<h3 id="grp-h">Posteos por división</h3><div id="bygrp"></div>
+<h3>Promedios</h3><div id="avg"></div>
 </aside>
 </div>
-<section class="card top"><h2 id="top-h"></h2><div class="head"><p class="sub2">Usa el periodo de arriba; división y tipo de contenido se eligen aquí. Clic en una tarjeta para abrir el posteo.</p><div class="tf"><label>División<select id="t-div"></select></label><label>Tipo de contenido<select id="t-ct"></select></label><label>Cuadrante<select id="t-q"><option value="">Todos</option><option value="Q1">Q1 · alto y alto</option><option value="Q2">Q2</option><option value="Q3">Q3</option><option value="Q4">Q4</option></select></label></div></div><div class="tops" id="tops"></div></section>
+<section class="card top"><h2 id="top-h"></h2>
+<p class="sub2">Usa el periodo o las fechas libres de arriba; división, tipo de contenido, cuadrante y campaña se eligen aquí. Clic en una tarjeta para abrir el posteo.</p>
+<div class="tf"><label>División<select id="t-div"></select></label><label>Tipo de contenido<select id="t-ct"></select></label><label>Cuadrante<select id="t-q"></select></label><label>Campaña<select id="t-camp"></select></label></div>
+<div class="tops" id="tops"></div></section>
 </main>
 <script>
 {
@@ -139,17 +176,33 @@ header .sub{color:#c7d4ff}
 const AUTH={
   clientId:'222082719534-mluhfs2j05v0ld45e8db5fu7l4e3qvlb.apps.googleusercontent.com',               // ID de cliente OAuth de Google (…apps.googleusercontent.com)
   domain:'ganem.mx',           // dominio de correo aceptado; vacío = cualquier cuenta con acceso al Sheet
-  emails:['majo.rs2512@gmail.com'],                 // correos extra aceptados fuera del dominio (quedan visibles en el código público)
+  emails:['majo.rs2512@gmail.com'], // correos extra aceptados fuera del dominio (quedan visibles en el código público)
   sheetId:'1l9JDgii4teeg86vNsAzNafEbkixMF_1zQBsOhME6sxY', // SAMSUNG_CE_MENSUAL
   range:'Query_CE!A1:BH',
   from:'', to:''  // ventana de fechas opcional (AAAA-MM-DD); vacío = todas las fechas
 };
 const DATA_URL='data.json';
+const CFG={
+  IG:{name:'Instagram Feed',x:'reach',y:'er',xl:'Alcance',yl:'ER',xmax:20000,ymax:10,xmid:10000,ymid:5,yfmt:v=>v.toFixed(v%1?1:0)+'%',thrK:'er',thr:3.5,thrL:'ER'},
+  TT:{name:'TikTok',x:'views',y:'vtr',xl:'Views',yl:'VTR',xmax:6000,ymax:50,xmid:3000,ymid:25,yfmt:v=>v.toFixed(0)+'%',thrK:'vtr',thr:20,thrL:'VTR'}
+};
+const DIVS={'DA':'#22c55e','VD':'#a855f7','MNT':'#f97316','One CE':'#38bdf8','One Samsung':'#475569','Sin clasificar':'#94a3b8'};
+const CTS={'Local':'#1240e0','Global':'#22c55e','Regional':'#f97316'};
+const PAL=['#1240e0','#22c55e','#f97316','#a855f7','#06b6d4','#e11d48','#eab308','#14b8a6','#ec4899','#8b5e34'];
+const OTRAS='#b6bfcc';
+const MODES={div:'división',ct:'tipo de contenido',camp:'campaña',cre:'tipo de creatividad',aud:'audience segment'};
+const MESES=['','Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 const CAT_DIV={'Fridges':'DA','Washers':'DA','Stoves':'DA','Dishwasher':'DA','Vacuums':'DA','WindFree':'DA','One DA':'DA','Microwaves':'DA','Hoods':'DA','Screens':'VD','Sound devices':'VD','Displays':'MNT','One CE':'One CE','One Samsung':'One Samsung'};
 const FIX={'Enterteiment':'Entertainment','K-POP':'K-Pop'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=new Intl.NumberFormat('es-MX');
+const fd=s=>s.split('-').reverse().join('/');
+const pct=(n,d)=>d?Math.round(n/d*100):0;
+
 function parseSheet(v){
   const h=v[0].map(x=>String(x).trim()),C=k=>h.indexOf(k);
-  const ix={d:C('Date'),p:C('Platform'),cat:C('Categoría'),prod:C('Product'),fmt:C('Formato'),camp:C('Campaign'),link:C('Enlace permanente'),txt:C('Descripción'),reach:C('Reach'),views:C('Video Views'),ct:C('Content Type'),w:C('Week'),cre:C('Type of creativity'),aud:C('Audience segment'),vtr:C('Retention'),er:C('ER')};
+  const ix={d:C('Date'),p:C('Platform'),cat:C('Categoría'),prod:C('Product'),fmt:C('Formato'),camp:C('Campaign'),link:C('Enlace permanente'),txt:C('Descripción'),reach:C('Reach'),int:C('Total Interactions'),views:C('Video Views'),ct:C('Content Type'),w:C('Week'),cre:C('Type of creativity'),aud:C('Audience segment'),vtr:C('Retention'),er:C('ER')};
   const num=x=>{const n=parseFloat(String(x??'').replace(/[,%\s]/g,''));return isNaN(n)?null:n};
   const cl=x=>{x=String(x??'').trim();return FIX[x]||x||'Sin dato'};
   const out=[];
@@ -159,74 +212,84 @@ function parseSheet(v){
     const y=+m[3],mo=+m[1],dd=+m[2],iso=`${y}-${String(mo).padStart(2,'0')}-${String(dd).padStart(2,'0')}`;
     if(AUTH.from&&iso<AUTH.from||AUTH.to&&iso>AUTH.to)continue;
     const wk=parseInt(r[ix.w]),cat=String(r[ix.cat]||'').trim();
-    out.push({d:iso,y,m:mo,w:isNaN(wk)?0:wk,p:pl==='Instagram'?'IG':'TT',div:CAT_DIV[cat]||'Sin clasificar',cat:cat||'Sin dato',prod:String(r[ix.prod]||''),fmt:String(r[ix.fmt]||''),
-      camp:cl(r[ix.camp]),ct:cl(r[ix.ct]),cre:cl(r[ix.cre]),aud:cl(r[ix.aud]),link:String(r[ix.link]||'').trim(),txt:String(r[ix.txt]||'').replace(/\u200b/g,'').slice(0,140),
-      reach:num(r[ix.reach]),er:num(r[ix.er]),views:num(r[ix.views]),vtr:num(r[ix.vtr])});
+    out.push({d:iso,y,m:mo,w:isNaN(wk)?0:wk,p:pl==='Instagram'?'IG':'TT',div:CAT_DIV[cat]||'Sin clasificar',cat:cat||'Sin dato',prod:String(r[ix.prod]||''),fmt:String(r[ix.fmt]||'').trim(),
+      camp:cl(r[ix.camp]),ct:cl(r[ix.ct]),cre:cl(r[ix.cre]),aud:cl(r[ix.aud]),link:String(r[ix.link]||'').trim(),txt:String(r[ix.txt]||'').replace(/​/g,'').slice(0,140),
+      reach:num(r[ix.reach]),int:num(r[ix.int]),er:num(r[ix.er]),views:num(r[ix.views]),vtr:num(r[ix.vtr])});
   }
   return out;
 }
-const CFG={
-  IG:{name:'Instagram Feed',x:'reach',y:'er',xl:'Alcance',yl:'ER',xmax:20000,ymax:10,xmid:10000,ymid:5,yfmt:v=>v.toFixed(v%1?1:0)+'%'},
-  TT:{name:'TikTok',x:'views',y:'vtr',xl:'Views',yl:'VTR',xmax:6000,ymax:50,xmid:3000,ymid:25,yfmt:v=>v.toFixed(0)+'%'}
-};
-const DIVS={'DA':'#22c55e','VD':'#a855f7','MNT':'#f97316','One CE':'#38bdf8','One Samsung':'#475569','Sin clasificar':'#94a3b8'};
-const MESES=['','Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const nf=new Intl.NumberFormat('es-MX');
-let DATA=[],plat='IG',hidden=new Set();
-const F={div:'f-div',ct:'f-ct',camp:'f-camp',cre:'f-cre',aud:'f-aud'};
+// ¿Es video? TikTok siempre; en IG, reels y videos.
+const isVid=r=>r.p==='TT'||/^(reel|video)$/i.test(r.fmt||'');
 
-function opts(sel,vals,allLabel){const cur=sel.value;sel.innerHTML=`<option value="">${allLabel}</option>`+vals.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');if(vals.map(String).includes(cur))sel.value=cur}
+let DATA=[],plat='IG',mode='div',hidden=new Set(),cur=[],vis=[],colorOf=()=>OTRAS,groups=[];
+let rA=null,rB=null; // rango de fechas libres aplicado (ISO)
+
+function opts(sel,vals,allLabel){const c=sel.value;sel.innerHTML=`<option value="">${allLabel}</option>`+vals.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');if(vals.map(String).includes(c))sel.value=c}
 function uniq(rows,k){return [...new Set(rows.map(r=>r[k]))].sort((a,b)=>typeof a==='number'?b-a:String(a).localeCompare(b,'es'))}
+function base(){return DATA.filter(r=>r.p===plat)}
+// Tiempo: fechas libres si están activas; si no, el periodo.
+function byTime(rows){
+  if(rA)return rows.filter(r=>r.d>=rA&&r.d<=rB);
+  const per=$('f-per').value,pv=$('f-pv').value;
+  if(per==='y')return rows.filter(r=>String(r.y)===pv);
+  if(per==='q')return rows.filter(r=>String(r.y*10+Math.ceil(r.m/3))===pv);
+  if(per==='m')return rows.filter(r=>String(r.y*100+r.m)===pv);
+  if(per==='w')return rows.filter(r=>String(r.y*100+r.w)===pv);
+  return rows;
+}
+const eq=(id,k)=>r=>{const v=$(id).value;return !v||String(r[k])===v};
+function filtered(){return byTime(base()).filter(eq('f-div','div')).filter(eq('f-ct','ct')).filter(eq('f-camp','camp'))}
 
 function buildFilters(){
-  const rows=DATA.filter(r=>r.p===plat);
+  const rows=base();
   opts($('f-div'),Object.keys(DIVS).filter(d=>rows.some(r=>r.div===d)),'Todas');
   opts($('f-ct'),uniq(rows,'ct'),'Todos');
-  opts($('f-camp'),uniq(rows,'camp'),'Todas');
-  opts($('f-cre'),uniq(rows,'cre'),'Todos');
-  opts($('f-aud'),uniq(rows,'aud'),'Todos');
   opts($('t-div'),Object.keys(DIVS).filter(d=>rows.some(r=>r.div===d)),'Todas');
   opts($('t-ct'),uniq(rows,'ct'),'Todos');
-  {const c=CFG[plat],x=c.xl.toLowerCase(),y=c.yl,L={Q1:`alto ${x} · alto ${y}`,Q2:`bajo ${x} · alto ${y}`,Q3:`bajo ${x} · bajo ${y}`,Q4:`alto ${x} · bajo ${y}`};[...$('t-q').options].forEach(o=>{if(o.value)o.textContent=`${o.value} · ${L[o.value]}`})}
-  periodOpts();
+  const c=CFG[plat],x=c.xl.toLowerCase(),y=c.yl,qv=$('t-q').value;
+  $('t-q').innerHTML='<option value="">Todos</option>'+[['Q1',`alto ${x} · alto ${y}`],['Q2',`bajo ${x} · alto ${y}`],['Q3',`bajo ${x} · bajo ${y}`],['Q4',`alto ${x} · bajo ${y}`]].map(([k,l])=>`<option value="${k}">${k} · ${l}</option>`).join('');$('t-q').value=qv;
+  periodOpts();campOpts();
+}
+// Campañas que existen con los demás filtros puestos.
+function campOpts(){
+  opts($('f-camp'),uniq(byTime(base()).filter(eq('f-div','div')).filter(eq('f-ct','ct')),'camp'),'Todas');
+  opts($('t-camp'),uniq(byTime(base()).filter(eq('t-div','div')).filter(eq('t-ct','ct')),'camp'),'Todas');
 }
 function periodOpts(){
-  const per=$('f-per').value,l=$('l-pv'),s=$('f-pv');
-  l.hidden=per==='all';
-  const rows=base();
-  if(per==='w'){$('pv-lab').textContent='Semana';const ws=[...new Set(rows.map(r=>r.y*100+r.w))].sort((a,b)=>b-a);const cur=s.value;s.innerHTML=ws.map(k=>`<option value="${k}">Semana ${k%100} · ${Math.floor(k/100)}</option>`).join('');if(ws.map(String).includes(cur))s.value=cur}
-  if(per==='y'){$('pv-lab').textContent='Año';const ys=uniq(rows,'y');const cur=s.value;s.innerHTML=ys.map(y=>`<option value="${y}">${y}</option>`).join('');if(ys.map(String).includes(cur))s.value=cur}
-  if(per==='q'){$('pv-lab').textContent='Trimestre';const qs=[...new Set(rows.map(r=>r.y*10+Math.ceil(r.m/3)))].sort((a,b)=>b-a);const QM=['','ene–mar','abr–jun','jul–sep','oct–dic'];const cur=s.value;s.innerHTML=qs.map(k=>`<option value="${k}">Q${k%10} ${Math.floor(k/10)} (${QM[k%10]})</option>`).join('');if(qs.map(String).includes(cur))s.value=cur}
-  if(per==='m'){$('pv-lab').textContent='Mes';const ms=[...new Set(rows.map(r=>r.y*100+r.m))].sort((a,b)=>b-a);const cur=s.value;s.innerHTML=ms.map(k=>`<option value="${k}">${MESES[k%100]} ${Math.floor(k/100)}</option>`).join('');if(ms.map(String).includes(cur))s.value=cur}
-}
-function base(){return DATA.filter(r=>r.p===plat)}
-function filtered(){
-  let rows=base();
-  for(const [k,id] of Object.entries(F)){const v=$(id).value;if(v)rows=rows.filter(r=>String(r[k])===v)}
-  rows=byPeriod(rows);
-  return rows;
-}
-function byPeriod(rows){
-  const per=$('f-per').value,pv=$('f-pv').value;
-  if(per==='w')rows=rows.filter(r=>String(r.y*100+r.w)===pv);
-  if(per==='m')rows=rows.filter(r=>String(r.y*100+r.m)===pv);
-  if(per==='y')rows=rows.filter(r=>String(r.y)===pv);
-  if(per==='q')rows=rows.filter(r=>String(r.y*10+Math.ceil(r.m/3))===pv);
-  return rows;
+  const per=$('f-per').value,l=$('l-pv'),s=$('f-pv'),rows=base(),c0=s.value;
+  $('f-per').disabled=!!rA;l.hidden=per==='all'||!!rA;
+  let list=[];
+  if(per==='y'){$('pv-lab').textContent='Año';list=uniq(rows,'y').map(y=>[y,y])}
+  if(per==='q'){$('pv-lab').textContent='Trimestre';const QM=['','ene–mar','abr–jun','jul–sep','oct–dic'];list=[...new Set(rows.map(r=>r.y*10+Math.ceil(r.m/3)))].sort((a,b)=>b-a).map(k=>[k,`Q${k%10} ${Math.floor(k/10)} (${QM[k%10]})`])}
+  if(per==='m'){$('pv-lab').textContent='Mes';list=[...new Set(rows.map(r=>r.y*100+r.m))].sort((a,b)=>b-a).map(k=>[k,`${MESES[k%100]} ${Math.floor(k/100)}`])}
+  if(per==='w'){$('pv-lab').textContent='Semana';list=[...new Set(rows.map(r=>r.y*100+r.w))].sort((a,b)=>b-a).map(k=>[k,`Semana ${k%100} · ${Math.floor(k/100)}`])}
+  s.innerHTML=list.map(([v,t])=>`<option value="${v}">${esc(t)}</option>`).join('');
+  if(list.some(([v])=>String(v)===c0))s.value=c0;
 }
 function quad(r,c){const hx=r[c.x]>=c.xmid,hy=r[c.y]>=c.ymid;return hx&&hy?'Q1':!hx&&hy?'Q2':!hx&&!hy?'Q3':'Q4'}
+const QC={Q1:'#22c55e',Q2:'#38bdf8',Q3:'#94a3b8',Q4:'#f59e0b'};
 
-function quadCount(){const c=CFG[plat],q={Q1:0,Q2:0,Q3:0,Q4:0};cur.filter(r=>!hidden.has(r.div)).forEach(r=>q[quad(r,c)]++);return q}
-const svg=$('svg'),tip=$('tip');let cur=[];
+// Colores según el chip elegido: hasta 10 grupos con color; el resto, "Otras".
+function buildColors(rows){
+  const key=r=>r[mode];
+  if(mode==='div'){groups=Object.keys(DIVS).filter(d=>rows.some(r=>r.div===d)).map(d=>({k:d,c:DIVS[d]}));colorOf=r=>DIVS[r.div]||OTRAS;return}
+  const cnt=new Map();rows.forEach(r=>cnt.set(key(r),(cnt.get(key(r))||0)+1));
+  const order=[...cnt.entries()].sort((a,b)=>b[1]-a[1]).map(e=>e[0]);
+  const top=order.slice(0,10),map=new Map();
+  top.forEach((k,i)=>map.set(k,mode==='ct'&&CTS[k]?CTS[k]:PAL[i%PAL.length]));
+  groups=top.map(k=>({k,c:map.get(k)}));if(order.length>10)groups.push({k:'Otras',c:OTRAS});
+  colorOf=r=>map.get(key(r))||OTRAS;
+}
+const grpOf=r=>{if(mode==='div')return r.div;const g=groups.find(g=>g.k===r[mode]);return g?g.k:'Otras'};
+
+const svg=$('svg'),tip=$('tip');
 function draw(){
   const c=CFG[plat],W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
   const small=W<520,m={l:small?40:56,r:14,t:14,b:small?40:48};
   const iw=W-m.l-m.r,ih=H-m.t-m.b;
   const X=v=>m.l+Math.min(Math.max(v,0),c.xmax)/c.xmax*iw, Y=v=>m.t+ih-Math.min(Math.max(v,0),c.ymax)/c.ymax*ih;
   const xt=[0,c.xmid/2,c.xmid,c.xmid*1.5,c.xmax].filter((_,i)=>!small||i%2===0), yt=[0,c.ymid/2,c.ymid,c.ymid*1.5,c.ymax].filter((_,i)=>!small||i%2===0);
-  const qc=quadCount();const QC={Q1:'#22c55e',Q2:'#38bdf8',Q3:'#94a3b8',Q4:'#f59e0b'};
+  const qc={Q1:0,Q2:0,Q3:0,Q4:0};vis.forEach(r=>qc[quad(r,c)]++);
   const qr=(k,x0,y0,x1,y1)=>`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="${QC[k]}" fill-opacity=".07"/>`;
   let s=`<defs><filter id="sh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-opacity=".25"/></filter></defs>`+qr('Q2',m.l,m.t,X(c.xmid),Y(c.ymid))+qr('Q1',X(c.xmid),m.t,m.l+iw,Y(c.ymid))+qr('Q3',m.l,Y(c.ymid),X(c.xmid),m.t+ih)+qr('Q4',X(c.xmid),Y(c.ymid),m.l+iw,m.t+ih);
   s+=xt.map(v=>`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--line)"/><text x="${X(v)}" y="${m.t+ih+18}" text-anchor="middle" font-size="12" fill="var(--mute)">${nf.format(v)}</text>`).join('');
@@ -235,75 +298,117 @@ function draw(){
   const ql=(t,x,y,a)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${small?13:16}" font-weight="700" fill="${QC[t]}">${t}<tspan font-weight="500" fill="var(--mute)" font-size="12"> · ${qc[t]} posts</tspan></text>`;
   s+=ql('Q2',m.l+10,m.t+22,'start')+ql('Q1',m.l+iw-10,m.t+22,'end')+ql('Q3',m.l+10,m.t+ih-10,'start')+ql('Q4',m.l+iw-10,m.t+ih-10,'end');
   s+=`<text x="${m.l+iw}" y="${H-6}" text-anchor="end" font-size="12" font-weight="600" fill="var(--ink)">${c.xl.toUpperCase()} →</text><text transform="translate(13 ${m.t+ih/2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">${c.yl} →</text>`;
-  s+=cur.filter(r=>!hidden.has(r.div)).map((r,i)=>{const out=r[c.x]>c.xmax||r[c.y]>c.ymax;
-    return `<a href="${esc(r.link)}" target="_blank" rel="noopener" data-i="${cur.indexOf(r)}"><circle cx="${X(r[c.x])}" cy="${Y(r[c.y])}" r="${small?5:6.5}" filter="url(#sh)" fill="${DIVS[r.div]||'#94a3b8'}" fill-opacity=".9" stroke="${out?'var(--ink)':'var(--card)'}" stroke-width="${out?1.5:1}"/></a>`}).join('');
+  s+=vis.map(r=>{const out=r[c.x]>c.xmax||r[c.y]>c.ymax;
+    return `<a href="${esc(r.link)}" target="_blank" rel="noopener" data-i="${cur.indexOf(r)}"><circle cx="${X(r[c.x])}" cy="${Y(r[c.y])}" r="${small?5:6.5}" filter="url(#sh)" fill="${colorOf(r)}" fill-opacity=".9" stroke="${out?'var(--ink)':'var(--card)'}" stroke-width="${out?1.5:1}"/></a>`}).join('');
   svg.innerHTML=s;
 }
 const ro=new ResizeObserver(draw);ro.observe(svg);
-
+const vtrTxt=r=>isVid(r)&&r.vtr!=null?r.vtr.toFixed(2)+'%':'no aplica';
 svg.addEventListener('mousemove',e=>{const a=e.target.closest('a');if(!a){tip.style.display='none';return}
-  const r=cur[+a.dataset.i],c=CFG[plat],fig=$('fig').getBoundingClientRect();
-  tip.innerHTML=`<b>${esc(r.d.split('-').reverse().join('/'))} · ${esc(r.div)}</b><br>${esc(r.camp)}<br>${c.xl}: ${nf.format(r[c.x])} · ${c.yl}: ${r[c.y].toFixed(2)}%<br>${esc(r.ct)} · ${esc(r.cre)} · ${esc(r.aud)}<br><span style="opacity:.75">${esc(r.txt.slice(0,90))}…</span><br><i>Clic para abrir el post</i>`;
-  tip.style.display='block';let x=e.clientX-fig.left+12,y=e.clientY-fig.top+12;if(x+260>fig.width)x-=284;if(y+150>fig.height)y-=170;tip.style.left=x+'px';tip.style.top=y+'px'});
+  const r=cur[+a.dataset.i],c=CFG[plat],fig=$('fig').getBoundingClientRect();if(!r)return;
+  tip.innerHTML=`<b>${esc(fd(r.d))} · ${esc(r.div)} · ${esc(r.fmt)}</b><br>${c.xl}: ${nf.format(r[c.x])} · ${c.yl}: ${r[c.y].toFixed(2)}%<br>Interacciones: ${r.int!=null?nf.format(r.int):'—'} · VTR: ${vtrTxt(r)}${plat==='TT'?` · ER: ${r.er!=null?r.er.toFixed(2)+'%':'—'}`:''}<br>Campaña: ${esc(r.camp)}<br>Creatividad: ${esc(r.cre)} · Audiencia: ${esc(r.aud)}<br>${esc(r.ct)}<br><span style="opacity:.75">${esc(r.txt.slice(0,90))}…</span><br><i>Clic para abrir el post</i>`;
+  tip.style.display='block';let x=e.clientX-fig.left+12,y=e.clientY-fig.top+12;if(x+260>fig.width)x-=284;if(y+200>fig.height)y-=220;tip.style.left=Math.max(0,x)+'px';tip.style.top=Math.max(0,y)+'px'});
 svg.addEventListener('mouseleave',()=>tip.style.display='none');
 
+const avg=(rows,k)=>{const v=rows.filter(r=>r[k]!=null);return v.length?v.reduce((a,r)=>a+r[k],0)/v.length:0};
 function render(){
-  const c=CFG[plat];cur=filtered();const vis=cur.filter(r=>!hidden.has(r.div));
+  const c=CFG[plat];cur=filtered();buildColors(cur);vis=cur.filter(r=>!hidden.has(grpOf(r)));
   $('ttl').textContent=`${c.name} · ${c.xl} vs ${c.yl}`;
-  $('cnt').textContent=`${vis.length} posteos`;
+  $('cnt').textContent=`${vis.length} posteos`+(rA?` · ${fd(rA)} – ${fd(rB)}`:'');
   $('empty').style.display=vis.length?'none':'flex';
-  const avg=k=>vis.length?vis.reduce((a,r)=>a+r[k],0)/vis.length:0;
+  const vids=vis.filter(r=>isVid(r)&&r.vtr!=null),aInt=avg(vis,'int'),nAbove=vis.filter(r=>r[c.thrK]!=null&&r[c.thrK]>c.thr).length,nIntUp=vis.filter(r=>r.int!=null&&r.int>aInt).length;
+  // Overview
+  const k=[['Posteos',nf.format(vis.length),'',null],[`${c.xl} promedio`,nf.format(Math.round(avg(vis,c.x))),'',Math.min(100,avg(vis,c.x)/c.xmax*100)],
+    [`${c.yl} promedio`,avg(vis,c.y).toFixed(2)+'%','',Math.min(100,avg(vis,c.y)/c.ymax*100)],
+    [`Arriba de ${c.thr}% de ${c.thrL}`,nf.format(nAbove),`${pct(nAbove,vis.length)}% de los posteos`,pct(nAbove,vis.length)],
+    ['Interacciones promedio por post',nf.format(Math.round(aInt)),'',null],
+    plat==='IG'?['VTR promedio (videos)',vids.length?avg(vids,'vtr').toFixed(2)+'%':'—',`${vids.length} videos`,null]:['ER promedio',avg(vis,'er').toFixed(2)+'%','',null]];
+  $('kpis').innerHTML=k.map(([l,v,sm,b])=>`<div class="kpi"><small>${esc(l)}</small><b>${v}</b>${sm?`<span class="sm">${esc(sm)}</span>`:''}${b==null?'':`<div class="bar"><i style="width:${b}%"></i></div>`}</div>`).join('');
+  // Cuadrantes
   const q={Q1:0,Q2:0,Q3:0,Q4:0};vis.forEach(r=>q[quad(r,c)]++);
   const desc={Q1:`Alto ${c.xl.toLowerCase()} · alto ${c.yl}`,Q2:`Bajo ${c.xl.toLowerCase()} · alto ${c.yl}`,Q3:`Bajo ${c.xl.toLowerCase()} · bajo ${c.yl}`,Q4:`Alto ${c.xl.toLowerCase()} · bajo ${c.yl}`};
-  const QC={Q1:'#22c55e',Q2:'#38bdf8',Q3:'#94a3b8',Q4:'#f59e0b'};
-  $('qs').innerHTML=['Q2','Q1','Q3','Q4'].map(k=>`<div class="q ${k.toLowerCase()}" style="--qc:${QC[k]}"><small>${k}</small><b>${q[k]}</b><small>${vis.length?Math.round(q[k]/vis.length*100):0}% · ${desc[k]}</small></div>`).join('');
-  const divs=Object.keys(DIVS).filter(d=>cur.some(r=>r.div===d));
-  $('leg').innerHTML=divs.map(d=>`<button data-d="${esc(d)}" class="${hidden.has(d)?'off':''}" aria-pressed="${!hidden.has(d)}"><span class="dot" style="background:${DIVS[d]}"></span>${esc(d)}</button>`).join('');
-  const mx=Math.max(1,...divs.map(d=>vis.filter(r=>r.div===d).length));
-  $('bydiv').innerHTML=divs.map(d=>{const n=vis.filter(r=>r.div===d).length,n1=vis.filter(r=>r.div===d&&quad(r,c)==='Q1').length;return `<div class="dv"><div class="top"><span><span class="dot" style="background:${DIVS[d]}"></span> ${esc(d)}</span><span><b>${n}</b> · ${n1} en Q1</span></div><div class="track" style="width:${Math.max(4,n/mx*100)}%"><i style="width:${n?n1/n*100:0}%;background:${DIVS[d]}"></i><i style="flex:1;background:${DIVS[d]};opacity:.35"></i></div></div>`}).join('');
-  const pq1=vis.length?Math.round(q.Q1/vis.length*100):0,ax=avg(c.x),ay=avg(c.y);
-  $('kpis').innerHTML=[['Posteos',nf.format(vis.length),null],['En Q1 (alto y alto)',pq1+'%',pq1],[`${c.xl} promedio`,nf.format(Math.round(ax)),Math.min(100,ax/c.xmax*100)],[`${c.yl} promedio`,ay.toFixed(2)+'%',Math.min(100,ay/c.ymax*100)]].map(([l,v,b])=>`<div class="kpi"><small>${l}</small><b>${v}</b>${b==null?'':`<div class="bar"><i style="width:${b}%"></i></div>`}</div>`).join('');
-  $('avg').innerHTML=`<div class="row"><span>${c.xl}</span><span>${nf.format(Math.round(avg(c.x)))}</span></div><div class="row"><span>${c.yl}</span><span>${avg(c.y).toFixed(2)}%</span></div>`;
+  $('qs').innerHTML=['Q2','Q1','Q3','Q4'].map(k=>`<div class="q ${k.toLowerCase()}" style="--qc:${QC[k]}"><small>${k}</small><b>${q[k]}</b><small>${pct(q[k],vis.length)}% · ${desc[k]}</small></div>`).join('');
+  // Leyenda y barras por grupo (según el chip)
+  $('leg').innerHTML=groups.map(g=>`<button data-d="${esc(g.k)}" class="${hidden.has(g.k)?'off':''}" aria-pressed="${!hidden.has(g.k)}"><span class="dot" style="background:${g.c}"></span>${esc(g.k)}</button>`).join('');
+  $('grp-h').textContent=`Posteos por ${MODES[mode]} (parte oscura = Q1)`;
+  const gc=g=>vis.filter(r=>grpOf(r)===g.k),mx=Math.max(1,...groups.map(g=>gc(g).length));
+  $('bygrp').innerHTML=groups.map(g=>{const rs=gc(g),n=rs.length,n1=rs.filter(r=>quad(r,c)==='Q1').length;return `<div class="dv"><div class="top"><span><span class="dot" style="background:${g.c}"></span> ${esc(g.k)}</span><span><b>${n}</b> · ${n1} en Q1</span></div><div class="track" style="width:${Math.max(4,n/mx*100)}%"><i style="width:${n?n1/n*100:0}%;background:${g.c}"></i><i style="flex:1;background:${g.c};opacity:.35"></i></div></div>`}).join('');
+  // Promedios
+  const rows=[[c.xl,nf.format(Math.round(avg(vis,c.x)))],[c.yl,avg(vis,c.y).toFixed(2)+'%'],['VTR promedio (videos)',vids.length?avg(vids,'vtr').toFixed(2)+'%':'—'],['Interacciones promedio',nf.format(Math.round(aInt))],['Posteos sobre ese promedio',`${nIntUp} · ${pct(nIntUp,vis.length)}%`]];
+  $('avg').innerHTML=rows.map(([a,b])=>`<div class="row"><span>${esc(a)}</span><span>${b}</span></div>`).join('');
   const out=vis.filter(r=>r[c.x]>c.xmax||r[c.y]>c.ymax).length;
-  $('note').textContent=`Cortes fijos: ${c.xl} ${nf.format(c.xmid)} · ${c.yl} ${c.ymid}%. ${out?out+' puntos fuera de rango se muestran pegados al borde (con contorno). ':''}Clic en un punto para abrir el posteo; clic en la leyenda para ocultar una división.`;
-  renderTop(c);
-  draw();
+  $('note').textContent=`Cortes fijos: ${c.xl} ${nf.format(c.xmid)} · ${c.yl} ${c.ymid}%. ${out?out+' puntos fuera de rango se muestran pegados al borde (con contorno). ':''}Clic en un punto para abrir el posteo; clic en la leyenda para ocultar un grupo.`;
+  renderTop(c);draw();
 }
-function embedUrl(r){
-  let m;
+function embedUrl(r){let m;
   if(r.p==='IG'&&(m=r.link.match(/instagram\.com\/(?:p|reel|tv)\/([^/?#]+)/)))return `https://www.instagram.com/p/${m[1]}/embed/`;
   if(r.p==='TT'&&(m=r.link.match(/\/video\/(\d+)/)))return `https://www.tiktok.com/embed/v2/${m[1]}`;
-  return '';
-}
+  return ''}
 let topKey='';
 function renderTop(c){
-  let vis=byPeriod(base());const td=$('t-div').value,tt=$('t-ct').value;if(td)vis=vis.filter(r=>r.div===td);if(tt)vis=vis.filter(r=>r.ct===tt);const tq=$('t-q').value;if(tq)vis=vis.filter(r=>quad(r,c)===tq);
   $('top-h').textContent=plat==='IG'?'Top 3 posteos por ER · Instagram Feed':'Top 3 posteos por VTR · TikTok';
-  const t=[...vis].sort((a,b)=>b[c.y]-a[c.y]).slice(0,3);
+  const tq=$('t-q').value;
+  const t=byTime(base()).filter(eq('t-div','div')).filter(eq('t-ct','ct')).filter(eq('t-camp','camp')).filter(r=>!tq||quad(r,c)===tq).sort((a,b)=>b[c.y]-a[c.y]).slice(0,3);
   const key=plat+t.map(r=>r.link).join('|');if(key===topKey)return;topKey=key;
   if(!t.length){$('tops').innerHTML='<p class="sub2">No hay posteos con estos filtros.</p>';return}
   const eh=plat==='IG'?'460px':'580px';
   $('tops').innerHTML=t.map((r,i)=>{const u=embedUrl(r);return `<article class="tc" style="--eh:${eh}">
     <div class="emb"><span class="rk">${i+1}</span>${u?`<iframe src="${esc(u)}" loading="lazy" scrolling="no" title="Posteo ${i+1}"></iframe>`:''}</div>
     <div class="info"><div class="big">${r[c.y].toFixed(2)}% <small>${c.yl}</small></div>
-    <div class="meta">${c.xl}: ${nf.format(r[c.x])} · ${esc(r.d.split('-').reverse().join('/'))}</div>
-    <span class="chip"><span class="dot" style="background:${DIVS[r.div]||'#94a3b8'}"></span>${esc(r.div)}</span><span class="chip">${esc(r.ct)}</span><span class="chip">${esc(r.camp)}</span>
+    <div class="meta">${c.xl}: <b>${nf.format(r[c.x])}</b> · Interacciones: <b>${r.int!=null?nf.format(r.int):'—'}</b></div>
+    <div class="meta">${plat==='IG'?`VTR: <b>${vtrTxt(r)}</b>`:`ER: <b>${r.er!=null?r.er.toFixed(2)+'%':'—'}</b>`} · ${esc(fd(r.d))}</div>
+    <span class="chip"><span class="dot" style="background:${DIVS[r.div]||OTRAS}"></span>${esc(r.div)}</span><span class="chip">${esc(r.ct)}</span><span class="chip">${esc(r.camp)}</span>
     <span class="open">Ver posteo ↗</span></div>
     <a class="cover" href="${esc(r.link)}" target="_blank" rel="noopener" aria-label="Abrir posteo ${i+1}"></a></article>`}).join('');
 }
-['t-div','t-ct','t-q'].forEach(id=>$(id).addEventListener('change',()=>renderTop(CFG[plat])));
+
+// ===== Calendario de fechas libres =====
+let cy=2026,cm=0,ca=null,cb=null;
+const iso=(y,m,d)=>`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+function calInit(){
+  const ys=uniq(base(),'y');if(!ys.length)return;
+  $('cal-y').innerHTML=ys.map(y=>`<option>${y}</option>`).join('');
+  $('cal-m').innerHTML=MESES.slice(1).map((m,i)=>`<option value="${i}">${m}</option>`).join('');
+  const last=base().reduce((a,r)=>r.d>a?r.d:a,'');cy=+last.slice(0,4);cm=+last.slice(5,7)-1;
+}
+function calDraw(){
+  $('cal-m').value=cm;$('cal-y').value=cy;
+  const days=new Set(base().map(r=>r.d));
+  const off=(new Date(cy,cm,1).getDay()+6)%7,n=new Date(cy,cm+1,0).getDate();
+  let h='<span></span>'.repeat(off);
+  for(let d=1;d<=n;d++){const k=iso(cy,cm,d);
+    const cls=[(k===ca||k===cb)?'edge':'',ca&&cb&&k>ca&&k<cb?'in':'',days.has(k)?'has':''].join(' ');
+    h+=`<button type="button" class="${cls}" data-k="${k}">${d}</button>`}
+  $('cal-d').innerHTML=h;
+  $('cal-s').textContent=!ca?'Elige el día de inicio':!cb?`Desde ${fd(ca)} · elige el día final`:`${fd(ca)} – ${fd(cb)}`;
+}
+$('cal-d').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const k=t.dataset.k;
+  if(!ca||cb){ca=k;cb=null}else if(k<ca){cb=ca;ca=k}else cb=k;calDraw()});
+$('cal-prev').onclick=()=>{cm--;if(cm<0){cm=11;cy--}calDraw()};
+$('cal-next').onclick=()=>{cm++;if(cm>11){cm=0;cy++}calDraw()};
+$('cal-m').onchange=e=>{cm=+e.target.value;calDraw()};$('cal-y').onchange=e=>{cy=+e.target.value;calDraw()};
+$('cal-f').onclick=()=>{ca=rA;cb=rB;$('pop').classList.toggle('open');calDraw()};
+function setRange(a,b){rA=a;rB=b;$('cal-f').textContent=a?`${fd(a)} – ${fd(b)}`:'Elegir fechas…';$('cal-f').classList.toggle('on',!!a);periodOpts();campOpts();render()}
+$('cal-ok').onclick=()=>{if(ca)setRange(ca,cb||ca);$('pop').classList.remove('open')};
+$('cal-clr').onclick=()=>{ca=cb=null;setRange(null,null);calDraw()};
+document.addEventListener('click',e=>{if(!e.target.closest('.wrap'))$('pop').classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('pop').classList.remove('open')});
+
+// ===== Eventos =====
 $('leg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset.d;hidden.has(d)?hidden.delete(d):hidden.add(d);render()});
-document.querySelectorAll('.filters select').forEach(s=>s.addEventListener('change',()=>{if(s.id==='f-per')periodOpts();render()}));
-$('reset').addEventListener('click',()=>{document.querySelectorAll('.filters select').forEach(s=>s.selectedIndex=0);hidden.clear();periodOpts();render()});
-document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{plat=b.dataset.p;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));try{location.hash=plat==='IG'?'instagram':'tiktok'}catch(e){}buildFilters();render()}));
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;hidden.clear();document.querySelectorAll('#chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+document.querySelectorAll('.filters select').forEach(s=>s.addEventListener('change',()=>{if(s.id==='f-per')periodOpts();if(s.id!=='f-camp')campOpts();render()}));
+['t-div','t-ct','t-q','t-camp'].forEach(id=>$(id).addEventListener('change',()=>{if(id!=='t-camp'&&id!=='t-q')campOpts();renderTop(CFG[plat])}));
+$('reset').addEventListener('click',()=>{document.querySelectorAll('.filters select').forEach(s=>s.selectedIndex=0);hidden.clear();rA=rB=ca=cb=null;$('cal-f').textContent='Elegir fechas…';$('cal-f').classList.remove('on');periodOpts();campOpts();render()});
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{plat=b.dataset.p;hidden.clear();document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));try{location.hash=plat==='IG'?'instagram':'tiktok'}catch(e){}buildFilters();calInit();render()}));
 
 function start(d){
   DATA=d.filter(r=>r.d&&r[CFG[r.p]?.x]!=null&&r[CFG[r.p]?.y]!=null);
   if(!DATA.length){$('sub').textContent='No hay posteos de IG o TikTok en el rango configurado.';return}
-  const ds=DATA.map(r=>r.d).sort(),f=s=>s.split('-').reverse().join('/');
-  $('sub').textContent=`Fuente: SAMSUNG_CE_MENSUAL · Query_CE${AUTH.clientId?' (en vivo)':''} · ${f(ds[0])} a ${f(ds[ds.length-1])} · ${DATA.length} posteos`;
+  const ds=DATA.map(r=>r.d).sort();
+  $('sub').textContent=`Fuente: SAMSUNG_CE_MENSUAL · Query_CE${AUTH.clientId?' (en vivo)':''} · ${fd(ds[0])} a ${fd(ds[ds.length-1])} · ${DATA.length} posteos`;
   if(location.hash==='#tiktok'){plat='TT';$('tab-TT').setAttribute('aria-selected','true');$('tab-IG').setAttribute('aria-selected','false')}
-  buildFilters();render();
+  buildFilters();calInit();render();
 }
 const gate=$('gate'),gerr=$('gerr');let tokenClient=null;
 async function loadLive(token){
