@@ -42,6 +42,9 @@ main{padding:12px clamp(12px,2vw,28px) 32px}
 .menu label{display:flex;gap:8px;align-items:center;font-size:12.5px;padding:6px 8px;border-radius:6px;cursor:pointer;color:var(--ink)}
 .menu label:hover{background:var(--sky)}
 .menu input{accent-color:var(--blue);width:15px;height:15px;flex:none}
+.menu .mi{display:block;width:100%;text-align:left;border:0;background:none;font:12.5px Poppins,sans-serif;padding:6px 8px;border-radius:6px;cursor:pointer;color:var(--ink)}
+.menu .mi:hover{background:var(--sky)}.menu .mi.sel{font-weight:600;color:var(--blue);background:var(--sky)}
+.ddb:disabled{opacity:.45;cursor:default}
 .menu .mclr{display:block;width:100%;text-align:left;border:0;background:none;color:var(--blue);font:600 12px Poppins,sans-serif;padding:6px 8px;cursor:pointer;border-bottom:1px solid var(--line);margin-bottom:4px}
 .reset{font:600 12.5px Poppins,sans-serif;border:0;background:none;color:var(--blue);cursor:pointer;margin-left:auto;padding:6px 8px}
 /* Calendario */
@@ -164,8 +167,8 @@ svg a{cursor:pointer}svg a circle{transition:r .15s}svg a:hover circle{r:9}
 <section class="filters" aria-label="Filtros">
 <span class="ft">Filtros</span>
 <div class="dd" id="ms-div"></div>
-<select class="sel" id="f-per" aria-label="Periodo"><option value="all">Periodo: Total</option><option value="y">Periodo: Año</option><option value="m">Periodo: Mes</option><option value="q">Periodo: Trimestre (Q)</option><option value="w">Periodo: Semana</option></select>
-<select class="sel" id="f-pv" aria-label="Valor del periodo" hidden></select>
+<select id="f-per" style="display:none"><option value="all">Total</option><option value="y">Año</option><option value="m">Mes</option><option value="q">Trimestre (Q)</option><option value="w">Semana</option></select><div class="dd" id="ss-per"></div>
+<select id="f-pv" style="display:none"></select><div class="dd" id="ss-pv"></div>
 <div class="wrap"><button class="field" id="cal-f" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="cal-t">Fechas libres</span></button>
 <div class="pop" id="pop" role="dialog" aria-label="Elegir rango de fechas">
 <div class="nav"><button id="cal-prev" type="button" aria-label="Mes anterior">‹</button><select id="cal-m"></select><select id="cal-y"></select><button id="cal-next" type="button" aria-label="Mes siguiente">›</button></div>
@@ -267,6 +270,16 @@ function msMake(id,label,allTxt,onChange){const el=$(id);el.innerHTML='<button t
 function msFill(id,vals){const st=MS[id];vals=vals.map(String);st.vals=vals;for(const v of [...st.sel])if(!vals.includes(v))st.sel.delete(v);
   $(id).querySelector('.menu').innerHTML=`<button type="button" class="mclr">Ver ${esc(st.allTxt.toLowerCase())}</button>`+vals.map(v=>`<label><input type="checkbox" value="${esc(v)}"${st.sel.has(v)?' checked':''}>${esc(v)}</label>`).join('');msLabel(id)}
 function msLabel(id){const st=MS[id],b=$(id).querySelector('.ddb'),n=st.sel.size;b.innerHTML=`${esc(st.label)}: <b>${n===0?esc(st.allTxt):n===1?esc([...st.sel][0]):n+' opciones'}</b>`;b.classList.toggle('on',n>0)}
+const SS=[];
+function ssMake(selId,ddId,labelFn){const el=$(ddId);el.innerHTML='<button type="button" class="ddb"></button><div class="menu"></div>';const b=el.firstChild,m=el.lastChild;
+  b.addEventListener('click',e=>{e.stopPropagation();if(b.disabled)return;closeMenus(m);$('pop').classList.remove('open');m.classList.toggle('open')});
+  m.addEventListener('click',e=>{e.stopPropagation();const it=e.target.closest('[data-v]');if(!it)return;const s=$(selId);s.value=it.dataset.v;m.classList.remove('open');s.dispatchEvent(new Event('change'));ssAll()});
+  SS.push([selId,ddId,labelFn])}
+function ssSync(selId,ddId,labelFn){const s=$(selId),el=$(ddId),b=el.firstChild,m=el.lastChild;
+  el.hidden=selId==='f-pv'&&($('f-per').value==='all'||!!rA);b.disabled=s.disabled;const o=s.options[s.selectedIndex];
+  b.innerHTML=`${esc(labelFn())}: <b>${esc(o?o.text:'')}</b>`;b.classList.toggle('on',selId==='f-per'&&s.value!=='all'&&!s.disabled);
+  m.innerHTML=[...s.options].map(op=>`<button type="button" class="mi${op.value===s.value?' sel':''}" data-v="${esc(op.value)}">${esc(op.text)}</button>`).join('')}
+function ssAll(){SS.forEach(a=>ssSync(...a))}
 const inSet=(id,k)=>r=>{const s=MS[id].sel;return !s.size||s.has(String(r[k]))};
 function opts(sel,vals,allLabel){const c=sel.value;sel.innerHTML=`<option value="">${allLabel}</option>`+vals.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');if(vals.map(String).includes(c))sel.value=c}
 function uniq(rows,k){return [...new Set(rows.map(r=>r[k]))].sort((a,b)=>typeof a==='number'?b-a:String(a).localeCompare(b,'es'))}
@@ -306,6 +319,7 @@ function periodOpts(){
   if(per==='w'){list=[...new Set(rows.map(r=>r.y*100+r.w))].sort((a,b)=>b-a).map(k=>[k,`Semana ${k%100} · ${Math.floor(k/100)}`])}
   s.innerHTML=list.map(([v,t])=>`<option value="${v}">${esc(t)}</option>`).join('');
   if(list.some(([v])=>String(v)===c0))s.value=c0;
+  ssAll();
 }
 function quad(r,c){const hx=r[c.x]>=c.xmid,hy=r[c.y]>=c.ymid;return hx&&hy?'Q1':!hx&&hy?'Q2':!hx&&!hy?'Q3':'Q4'}
 const QC={Q1:'#22c55e',Q2:'#38bdf8',Q3:'#94a3b8',Q4:'#f59e0b'};
@@ -441,6 +455,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('pop').classList.
 // ===== Eventos =====
 $('leg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset.d;hidden.has(d)?hidden.delete(d):hidden.add(d);render()});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;hidden.clear();document.querySelectorAll('#chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+ssMake('f-per','ss-per',()=>'Periodo');
+ssMake('f-pv','ss-pv',()=>({y:'Año',m:'Mes',q:'Trimestre',w:'Semana'})[$('f-per').value]||'');
 $('f-per').addEventListener('change',()=>{periodOpts();campOpts();render()});
 $('f-pv').addEventListener('change',()=>{campOpts();render()});
 msMake('ms-div','División','Todas',()=>{campOpts();render()});
