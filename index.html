@@ -89,7 +89,7 @@ header .sub{color:#c7d4ff}
 <section class="filters" aria-label="Filtros">
 <label>División<select id="f-div"></select></label>
 <label>Periodo<select id="f-per">
-<option value="all">Total fechas</option><option value="w">Semana del año</option><option value="m">Mes</option><option value="m2">Últimos 2 meses</option><option value="m3">Últimos 3 meses</option></select></label>
+<option value="all">Total fechas</option><option value="m">Mes</option><option value="q">Trimestre (Q)</option><option value="w">Semana del año</option></select></label>
 <label id="l-pv" hidden><span id="pv-lab">Semana</span><select id="f-pv"></select></label>
 <label>Tipo de contenido<select id="f-ct"></select></label>
 <label>Campaña<select id="f-camp"></select></label>
@@ -173,9 +173,10 @@ function buildFilters(){
 }
 function periodOpts(){
   const per=$('f-per').value,l=$('l-pv'),s=$('f-pv');
-  l.hidden=!(per==='w'||per==='m');
+  l.hidden=per==='all';
   const rows=base();
   if(per==='w'){$('pv-lab').textContent='Semana';const ws=[...new Set(rows.map(r=>r.y*100+r.w))].sort((a,b)=>b-a);const cur=s.value;s.innerHTML=ws.map(k=>`<option value="${k}">Semana ${k%100} · ${Math.floor(k/100)}</option>`).join('');if(ws.map(String).includes(cur))s.value=cur}
+  if(per==='q'){$('pv-lab').textContent='Trimestre';const qs=[...new Set(rows.map(r=>r.y*10+Math.ceil(r.m/3)))].sort((a,b)=>b-a);const QM=['','ene–mar','abr–jun','jul–sep','oct–dic'];const cur=s.value;s.innerHTML=qs.map(k=>`<option value="${k}">Q${k%10} ${Math.floor(k/10)} (${QM[k%10]})</option>`).join('');if(qs.map(String).includes(cur))s.value=cur}
   if(per==='m'){$('pv-lab').textContent='Mes';const ms=[...new Set(rows.map(r=>r.y*100+r.m))].sort((a,b)=>b-a);const cur=s.value;s.innerHTML=ms.map(k=>`<option value="${k}">${MESES[k%100]} ${Math.floor(k/100)}</option>`).join('');if(ms.map(String).includes(cur))s.value=cur}
 }
 function base(){return DATA.filter(r=>r.p===plat)}
@@ -185,10 +186,7 @@ function filtered(){
   const per=$('f-per').value,pv=$('f-pv').value;
   if(per==='w')rows=rows.filter(r=>String(r.y*100+r.w)===pv);
   if(per==='m')rows=rows.filter(r=>String(r.y*100+r.m)===pv);
-  if(per==='m2'||per==='m3'){
-    const all=base();if(all.length){const last=all.reduce((a,r)=>r.d>a?r.d:a,'');const ly=+last.slice(0,4),lm=+last.slice(5,7);const n=per==='m2'?2:3;
-    const start=(ly*12+lm-1)-(n-1);rows=rows.filter(r=>(r.y*12+r.m-1)>=start)}
-  }
+  if(per==='q')rows=rows.filter(r=>String(r.y*10+Math.ceil(r.m/3))===pv);
   return rows;
 }
 function quad(r,c){const hx=r[c.x]>=c.xmid,hy=r[c.y]>=c.ymid;return hx&&hy?'Q1':!hx&&hy?'Q2':!hx&&!hy?'Q3':'Q4'}
