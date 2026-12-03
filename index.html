@@ -373,9 +373,10 @@ function render(){
   $('qs').innerHTML=['Q2','Q1','Q3','Q4'].map(k=>`<div class="q" style="--qb:${QB[k]};--qt:${QT[k]}"><small class="k">${k}</small><b>${q[k]}</b><small>${pct(q[k],vis.length)}% · ${desc[k]}</small></div>`).join('');
   // Leyenda y barras por grupo (según el chip)
   $('leg').innerHTML=groups.map(g=>`<button data-d="${esc(g.k)}" class="${hidden.has(g.k)?'off':''}" aria-pressed="${!hidden.has(g.k)}"><span class="dot" style="background:${g.c}"></span>${esc(g.k)}</button>`).join('');
-  $('grp-h').innerHTML=`Posteos por ${esc(MODES[mode])} · % en <span style="color:${QT.Q1}">Q1</span> y <span style="color:${QT.Q4}">Q4</span>`;
+  const Q2nd=plat==='TT'?'Q2':'Q4';
+  $('grp-h').innerHTML=`Posteos por ${esc(MODES[mode])} · % en <span style="color:${QT.Q1}">Q1</span> y <span style="color:${QT[Q2nd]}">${Q2nd}</span>`;
   const gc=g=>vis.filter(r=>grpOf(r)===g.k),mx=Math.max(1,...groups.map(g=>gc(g).length));
-  $('bygrp').innerHTML=groups.map(g=>{const rs=gc(g),n=rs.length,p1=pct(rs.filter(r=>quad(r,c)==='Q1').length,n),p4=pct(rs.filter(r=>quad(r,c)==='Q4').length,n);return `<div class="dv"><div class="t"><span><span class="dot" style="background:${g.c}"></span> ${esc(g.k)}</span><span><b style="color:${QT.Q1}">Q1 ${p1}%</b> · <b style="color:${QT.Q4}">Q4 ${p4}%</b></span></div><div class="track"><i style="width:${p1}%;background:${QC.Q1}"></i><i style="width:${p4}%;background:${QC.Q4}"></i><i style="flex:1;background:${g.c};opacity:.3"></i></div></div>`}).join('');
+  $('bygrp').innerHTML=groups.map(g=>{const rs=gc(g),n=rs.length,p1=pct(rs.filter(r=>quad(r,c)==='Q1').length,n),p4=pct(rs.filter(r=>quad(r,c)===Q2nd).length,n);return `<div class="dv"><div class="t"><span><span class="dot" style="background:${g.c}"></span> ${esc(g.k)}</span><span><b style="color:${QT.Q1}">Q1 ${p1}%</b> · <b style="color:${QT[Q2nd]}">${Q2nd} ${p4}%</b></span></div><div class="track"><i style="width:${p1}%;background:${QC.Q1}"></i><i style="width:${p4}%;background:${QC[Q2nd]}"></i><i style="flex:1;background:${g.c};opacity:.3"></i></div></div>`}).join('');
   // Promedios
   const rows=[[c.xl,nf.format(Math.round(avg(vis,c.x)))],[c.yl,avg(vis,c.y).toFixed(2)+'%'],['VTR promedio (videos)',vids.length?avg(vids,'vtr').toFixed(2)+'%':'—'],['Interacciones promedio',nf.format(Math.round(aInt))],['Posteos sobre ese promedio',`${nIntUp} · ${pct(nIntUp,vis.length)}%`]];
   $('avg').innerHTML=rows.map(([a,b])=>`<div class="row"><span>${esc(a)}</span><span>${b}</span></div>`).join('');
