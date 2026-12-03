@@ -91,6 +91,7 @@ header .sub{color:#c7d4ff}
 @media(max-width:900px){.grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){svg a circle{transition:none}}
 .wrap{position:relative}
+.lbl{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--mute)}
 .field{font:15px Inter,sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:42px;width:100%;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .field.on{border-color:var(--acc);color:var(--acc);font-weight:600}
 .pop{position:absolute;top:calc(100% + 6px);left:0;z-index:6;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.18);padding:14px;width:min(320px,90vw);display:none;color:var(--ink);font-weight:400}
@@ -136,13 +137,13 @@ select:disabled{opacity:.45}
 <label>Periodo<select id="f-per">
 <option value="all">Total fechas</option><option value="y">Año</option><option value="m">Mes</option><option value="q">Trimestre (Q)</option><option value="w">Semana del año</option></select></label>
 <label id="l-pv" hidden><span id="pv-lab">Semana</span><select id="f-pv"></select></label>
-<label>Fechas libres<div class="wrap"><button class="field" id="cal-f" type="button">Elegir fechas…</button>
+<div class="lbl"><span>Fechas libres</span><div class="wrap"><button class="field" id="cal-f" type="button">Elegir fechas…</button>
 <div class="pop" id="pop" role="dialog" aria-label="Elegir rango de fechas">
 <div class="nav"><button id="cal-prev" type="button" aria-label="Mes anterior">‹</button><select id="cal-m"></select><select id="cal-y"></select><button id="cal-next" type="button" aria-label="Mes siguiente">›</button></div>
 <div class="dow"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
 <div class="days" id="cal-d"></div>
 <div class="foot"><span id="cal-s">Elige el día de inicio</span><span><button class="clr" id="cal-clr" type="button">Borrar</button><button class="ok" id="cal-ok" type="button">Aplicar</button></span></div>
-</div></div></label>
+</div></div></div>
 <label>Tipo de contenido<select id="f-ct"></select></label>
 <label>Campaña<select id="f-camp"></select></label>
 <button class="reset" id="reset">Limpiar filtros</button>
@@ -387,11 +388,12 @@ $('cal-d').addEventListener('click',e=>{const t=e.target.closest('button');if(!t
 $('cal-prev').onclick=()=>{cm--;if(cm<0){cm=11;cy--}calDraw()};
 $('cal-next').onclick=()=>{cm++;if(cm>11){cm=0;cy++}calDraw()};
 $('cal-m').onchange=e=>{cm=+e.target.value;calDraw()};$('cal-y').onchange=e=>{cy=+e.target.value;calDraw()};
-$('cal-f').onclick=()=>{ca=rA;cb=rB;$('pop').classList.toggle('open');calDraw()};
+$('pop').addEventListener('click',e=>e.stopPropagation());
+$('cal-f').onclick=e=>{e.stopPropagation();ca=rA;cb=rB;$('pop').classList.toggle('open');calDraw()};
 function setRange(a,b){rA=a;rB=b;$('cal-f').textContent=a?`${fd(a)} – ${fd(b)}`:'Elegir fechas…';$('cal-f').classList.toggle('on',!!a);periodOpts();campOpts();render()}
 $('cal-ok').onclick=()=>{if(ca)setRange(ca,cb||ca);$('pop').classList.remove('open')};
 $('cal-clr').onclick=()=>{ca=cb=null;setRange(null,null);calDraw()};
-document.addEventListener('click',e=>{if(!e.target.closest('.wrap'))$('pop').classList.remove('open')});
+document.addEventListener('click',()=>$('pop').classList.remove('open'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('pop').classList.remove('open')});
 
 // ===== Eventos =====
