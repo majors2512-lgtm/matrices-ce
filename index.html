@@ -70,6 +70,21 @@ header .sub{color:#c7d4ff}
 .gbtn{font:600 15px Inter,sans-serif;min-height:44px;padding:10px 20px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;gap:10px;align-items:center}
 .gerr{color:#dc2626!important;margin-top:12px!important;font-size:14px}
 .user{font-size:13px;color:#dbe4ff;float:right;margin-top:6px}.user button{background:none;border:0;color:#fff;text-decoration:underline;cursor:pointer;font:13px Inter,sans-serif}
+.top{margin-top:16px}.top h2{font-size:17px;margin:0 0 2px}.top .sub2{color:var(--mute);font-size:13.5px;margin:0 0 14px}
+.tops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tc{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.tc:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(15,23,42,.12)}
+.tc .emb{position:relative;height:var(--eh);background:var(--line);overflow:hidden}
+.tc iframe{border:0;width:100%;height:100%;display:block}
+.tc .rk{position:absolute;top:10px;left:10px;z-index:2;background:var(--acc);color:#fff;font-weight:700;border-radius:999px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.tc .info{padding:12px 14px}
+.tc .big{font-size:26px;font-weight:700;line-height:1.1}.tc .big small{font-size:13px;color:var(--mute);font-weight:500}
+.tc .meta{color:var(--mute);font-size:13px;margin-top:4px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:2px 8px;margin:6px 4px 0 0;color:var(--ink)}
+.tc>a.cover{position:absolute;inset:0;z-index:3}
+.tc .open{font-size:13px;font-weight:600;color:var(--acc);margin-top:8px;display:block}
+@media(max-width:900px){.tops{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.tc{transition:none}}
 @media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){svg a circle{transition:none}}
@@ -89,7 +104,7 @@ header .sub{color:#c7d4ff}
 <section class="filters" aria-label="Filtros">
 <label>División<select id="f-div"></select></label>
 <label>Periodo<select id="f-per">
-<option value="all">Total fechas</option><option value="m">Mes</option><option value="q">Trimestre (Q)</option><option value="w">Semana del año</option></select></label>
+<option value="all">Total fechas</option><option value="y">Año</option><option value="m">Mes</option><option value="q">Trimestre (Q)</option><option value="w">Semana del año</option></select></label>
 <label id="l-pv" hidden><span id="pv-lab">Semana</span><select id="f-pv"></select></label>
 <label>Tipo de contenido<select id="f-ct"></select></label>
 <label>Campaña<select id="f-camp"></select></label>
@@ -111,6 +126,7 @@ header .sub{color:#c7d4ff}
 <h3 id="avg-h">Promedios</h3><div id="avg"></div>
 </aside>
 </div>
+<section class="card top"><h2 id="top-h"></h2><p class="sub2">Respeta todos los filtros de arriba (división, periodo, tipo de contenido, campaña, creatividad y audience). Clic en una tarjeta para abrir el posteo.</p><div class="tops" id="tops"></div></section>
 </main>
 <script>
 {
@@ -176,6 +192,7 @@ function periodOpts(){
   l.hidden=per==='all';
   const rows=base();
   if(per==='w'){$('pv-lab').textContent='Semana';const ws=[...new Set(rows.map(r=>r.y*100+r.w))].sort((a,b)=>b-a);const cur=s.value;s.innerHTML=ws.map(k=>`<option value="${k}">Semana ${k%100} · ${Math.floor(k/100)}</option>`).join('');if(ws.map(String).includes(cur))s.value=cur}
+  if(per==='y'){$('pv-lab').textContent='Año';const ys=uniq(rows,'y');const cur=s.value;s.innerHTML=ys.map(y=>`<option value="${y}">${y}</option>`).join('');if(ys.map(String).includes(cur))s.value=cur}
   if(per==='q'){$('pv-lab').textContent='Trimestre';const qs=[...new Set(rows.map(r=>r.y*10+Math.ceil(r.m/3)))].sort((a,b)=>b-a);const QM=['','ene–mar','abr–jun','jul–sep','oct–dic'];const cur=s.value;s.innerHTML=qs.map(k=>`<option value="${k}">Q${k%10} ${Math.floor(k/10)} (${QM[k%10]})</option>`).join('');if(qs.map(String).includes(cur))s.value=cur}
   if(per==='m'){$('pv-lab').textContent='Mes';const ms=[...new Set(rows.map(r=>r.y*100+r.m))].sort((a,b)=>b-a);const cur=s.value;s.innerHTML=ms.map(k=>`<option value="${k}">${MESES[k%100]} ${Math.floor(k/100)}</option>`).join('');if(ms.map(String).includes(cur))s.value=cur}
 }
@@ -186,6 +203,7 @@ function filtered(){
   const per=$('f-per').value,pv=$('f-pv').value;
   if(per==='w')rows=rows.filter(r=>String(r.y*100+r.w)===pv);
   if(per==='m')rows=rows.filter(r=>String(r.y*100+r.m)===pv);
+  if(per==='y')rows=rows.filter(r=>String(r.y)===pv);
   if(per==='q')rows=rows.filter(r=>String(r.y*10+Math.ceil(r.m/3))===pv);
   return rows;
 }
@@ -239,7 +257,29 @@ function render(){
   $('avg').innerHTML=`<div class="row"><span>${c.xl}</span><span>${nf.format(Math.round(avg(c.x)))}</span></div><div class="row"><span>${c.yl}</span><span>${avg(c.y).toFixed(2)}%</span></div>`;
   const out=vis.filter(r=>r[c.x]>c.xmax||r[c.y]>c.ymax).length;
   $('note').textContent=`Cortes fijos: ${c.xl} ${nf.format(c.xmid)} · ${c.yl} ${c.ymid}%. ${out?out+' puntos fuera de rango se muestran pegados al borde (con contorno). ':''}Clic en un punto para abrir el posteo; clic en la leyenda para ocultar una división.`;
+  renderTop(vis,c);
   draw();
+}
+function embedUrl(r){
+  let m;
+  if(r.p==='IG'&&(m=r.link.match(/instagram\.com\/(?:p|reel|tv)\/([^/?#]+)/)))return `https://www.instagram.com/p/${m[1]}/embed/`;
+  if(r.p==='TT'&&(m=r.link.match(/\/video\/(\d+)/)))return `https://www.tiktok.com/embed/v2/${m[1]}`;
+  return '';
+}
+let topKey='';
+function renderTop(vis,c){
+  $('top-h').textContent=plat==='IG'?'Top 3 posteos por ER · Instagram Feed':'Top 3 posteos por VTR · TikTok';
+  const t=[...vis].sort((a,b)=>b[c.y]-a[c.y]).slice(0,3);
+  const key=plat+t.map(r=>r.link).join('|');if(key===topKey)return;topKey=key;
+  if(!t.length){$('tops').innerHTML='<p class="sub2">No hay posteos con estos filtros.</p>';return}
+  const eh=plat==='IG'?'460px':'580px';
+  $('tops').innerHTML=t.map((r,i)=>{const u=embedUrl(r);return `<article class="tc" style="--eh:${eh}">
+    <div class="emb"><span class="rk">${i+1}</span>${u?`<iframe src="${esc(u)}" loading="lazy" scrolling="no" title="Posteo ${i+1}"></iframe>`:''}</div>
+    <div class="info"><div class="big">${r[c.y].toFixed(2)}% <small>${c.yl}</small></div>
+    <div class="meta">${c.xl}: ${nf.format(r[c.x])} · ${esc(r.d.split('-').reverse().join('/'))}</div>
+    <span class="chip"><span class="dot" style="background:${DIVS[r.div]||'#94a3b8'}"></span>${esc(r.div)}</span><span class="chip">${esc(r.ct)}</span><span class="chip">${esc(r.camp)}</span>
+    <span class="open">Ver posteo ↗</span></div>
+    <a class="cover" href="${esc(r.link)}" target="_blank" rel="noopener" aria-label="Abrir posteo ${i+1}"></a></article>`}).join('');
 }
 $('leg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset.d;hidden.has(d)?hidden.delete(d):hidden.add(d);render()});
 document.querySelectorAll('.filters select').forEach(s=>s.addEventListener('change',()=>{if(s.id==='f-per')periodOpts();render()}));
