@@ -71,6 +71,7 @@ header .sub{color:#c7d4ff}
 .gerr{color:#dc2626!important;margin-top:12px!important;font-size:14px}
 .user{font-size:13px;color:#dbe4ff;float:right;margin-top:6px}.user button{background:none;border:0;color:#fff;text-decoration:underline;cursor:pointer;font:13px Inter,sans-serif}
 .top{margin-top:16px}.top h2{font-size:17px;margin:0 0 2px}.top .sub2{color:var(--mute);font-size:13.5px;margin:0 0 14px}
+.tf{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.tf label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--mute);min-width:170px}
 .tops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .tc{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
 .tc:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(15,23,42,.12)}
@@ -83,7 +84,8 @@ header .sub{color:#c7d4ff}
 .chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:2px 8px;margin:6px 4px 0 0;color:var(--ink)}
 .tc>a.cover{position:absolute;inset:0;z-index:3}
 .tc .open{font-size:13px;font-weight:600;color:var(--acc);margin-top:8px;display:block}
-@media(max-width:900px){.tops{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.tf{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.tf label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--mute);min-width:170px}
+.tops{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.tc{transition:none}}
 @media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.grid{grid-template-columns:1fr}}
@@ -126,7 +128,7 @@ header .sub{color:#c7d4ff}
 <h3 id="avg-h">Promedios</h3><div id="avg"></div>
 </aside>
 </div>
-<section class="card top"><h2 id="top-h"></h2><p class="sub2">Respeta todos los filtros de arriba (división, periodo, tipo de contenido, campaña, creatividad y audience). Clic en una tarjeta para abrir el posteo.</p><div class="tops" id="tops"></div></section>
+<section class="card top"><h2 id="top-h"></h2><div class="head"><p class="sub2">Usa el periodo de arriba; división y tipo de contenido se eligen aquí. Clic en una tarjeta para abrir el posteo.</p><div class="tf"><label>División<select id="t-div"></select></label><label>Tipo de contenido<select id="t-ct"></select></label></div></div><div class="tops" id="tops"></div></section>
 </main>
 <script>
 {
@@ -185,6 +187,8 @@ function buildFilters(){
   opts($('f-camp'),uniq(rows,'camp'),'Todas');
   opts($('f-cre'),uniq(rows,'cre'),'Todos');
   opts($('f-aud'),uniq(rows,'aud'),'Todos');
+  opts($('t-div'),Object.keys(DIVS).filter(d=>rows.some(r=>r.div===d)),'Todas');
+  opts($('t-ct'),uniq(rows,'ct'),'Todos');
   periodOpts();
 }
 function periodOpts(){
@@ -200,6 +204,10 @@ function base(){return DATA.filter(r=>r.p===plat)}
 function filtered(){
   let rows=base();
   for(const [k,id] of Object.entries(F)){const v=$(id).value;if(v)rows=rows.filter(r=>String(r[k])===v)}
+  rows=byPeriod(rows);
+  return rows;
+}
+function byPeriod(rows){
   const per=$('f-per').value,pv=$('f-pv').value;
   if(per==='w')rows=rows.filter(r=>String(r.y*100+r.w)===pv);
   if(per==='m')rows=rows.filter(r=>String(r.y*100+r.m)===pv);
@@ -257,7 +265,7 @@ function render(){
   $('avg').innerHTML=`<div class="row"><span>${c.xl}</span><span>${nf.format(Math.round(avg(c.x)))}</span></div><div class="row"><span>${c.yl}</span><span>${avg(c.y).toFixed(2)}%</span></div>`;
   const out=vis.filter(r=>r[c.x]>c.xmax||r[c.y]>c.ymax).length;
   $('note').textContent=`Cortes fijos: ${c.xl} ${nf.format(c.xmid)} · ${c.yl} ${c.ymid}%. ${out?out+' puntos fuera de rango se muestran pegados al borde (con contorno). ':''}Clic en un punto para abrir el posteo; clic en la leyenda para ocultar una división.`;
-  renderTop(vis,c);
+  renderTop(c);
   draw();
 }
 function embedUrl(r){
@@ -267,7 +275,8 @@ function embedUrl(r){
   return '';
 }
 let topKey='';
-function renderTop(vis,c){
+function renderTop(c){
+  let vis=byPeriod(base());const td=$('t-div').value,tt=$('t-ct').value;if(td)vis=vis.filter(r=>r.div===td);if(tt)vis=vis.filter(r=>r.ct===tt);
   $('top-h').textContent=plat==='IG'?'Top 3 posteos por ER · Instagram Feed':'Top 3 posteos por VTR · TikTok';
   const t=[...vis].sort((a,b)=>b[c.y]-a[c.y]).slice(0,3);
   const key=plat+t.map(r=>r.link).join('|');if(key===topKey)return;topKey=key;
@@ -281,6 +290,7 @@ function renderTop(vis,c){
     <span class="open">Ver posteo ↗</span></div>
     <a class="cover" href="${esc(r.link)}" target="_blank" rel="noopener" aria-label="Abrir posteo ${i+1}"></a></article>`}).join('');
 }
+['t-div','t-ct'].forEach(id=>$(id).addEventListener('change',()=>renderTop(CFG[plat])));
 $('leg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset.d;hidden.has(d)?hidden.delete(d):hidden.add(d);render()});
 document.querySelectorAll('.filters select').forEach(s=>s.addEventListener('change',()=>{if(s.id==='f-per')periodOpts();render()}));
 $('reset').addEventListener('click',()=>{document.querySelectorAll('.filters select').forEach(s=>s.selectedIndex=0);hidden.clear();periodOpts();render()});
