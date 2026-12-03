@@ -91,6 +91,9 @@ header .sub{color:#c7d4ff}
 @media(max-width:900px){.grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){svg a circle{transition:none}}
 .wrap{position:relative}
+.qchips{display:flex;gap:6px;flex-wrap:wrap}.qchips button{font:600 14px Inter,sans-serif;min-height:42px;min-width:52px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:6px;padding:0 12px}
+.qchips button i{width:10px;height:10px;border-radius:50%;background:var(--qc)}
+.qchips button[aria-pressed=true]{border-color:var(--qc);background:color-mix(in srgb,var(--qc) 16%,var(--card))}
 .lbl{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--mute)}
 .field{font:15px Inter,sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:42px;width:100%;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .field.on{border-color:var(--acc);color:var(--acc);font-weight:600}
@@ -165,7 +168,7 @@ select:disabled{opacity:.45}
 </div>
 <section class="card top"><h2 id="top-h"></h2>
 <p class="sub2">Usa el periodo o las fechas libres de arriba; división, tipo de contenido, cuadrante y campaña se eligen aquí. Clic en una tarjeta para abrir el posteo.</p>
-<div class="tf"><label>División<select id="t-div"></select></label><label>Tipo de contenido<select id="t-ct"></select></label><label>Cuadrante<select id="t-q"></select></label><label>Campaña<select id="t-camp"></select></label></div>
+<div class="tf"><label>División<select id="t-div"></select></label><label>Tipo de contenido<select id="t-ct"></select></label><div class="lbl"><span>Cuadrante (puedes elegir varios)</span><div class="qchips" id="t-q" role="group" aria-label="Cuadrantes"></div></div><label>Campaña<select id="t-camp"></select></label></div>
 <div class="tops" id="tops"></div></section>
 </main>
 <script>
@@ -247,8 +250,8 @@ function buildFilters(){
   opts($('f-ct'),uniq(rows,'ct'),'Todos');
   opts($('t-div'),Object.keys(DIVS).filter(d=>rows.some(r=>r.div===d)),'Todas');
   opts($('t-ct'),uniq(rows,'ct'),'Todos');
-  const c=CFG[plat],x=c.xl.toLowerCase(),y=c.yl,qv=$('t-q').value;
-  $('t-q').innerHTML='<option value="">Todos</option>'+[['Q1',`alto ${x} · alto ${y}`],['Q2',`bajo ${x} · alto ${y}`],['Q3',`bajo ${x} · bajo ${y}`],['Q4',`alto ${x} · bajo ${y}`]].map(([k,l])=>`<option value="${k}">${k} · ${l}</option>`).join('');$('t-q').value=qv;
+  const c=CFG[plat],x=c.xl.toLowerCase(),y=c.yl;
+  $('t-q').innerHTML=[['Q1',`alto ${x} · alto ${y}`],['Q2',`bajo ${x} · alto ${y}`],['Q3',`bajo ${x} · bajo ${y}`],['Q4',`alto ${x} · bajo ${y}`]].map(([k,l])=>`<button type="button" data-q="${k}" aria-pressed="${tqs.has(k)}" title="${k} · ${l}" style="--qc:${QC[k]}"><i></i>${k}</button>`).join('');
   periodOpts();campOpts();
 }
 // Campañas que existen con los demás filtros puestos.
@@ -345,11 +348,10 @@ function embedUrl(r){let m;
   if(r.p==='IG'&&(m=r.link.match(/instagram\.com\/(?:p|reel|tv)\/([^/?#]+)/)))return `https://www.instagram.com/p/${m[1]}/embed/`;
   if(r.p==='TT'&&(m=r.link.match(/\/video\/(\d+)/)))return `https://www.tiktok.com/embed/v2/${m[1]}`;
   return ''}
-let topKey='';
+let topKey='';const tqs=new Set();
 function renderTop(c){
   $('top-h').textContent=plat==='IG'?'Top 3 posteos por ER · Instagram Feed':'Top 3 posteos por VTR · TikTok';
-  const tq=$('t-q').value;
-  const t=byTime(base()).filter(eq('t-div','div')).filter(eq('t-ct','ct')).filter(eq('t-camp','camp')).filter(r=>!tq||quad(r,c)===tq).sort((a,b)=>b[c.y]-a[c.y]).slice(0,3);
+  const t=byTime(base()).filter(eq('t-div','div')).filter(eq('t-ct','ct')).filter(eq('t-camp','camp')).filter(r=>!tqs.size||tqs.has(quad(r,c))).sort((a,b)=>b[c.y]-a[c.y]).slice(0,3);
   const key=plat+t.map(r=>r.link).join('|');if(key===topKey)return;topKey=key;
   if(!t.length){$('tops').innerHTML='<p class="sub2">No hay posteos con estos filtros.</p>';return}
   const eh=plat==='IG'?'460px':'580px';
@@ -400,7 +402,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('pop').classList.r
 $('leg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset.d;hidden.has(d)?hidden.delete(d):hidden.add(d);render()});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;hidden.clear();document.querySelectorAll('#chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
 document.querySelectorAll('.filters select').forEach(s=>s.addEventListener('change',()=>{if(s.id==='f-per')periodOpts();if(s.id!=='f-camp')campOpts();render()}));
-['t-div','t-ct','t-q','t-camp'].forEach(id=>$(id).addEventListener('change',()=>{if(id!=='t-camp'&&id!=='t-q')campOpts();renderTop(CFG[plat])}));
+$('t-q').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.q;tqs.has(k)?tqs.delete(k):tqs.add(k);b.setAttribute('aria-pressed',tqs.has(k));renderTop(CFG[plat])});
+['t-div','t-ct','t-camp'].forEach(id=>$(id).addEventListener('change',()=>{if(id!=='t-camp')campOpts();renderTop(CFG[plat])}));
 $('reset').addEventListener('click',()=>{document.querySelectorAll('.filters select').forEach(s=>s.selectedIndex=0);hidden.clear();rA=rB=ca=cb=null;$('cal-f').textContent='Elegir fechas…';$('cal-f').classList.remove('on');periodOpts();campOpts();render()});
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{plat=b.dataset.p;hidden.clear();document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));try{location.hash=plat==='IG'?'instagram':'tiktok'}catch(e){}buildFilters();calInit();render()}));
 
