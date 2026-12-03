@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matrices CE · IG y TikTok</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sobrio, de reporte de desempeño; la matriz manda.
+   IDEA: la lámina de matriz del reporte anual, ahora filtrable.
+   PICTURE: la matriz de cuadrantes a tamaño grande, puntos clickeables.
+   COLOUR and TYPE: blanco, tinta casi negra, colores de división del reporte; Inter.
+   LAYOUT: pestañas, barra de filtros, matriz + panel de conteos. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f9,#0e1116);--card:light-dark(#fff,#161b22);--ink:light-dark(#0f172a,#e6edf3);--mute:light-dark(#64748b,#8b949e);--line:light-dark(#e2e8f0,#2a313c);--acc:light-dark(#1240e0,#7aa2ff);--q1:light-dark(#eef2ff,#18213a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+header{padding:24px max(4vw,16px) 0;max-width:1320px;margin:auto}
+h1{font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0 0 4px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 16px;font-size:14px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.tabs button{font:600 15px Inter,sans-serif;padding:12px 20px;border:0;background:none;color:var(--mute);border-bottom:3px solid transparent;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
+main{max-width:1320px;margin:auto;padding:16px max(4vw,16px) 40px}
+.filters{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.filters label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--mute)}
+select{font:15px Inter,sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:42px}
+select:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.reset{align-self:end;font:600 14px Inter,sans-serif;min-height:42px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--acc);cursor:pointer}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+.head h2{font-size:17px;margin:0}.head span{color:var(--mute);font-size:14px}
+.fig{position:relative;height:min(68vh,600px);min-height:360px;margin-top:8px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px}
+.legend button{display:flex;align-items:center;gap:6px;border:0;background:none;color:var(--ink);font:13px Inter,sans-serif;cursor:pointer;padding:4px 2px;min-height:32px}
+.legend button.off{opacity:.35}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px}
+.q b{display:block;font-size:24px;line-height:1.1}.q small{color:var(--mute);font-size:12px}
+.q{border-top:4px solid var(--qc)}.q.q1{background:var(--q1)}
+.side h3{font-size:13px;color:var(--mute);margin:18px 0 6px;font-weight:600}
+.row{display:flex;justify-content:space-between;font-size:14px;padding:3px 0;border-bottom:1px solid var(--line)}
+.row span:last-child{font-variant-numeric:tabular-nums}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 10px;border-radius:8px;font-size:12.5px;max-width:260px;display:none;z-index:2;line-height:1.4}
+.note{color:var(--mute);font-size:12.5px;margin-top:10px}
+.empty{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:var(--mute)}
+svg a{cursor:pointer}svg a circle{transition:r .15s}svg a:hover circle{r:9}
+header{max-width:none;background:linear-gradient(120deg,#0b2a9e,#1240e0 55%,#3b6cff);color:#fff;padding:28px max(4vw,16px) 0}
+header>*{max-width:1320px;margin-left:auto;margin-right:auto}
+header .sub{color:#c7d4ff}
+.tabs{border:0;gap:8px;padding-top:8px}
+.tabs button{color:#dbe4ff;border:0;border-radius:10px 10px 0 0;padding:12px 22px;display:flex;align-items:center;gap:8px}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.tabs svg{width:18px;height:18px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;position:relative;overflow:hidden}
+.kpi small{color:var(--mute);font-size:12.5px;font-weight:600}
+.kpi b{display:block;font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .bar{height:6px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}.kpi .bar i{display:block;height:100%;background:var(--acc);border-radius:3px}
+.dv{margin:6px 0 10px}.dv .top{display:flex;justify-content:space-between;font-size:13.5px}.dv .top b{font-variant-numeric:tabular-nums}
+.dv .track{display:flex;height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:4px}
+.dv .track i{display:block;height:100%}
+.gate{position:fixed;inset:0;background:var(--bg);display:none;align-items:center;justify-content:center;z-index:10;padding:16px}
+.gate .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;max-width:420px;text-align:center}
+.gate h2{margin:0 0 8px;font-size:22px}.gate p{color:var(--mute);margin:0 0 18px}
+.gbtn{font:600 15px Inter,sans-serif;min-height:44px;padding:10px 20px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;gap:10px;align-items:center}
+.gerr{color:#dc2626!important;margin-top:12px!important;font-size:14px}
+.user{font-size:13px;color:#dbe4ff;float:right;margin-top:6px}.user button{background:none;border:0;color:#fff;text-decoration:underline;cursor:pointer;font:13px Inter,sans-serif}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){svg a circle{transition:none}}
+</style>
+</head>
+<body>
+<div class="gate" id="gate"><div class="box"><h2>Matrices de desempeño CE</h2><p id="gmsg">Entra con tu cuenta de Google para ver el dashboard. Los datos se leen en vivo del Sheet con tus propios permisos.</p><button class="gbtn" id="glogin"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>Continuar con Google</button><p class="gerr" id="gerr"></p></div></div>
+<header>
+<span class="user" id="user"></span><h1>Matrices de desempeño CE</h1>
+<p class="sub" id="sub">Cargando datos…</p>
+<nav class="tabs" role="tablist">
+<button role="tab" id="tab-IG" aria-selected="true" data-p="IG"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram Feed</button>
+<button role="tab" id="tab-TT" aria-selected="false" data-p="TT"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 3 2.5 5 5.5 5"/></svg>TikTok</button>
+</nav>
+</header>
+<main>
+<section class="filters" aria-label="Filtros">
+<label>División<select id="f-div"></select></label>
+<label>Periodo<select id="f-per">
+<option value="all">Total fechas</option><option value="w">Semana del año</option><option value="m">Mes</option><option value="m2">Últimos 2 meses</option><option value="m3">Últimos 3 meses</option></select></label>
+<label id="l-pv" hidden><span id="pv-lab">Semana</span><select id="f-pv"></select></label>
+<label>Tipo de contenido<select id="f-ct"></select></label>
+<label>Campaña<select id="f-camp"></select></label>
+<label>Tipo de creatividad<select id="f-cre"></select></label>
+<label>Audience segment<select id="f-aud"></select></label>
+<button class="reset" id="reset">Limpiar filtros</button>
+</section>
+<section class="kpis" id="kpis"></section>
+<div class="grid">
+<section class="card">
+<div class="head"><h2 id="ttl"></h2><span id="cnt"></span></div>
+<div class="fig" id="fig"><svg id="svg" role="img" aria-label="Matriz de cuadrantes"></svg><div class="tip" id="tip"></div><div class="empty" id="empty">No hay posteos con estos filtros.</div></div>
+<div class="legend" id="leg"></div>
+<p class="note" id="note"></p>
+</section>
+<aside class="card side">
+<div class="qs" id="qs"></div>
+<h3>Posteos por división <span style="font-weight:400">(parte oscura = Q1)</span></h3><div id="bydiv"></div>
+<h3 id="avg-h">Promedios</h3><div id="avg"></div>
+</aside>
+</div>
+</main>
+<script>
+{
+// ===== Configuración =====
+// Con AUTH.clientId vacío, la página lee data.json (modo vista previa).
+// Con clientId: inicio de sesión con Google y lectura en vivo del Sheet con los permisos del usuario.
+// La seguridad real la pone Google: el Sheet debe estar compartido solo con el equipo (no "cualquiera con el link").
+const AUTH={
+  clientId:'222082719534-mluhfs2j05v0ld45e8db5fu7l4e3qvlb.apps.googleusercontent.com',               // ID de cliente OAuth de Google (…apps.googleusercontent.com)
+  domain:'ganem.mx',           // dominio de correo aceptado; vacío = cualquier cuenta con acceso al Sheet
+  emails:['majo.rs2512@gmail.com'],                 // correos extra aceptados fuera del dominio (quedan visibles en el código público)
+  sheetId:'1l9JDgii4teeg86vNsAzNafEbkixMF_1zQBsOhME6sxY', // SAMSUNG_CE_MENSUAL
+  range:'Query_CE!A1:BH',
+  from:'2026-08-01', to:'2026-11-27'  // ventana de prueba; deja vacío para usar todas las fechas
+};
+const DATA_URL='data.json';
+const CAT_DIV={'Fridges':'DA','Washers':'DA','Stoves':'DA','Dishwasher':'DA','Vacuums':'DA','WindFree':'DA','One DA':'DA','Microwaves':'DA','Hoods':'DA','Screens':'VD','Sound devices':'VD','Displays':'MNT','One CE':'One CE','One Samsung':'One Samsung'};
+const FIX={'Enterteiment':'Entertainment','K-POP':'K-Pop'};
+function parseSheet(v){
+  const h=v[0].map(x=>String(x).trim()),C=k=>h.indexOf(k);
+  const ix={d:C('Date'),p:C('Platform'),cat:C('Categoría'),prod:C('Product'),fmt:C('Formato'),camp:C('Campaign'),link:C('Enlace permanente'),txt:C('Descripción'),reach:C('Reach'),views:C('Video Views'),ct:C('Content Type'),w:C('Week'),cre:C('Type of creativity'),aud:C('Audience segment'),vtr:C('Retention'),er:C('ER')};
+  const num=x=>{const n=parseFloat(String(x??'').replace(/[,%\s]/g,''));return isNaN(n)?null:n};
+  const cl=x=>{x=String(x??'').trim();return FIX[x]||x||'Sin dato'};
+  const out=[];
+  for(const r of v.slice(1)){
+    const pl=String(r[ix.p]||'').trim();if(pl!=='Instagram'&&pl!=='TikTok')continue;
+    const m=String(r[ix.d]||'').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);if(!m)continue;
+    const y=+m[3],mo=+m[1],dd=+m[2],iso=`${y}-${String(mo).padStart(2,'0')}-${String(dd).padStart(2,'0')}`;
+    if(AUTH.from&&iso<AUTH.from||AUTH.to&&iso>AUTH.to)continue;
+    const wk=parseInt(r[ix.w]),cat=String(r[ix.cat]||'').trim();
+    out.push({d:iso,y,m:mo,w:isNaN(wk)?0:wk,p:pl==='Instagram'?'IG':'TT',div:CAT_DIV[cat]||'Sin clasificar',cat:cat||'Sin dato',prod:String(r[ix.prod]||''),fmt:String(r[ix.fmt]||''),
+      camp:cl(r[ix.camp]),ct:cl(r[ix.ct]),cre:cl(r[ix.cre]),aud:cl(r[ix.aud]),link:String(r[ix.link]||'').trim(),txt:String(r[ix.txt]||'').replace(/\u200b/g,'').slice(0,140),
+      reach:num(r[ix.reach]),er:num(r[ix.er]),views:num(r[ix.views]),vtr:num(r[ix.vtr])});
+  }
+  return out;
+}
+const CFG={
+  IG:{name:'Instagram Feed',x:'reach',y:'er',xl:'Alcance',yl:'ER',xmax:20000,ymax:10,xmid:10000,ymid:5,yfmt:v=>v.toFixed(v%1?1:0)+'%'},
+  TT:{name:'TikTok',x:'views',y:'vtr',xl:'Views',yl:'VTR',xmax:6000,ymax:50,xmid:3000,ymid:25,yfmt:v=>v.toFixed(0)+'%'}
+};
+const DIVS={'DA':'#22c55e','VD':'#a855f7','MNT':'#f97316','One CE':'#38bdf8','One Samsung':'#475569','Sin clasificar':'#94a3b8'};
+const MESES=['','Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=new Intl.NumberFormat('es-MX');
+let DATA=[],plat='IG',hidden=new Set();
+const F={div:'f-div',ct:'f-ct',camp:'f-camp',cre:'f-cre',aud:'f-aud'};
+
+function opts(sel,vals,allLabel){const cur=sel.value;sel.innerHTML=`<option value="">${allLabel}</option>`+vals.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');if(vals.map(String).includes(cur))sel.value=cur}
+function uniq(rows,k){return [...new Set(rows.map(r=>r[k]))].sort((a,b)=>typeof a==='number'?b-a:String(a).localeCompare(b,'es'))}
+
+function buildFilters(){
+  const rows=DATA.filter(r=>r.p===plat);
+  opts($('f-div'),Object.keys(DIVS).filter(d=>rows.some(r=>r.div===d)),'Todas');
+  opts($('f-ct'),uniq(rows,'ct'),'Todos');
+  opts($('f-camp'),uniq(rows,'camp'),'Todas');
+  opts($('f-cre'),uniq(rows,'cre'),'Todos');
+  opts($('f-aud'),uniq(rows,'aud'),'Todos');
+  periodOpts();
+}
+function periodOpts(){
+  const per=$('f-per').value,l=$('l-pv'),s=$('f-pv');
+  l.hidden=!(per==='w'||per==='m');
+  const rows=base();
+  if(per==='w'){$('pv-lab').textContent='Semana';const ws=[...new Set(rows.map(r=>r.y*100+r.w))].sort((a,b)=>b-a);const cur=s.value;s.innerHTML=ws.map(k=>`<option value="${k}">Semana ${k%100} · ${Math.floor(k/100)}</option>`).join('');if(ws.map(String).includes(cur))s.value=cur}
+  if(per==='m'){$('pv-lab').textContent='Mes';const ms=[...new Set(rows.map(r=>r.y*100+r.m))].sort((a,b)=>b-a);const cur=s.value;s.innerHTML=ms.map(k=>`<option value="${k}">${MESES[k%100]} ${Math.floor(k/100)}</option>`).join('');if(ms.map(String).includes(cur))s.value=cur}
+}
+function base(){return DATA.filter(r=>r.p===plat)}
+function filtered(){
+  let rows=base();
+  for(const [k,id] of Object.entries(F)){const v=$(id).value;if(v)rows=rows.filter(r=>String(r[k])===v)}
+  const per=$('f-per').value,pv=$('f-pv').value;
+  if(per==='w')rows=rows.filter(r=>String(r.y*100+r.w)===pv);
+  if(per==='m')rows=rows.filter(r=>String(r.y*100+r.m)===pv);
+  if(per==='m2'||per==='m3'){
+    const all=base();if(all.length){const last=all.reduce((a,r)=>r.d>a?r.d:a,'');const ly=+last.slice(0,4),lm=+last.slice(5,7);const n=per==='m2'?2:3;
+    const start=(ly*12+lm-1)-(n-1);rows=rows.filter(r=>(r.y*12+r.m-1)>=start)}
+  }
+  return rows;
+}
+function quad(r,c){const hx=r[c.x]>=c.xmid,hy=r[c.y]>=c.ymid;return hx&&hy?'Q1':!hx&&hy?'Q2':!hx&&!hy?'Q3':'Q4'}
+
+function quadCount(){const c=CFG[plat],q={Q1:0,Q2:0,Q3:0,Q4:0};cur.filter(r=>!hidden.has(r.div)).forEach(r=>q[quad(r,c)]++);return q}
+const svg=$('svg'),tip=$('tip');let cur=[];
+function draw(){
+  const c=CFG[plat],W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+  const small=W<520,m={l:small?40:56,r:14,t:14,b:small?40:48};
+  const iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const X=v=>m.l+Math.min(Math.max(v,0),c.xmax)/c.xmax*iw, Y=v=>m.t+ih-Math.min(Math.max(v,0),c.ymax)/c.ymax*ih;
+  const xt=[0,c.xmid/2,c.xmid,c.xmid*1.5,c.xmax].filter((_,i)=>!small||i%2===0), yt=[0,c.ymid/2,c.ymid,c.ymid*1.5,c.ymax].filter((_,i)=>!small||i%2===0);
+  const qc=quadCount();const QC={Q1:'#22c55e',Q2:'#38bdf8',Q3:'#94a3b8',Q4:'#f59e0b'};
+  const qr=(k,x0,y0,x1,y1)=>`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="${QC[k]}" fill-opacity=".07"/>`;
+  let s=`<defs><filter id="sh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-opacity=".25"/></filter></defs>`+qr('Q2',m.l,m.t,X(c.xmid),Y(c.ymid))+qr('Q1',X(c.xmid),m.t,m.l+iw,Y(c.ymid))+qr('Q3',m.l,Y(c.ymid),X(c.xmid),m.t+ih)+qr('Q4',X(c.xmid),Y(c.ymid),m.l+iw,m.t+ih);
+  s+=xt.map(v=>`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--line)"/><text x="${X(v)}" y="${m.t+ih+18}" text-anchor="middle" font-size="12" fill="var(--mute)">${nf.format(v)}</text>`).join('');
+  s+=yt.map(v=>`<line x1="${m.l}" x2="${m.l+iw}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${c.yfmt(v)}</text>`).join('');
+  s+=`<line x1="${X(c.xmid)}" x2="${X(c.xmid)}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="5 4"/><line x1="${m.l}" x2="${m.l+iw}" y1="${Y(c.ymid)}" y2="${Y(c.ymid)}" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+  const ql=(t,x,y,a)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${small?13:16}" font-weight="700" fill="${QC[t]}">${t}<tspan font-weight="500" fill="var(--mute)" font-size="12"> · ${qc[t]} posts</tspan></text>`;
+  s+=ql('Q2',m.l+10,m.t+22,'start')+ql('Q1',m.l+iw-10,m.t+22,'end')+ql('Q3',m.l+10,m.t+ih-10,'start')+ql('Q4',m.l+iw-10,m.t+ih-10,'end');
+  s+=`<text x="${m.l+iw}" y="${H-6}" text-anchor="end" font-size="12" font-weight="600" fill="var(--ink)">${c.xl.toUpperCase()} →</text><text transform="translate(13 ${m.t+ih/2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">${c.yl} →</text>`;
+  s+=cur.filter(r=>!hidden.has(r.div)).map((r,i)=>{const out=r[c.x]>c.xmax||r[c.y]>c.ymax;
+    return `<a href="${esc(r.link)}" target="_blank" rel="noopener" data-i="${cur.indexOf(r)}"><circle cx="${X(r[c.x])}" cy="${Y(r[c.y])}" r="${small?5:6.5}" filter="url(#sh)" fill="${DIVS[r.div]||'#94a3b8'}" fill-opacity=".9" stroke="${out?'var(--ink)':'var(--card)'}" stroke-width="${out?1.5:1}"/></a>`}).join('');
+  svg.innerHTML=s;
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+svg.addEventListener('mousemove',e=>{const a=e.target.closest('a');if(!a){tip.style.display='none';return}
+  const r=cur[+a.dataset.i],c=CFG[plat],fig=$('fig').getBoundingClientRect();
+  tip.innerHTML=`<b>${esc(r.d.split('-').reverse().join('/'))} · ${esc(r.div)}</b><br>${esc(r.camp)}<br>${c.xl}: ${nf.format(r[c.x])} · ${c.yl}: ${r[c.y].toFixed(2)}%<br>${esc(r.ct)} · ${esc(r.cre)} · ${esc(r.aud)}<br><span style="opacity:.75">${esc(r.txt.slice(0,90))}…</span><br><i>Clic para abrir el post</i>`;
+  tip.style.display='block';let x=e.clientX-fig.left+12,y=e.clientY-fig.top+12;if(x+260>fig.width)x-=284;if(y+150>fig.height)y-=170;tip.style.left=x+'px';tip.style.top=y+'px'});
+svg.addEventListener('mouseleave',()=>tip.style.display='none');
+
+function render(){
+  const c=CFG[plat];cur=filtered();const vis=cur.filter(r=>!hidden.has(r.div));
+  $('ttl').textContent=`${c.name} · ${c.xl} vs ${c.yl}`;
+  $('cnt').textContent=`${vis.length} posteos`;
+  $('empty').style.display=vis.length?'none':'flex';
+  const avg=k=>vis.length?vis.reduce((a,r)=>a+r[k],0)/vis.length:0;
+  const q={Q1:0,Q2:0,Q3:0,Q4:0};vis.forEach(r=>q[quad(r,c)]++);
+  const desc={Q1:`Alto ${c.xl.toLowerCase()} · alto ${c.yl}`,Q2:`Bajo ${c.xl.toLowerCase()} · alto ${c.yl}`,Q3:`Bajo ${c.xl.toLowerCase()} · bajo ${c.yl}`,Q4:`Alto ${c.xl.toLowerCase()} · bajo ${c.yl}`};
+  const QC={Q1:'#22c55e',Q2:'#38bdf8',Q3:'#94a3b8',Q4:'#f59e0b'};
+  $('qs').innerHTML=['Q2','Q1','Q3','Q4'].map(k=>`<div class="q ${k.toLowerCase()}" style="--qc:${QC[k]}"><small>${k}</small><b>${q[k]}</b><small>${vis.length?Math.round(q[k]/vis.length*100):0}% · ${desc[k]}</small></div>`).join('');
+  const divs=Object.keys(DIVS).filter(d=>cur.some(r=>r.div===d));
+  $('leg').innerHTML=divs.map(d=>`<button data-d="${esc(d)}" class="${hidden.has(d)?'off':''}" aria-pressed="${!hidden.has(d)}"><span class="dot" style="background:${DIVS[d]}"></span>${esc(d)}</button>`).join('');
+  const mx=Math.max(1,...divs.map(d=>vis.filter(r=>r.div===d).length));
+  $('bydiv').innerHTML=divs.map(d=>{const n=vis.filter(r=>r.div===d).length,n1=vis.filter(r=>r.div===d&&quad(r,c)==='Q1').length;return `<div class="dv"><div class="top"><span><span class="dot" style="background:${DIVS[d]}"></span> ${esc(d)}</span><span><b>${n}</b> · ${n1} en Q1</span></div><div class="track" style="width:${Math.max(4,n/mx*100)}%"><i style="width:${n?n1/n*100:0}%;background:${DIVS[d]}"></i><i style="flex:1;background:${DIVS[d]};opacity:.35"></i></div></div>`}).join('');
+  const pq1=vis.length?Math.round(q.Q1/vis.length*100):0,ax=avg(c.x),ay=avg(c.y);
+  $('kpis').innerHTML=[['Posteos',nf.format(vis.length),null],['En Q1 (alto y alto)',pq1+'%',pq1],[`${c.xl} promedio`,nf.format(Math.round(ax)),Math.min(100,ax/c.xmax*100)],[`${c.yl} promedio`,ay.toFixed(2)+'%',Math.min(100,ay/c.ymax*100)]].map(([l,v,b])=>`<div class="kpi"><small>${l}</small><b>${v}</b>${b==null?'':`<div class="bar"><i style="width:${b}%"></i></div>`}</div>`).join('');
+  $('avg').innerHTML=`<div class="row"><span>${c.xl}</span><span>${nf.format(Math.round(avg(c.x)))}</span></div><div class="row"><span>${c.yl}</span><span>${avg(c.y).toFixed(2)}%</span></div>`;
+  const out=vis.filter(r=>r[c.x]>c.xmax||r[c.y]>c.ymax).length;
+  $('note').textContent=`Cortes fijos: ${c.xl} ${nf.format(c.xmid)} · ${c.yl} ${c.ymid}%. ${out?out+' puntos fuera de rango se muestran pegados al borde (con contorno). ':''}Clic en un punto para abrir el posteo; clic en la leyenda para ocultar una división.`;
+  draw();
+}
+$('leg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset.d;hidden.has(d)?hidden.delete(d):hidden.add(d);render()});
+document.querySelectorAll('.filters select').forEach(s=>s.addEventListener('change',()=>{if(s.id==='f-per')periodOpts();render()}));
+$('reset').addEventListener('click',()=>{document.querySelectorAll('.filters select').forEach(s=>s.selectedIndex=0);hidden.clear();periodOpts();render()});
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{plat=b.dataset.p;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));try{location.hash=plat==='IG'?'instagram':'tiktok'}catch(e){}buildFilters();render()}));
+
+function start(d){
+  DATA=d.filter(r=>r.d&&r[CFG[r.p]?.x]!=null&&r[CFG[r.p]?.y]!=null);
+  if(!DATA.length){$('sub').textContent='No hay posteos de IG o TikTok en el rango configurado.';return}
+  const ds=DATA.map(r=>r.d).sort(),f=s=>s.split('-').reverse().join('/');
+  $('sub').textContent=`Fuente: SAMSUNG_CE_MENSUAL · Query_CE${AUTH.clientId?' (en vivo)':''} · ${f(ds[0])} a ${f(ds[ds.length-1])} · ${DATA.length} posteos`;
+  if(location.hash==='#tiktok'){plat='TT';$('tab-TT').setAttribute('aria-selected','true');$('tab-IG').setAttribute('aria-selected','false')}
+  buildFilters();render();
+}
+const gate=$('gate'),gerr=$('gerr');let tokenClient=null;
+async function loadLive(token){
+  const H={headers:{Authorization:'Bearer '+token}};
+  const u=await fetch('https://www.googleapis.com/oauth2/v3/userinfo',H).then(r=>r.json());
+  if(!u.email){throw new Error('No se pudo leer tu correo de Google.')}
+  const em=u.email.toLowerCase();if(AUTH.domain&&!em.endsWith('@'+AUTH.domain)&&!AUTH.emails.map(e=>e.toLowerCase()).includes(em)){throw new Error(`Solo funciona con correos @${AUTH.domain}. Entraste como ${u.email}.`)}
+  $('sub').textContent='Leyendo el Sheet…';
+  const r=await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${AUTH.sheetId}/values/${encodeURIComponent(AUTH.range)}`,H);
+  if(r.status===403||r.status===404)throw new Error(`Tu cuenta ${u.email} no tiene acceso al Sheet. Pide que te lo compartan.`);
+  if(!r.ok)throw new Error('No se pudo leer el Sheet ('+r.status+').');
+  const j=await r.json();
+  $('user').innerHTML=`${esc(u.email)} · <button id="logout">Salir</button>`;
+  $('logout').onclick=()=>{try{google.accounts.oauth2.revoke(token,()=>{})}catch(e){}try{sessionStorage.removeItem('cm-tok')}catch(e){}location.reload()};
+  gate.style.display='none';start(parseSheet(j.values||[]));
+}
+function onToken(resp){
+  if(resp.error){gerr.textContent='No se completó el inicio de sesión.';return}
+  try{sessionStorage.setItem('cm-tok',JSON.stringify({t:resp.access_token,exp:Date.now()+(resp.expires_in-60)*1000}))}catch(e){}
+  loadLive(resp.access_token).catch(e=>{gate.style.display='flex';gerr.textContent=e.message})
+}
+if(!AUTH.clientId){
+  fetch(DATA_URL).then(r=>r.json()).then(start).catch(()=>{$('sub').textContent='No se pudieron cargar los datos.'});
+}else{
+  gate.style.display='flex';
+  let saved=null;try{saved=JSON.parse(sessionStorage.getItem('cm-tok')||'null')}catch(e){}
+  if(saved&&saved.exp>Date.now())loadLive(saved.t).catch(e=>{gerr.textContent=e.message});
+  const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;
+  sc.onload=()=>{tokenClient=google.accounts.oauth2.initTokenClient({client_id:AUTH.clientId,scope:'openid email https://www.googleapis.com/auth/spreadsheets.readonly',hd:AUTH.domain&&!AUTH.emails.length?AUTH.domain:undefined,callback:onToken})};
+  document.head.appendChild(sc);
+  $('glogin').onclick=()=>{gerr.textContent='';if(tokenClient)tokenClient.requestAccessToken();else gerr.textContent='Cargando Google… intenta de nuevo en un segundo.'};
+}
+}
+</script>
+</body>
+</html>
