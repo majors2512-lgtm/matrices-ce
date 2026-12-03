@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Matrices CE · IG y TikTok</title>
+<title>Desempeño de los posteos CE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -19,15 +19,15 @@ button,select,input{font-family:inherit}
 select:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 /* Barra superior */
 .topbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px clamp(12px,2vw,28px);background:linear-gradient(100deg,#0b2a7a,#1d4ed8 70%,#3b82f6)}
-.logos{background:#fff;border-radius:10px;padding:6px 12px;display:flex;align-items:center;flex:none}
-.logos img{height:22px;width:auto;display:block}
-.topbar h1{color:#fff;font-size:16px;font-weight:600;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logos{display:flex;align-items:center;flex:none;padding-right:16px;border-right:1px solid rgba(255,255,255,.3)}
+.logos img{height:24px;width:auto;display:block}
+.topbar h1{color:#fff;font-size:16px;font-weight:600;margin:0;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tabs{display:flex;gap:6px;flex:none}
 .tabs button{font:600 13px Poppins,sans-serif;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:34px}
 .tabs svg{width:15px;height:15px}
 #tab-IG[aria-selected=true]{background:var(--ig);color:var(--igt);border-color:var(--ig)}
 #tab-TT[aria-selected=true]{background:var(--tt);color:var(--ttt);border-color:var(--tt)}
-.out{background:none;border:0;color:#cfe0ff;font:12px Poppins,sans-serif;cursor:pointer;text-decoration:underline;display:none}
+.out{margin-left:auto;background:none;border:0;color:#cfe0ff;font:12px Poppins,sans-serif;cursor:pointer;text-decoration:underline;display:none}
 main{padding:12px clamp(12px,2vw,28px) 32px}
 /* Filtros en una línea */
 .filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
@@ -64,15 +64,15 @@ main{padding:12px clamp(12px,2vw,28px) 32px}
 .ok{background:var(--blue);color:#fff}.clr{background:none;color:var(--mute)}
 .sel:disabled{opacity:.45;cursor:default}
 /* KPIs compactos */
-.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:10px}
+.kpis{display:grid;grid-template-columns:minmax(0,.6fr) repeat(6,minmax(0,1fr));gap:8px;margin-top:10px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:flex;flex-direction:column;justify-content:center}
-.kpi.avg{background:var(--avg);border-color:var(--avgb)}
+.kpi.n b{font-size:17px}.kpi.avg{background:var(--avg);border-color:var(--avgb)}
 .kpi small{color:var(--mute);font-size:11.5px;font-weight:500;line-height:1.3}
 .kpi b{font-size:clamp(17px,1.6vw,21px);line-height:1.2;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
 .kpi .sm{font-size:11px;color:var(--mute)}
 /* Área principal: layouts */
 .main{display:grid;gap:12px;margin-top:12px;align-items:start}
-.lay-a .main{grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"chart stats" "top top"}
+.lay-a .main{grid-template-columns:minmax(0,1.5fr) minmax(360px,1fr);grid-template-areas:"chart stats" "top top"}
 .lay-b .main{grid-template-columns:290px minmax(0,1fr);grid-template-areas:"stats chart" "top top"}
 .lay-c .main{grid-template-columns:270px minmax(0,1fr) 330px;grid-template-areas:"stats chart top"}
 .chart{grid-area:chart}.stats{grid-area:stats}.top{grid-area:top}
@@ -87,7 +87,7 @@ main{padding:12px clamp(12px,2vw,28px) 32px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:12px;color:var(--mute)}
 .chips button{font:500 12px Poppins,sans-serif;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:4px 11px;cursor:pointer;min-height:30px}
 .chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
-.fig{position:relative;height:min(64vh,580px);min-height:340px;margin-top:6px}
+.fig{position:relative;height:min(60vh,540px);min-height:340px;margin-top:6px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .tip{position:absolute;pointer-events:none;background:var(--navy);color:#fff;padding:8px 10px;border-radius:8px;font-size:12px;max-width:270px;display:none;z-index:2;line-height:1.45}
 .note{color:var(--mute);font-size:10.5px;margin:4px 0 0}
@@ -103,6 +103,10 @@ svg a{cursor:pointer}svg a circle{transition:r .15s}svg a:hover circle{r:9}
 .dv{margin:4px 0 7px}.dv .t{display:flex;justify-content:space-between;gap:6px;font-size:11.5px}.dv .t span:first-child{display:flex;gap:5px;align-items:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.dv .t b{font-variant-numeric:tabular-nums}
 .dv .track{display:flex;height:7px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:3px}
 .dv .track i{display:block;height:100%}
+.sg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.lay-b .sg,.lay-c .sg{grid-template-columns:minmax(0,1fr);gap:0}
+.q b{font-size:24px}.q small{font-size:12px}
+.lay-a .dv .t{font-size:12.5px}.lay-a .row{font-size:12.5px}
 .avgbox{background:var(--avg);border:1px solid var(--avgb);border-radius:10px;padding:8px 10px;margin-top:14px}
 .avgbox h3{margin:0 0 4px;color:var(--navy)}
 .row{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:3px 0;border-bottom:1px solid var(--avgb)}
@@ -139,17 +143,18 @@ svg a{cursor:pointer}svg a circle{transition:r .15s}svg a:hover circle{r:9}
 .lsw button{font:600 12px Poppins,sans-serif;border:0;border-radius:8px;padding:6px 10px;cursor:pointer;background:rgba(255,255,255,.12);color:#fff}
 .lsw button[aria-pressed=true]{background:#fff;color:var(--navy)}
 @media(max-width:1250px){.lay-c .main{grid-template-columns:260px minmax(0,1fr);grid-template-areas:"stats chart" "top top"}.lay-c .tops{grid-template-columns:repeat(3,minmax(0,1fr))}.lay-c .tc .emb{height:var(--eh)}}
-@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:900px){.main,.lay-a .main,.lay-b .main,.lay-c .main{grid-template-columns:minmax(0,1fr);grid-template-areas:"chart" "stats" "top"}.tops,.lay-c .tops{grid-template-columns:minmax(0,1fr)}.topbar h1{flex-basis:100%;order:3}}
+@media(max-width:1100px){.lay-a .main{grid-template-columns:minmax(0,1.3fr) minmax(300px,1fr)}.sg{grid-template-columns:minmax(0,1fr);gap:0}}
 @media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.reset{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.tc,svg a circle{transition:none}}
 </style>
 </head>
 <body class="lay-a">
-<div class="gate" id="gate"><div class="box"><h2>Matrices de desempeño CE</h2><p id="gmsg">Entra con tu cuenta de Google para ver el dashboard. Los datos se leen en vivo del Sheet con tus propios permisos.</p><button class="gbtn" id="glogin"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>Continuar con Google</button><p class="gerr" id="gerr"></p></div></div>
+<div class="gate" id="gate"><div class="box"><h2>Desempeño de los posteos CE</h2><p id="gmsg">Entra con tu cuenta de Google para ver el dashboard. Los datos se leen en vivo del Sheet con tus propios permisos.</p><button class="gbtn" id="glogin"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>Continuar con Google</button><p class="gerr" id="gerr"></p></div></div>
 <div class="topbar">
-<span class="logos"><img src="logos.png" alt="Samsung · Ganem Group"></span>
-<h1>Matrices de desempeño CE</h1>
+<span class="logos"><img src="logos-white.png" alt="Samsung · Ganem Group"></span>
+<h1>Desempeño de los posteos CE</h1>
 <nav class="tabs" role="tablist">
 <button role="tab" id="tab-IG" aria-selected="true" data-p="IG"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</button>
 <button role="tab" id="tab-TT" aria-selected="false" data-p="TT"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 3 2.5 5 5.5 5"/></svg>TikTok</button>
@@ -183,8 +188,8 @@ svg a{cursor:pointer}svg a circle{transition:r .15s}svg a:hover circle{r:9}
 </section>
 <aside class="card stats">
 <div class="qs" id="qs"></div>
-<h3 id="grp-h">Posteos por división</h3><div id="bygrp"></div>
-<div class="avgbox"><h3>Promedios</h3><div id="avg"></div></div>
+<div class="sg"><div class="grp"><h3 id="grp-h">Posteos por división</h3><div id="bygrp"></div></div>
+<div class="avgbox"><h3>Promedios</h3><div id="avg"></div></div></div>
 </aside>
 <section class="card top"><h2 id="top-h"></h2>
 <p class="sub2">Usa el periodo o las fechas libres de arriba. Clic en una tarjeta para abrir el posteo.</p>
@@ -229,7 +234,7 @@ const pct=(n,d)=>d?Math.round(n/d*100):0;
 
 function parseSheet(v){
   const h=v[0].map(x=>String(x).trim()),C=k=>h.indexOf(k);
-  const ix={d:C('Date'),p:C('Platform'),cat:C('Categoría'),prod:C('Product'),fmt:C('Formato'),camp:C('Campaign'),link:C('Enlace permanente'),txt:C('Descripción'),reach:C('Reach'),int:C('Total Interactions'),views:C('Video Views'),ct:C('Content Type'),w:C('Week'),cre:C('Type of creativity'),aud:C('Audience segment'),vtr:C('Retention'),er:C('ER')};
+  const ix={d:C('Date'),p:C('Platform'),cat:C('Categoría'),prod:C('Product'),fmt:C('Formato'),camp:C('Campaign'),link:C('Enlace permanente'),txt:C('Descripción'),reach:C('Reach'),int:C('Total Interactions'),dur:C('Duración'),views:C('Video Views'),ct:C('Content Type'),w:C('Week'),cre:C('Type of creativity'),aud:C('Audience segment'),vtr:C('Retention'),er:C('ER')};
   const num=x=>{const n=parseFloat(String(x??'').replace(/[,%\s]/g,''));return isNaN(n)?null:n};
   const cl=x=>{x=String(x??'').trim();return FIX[x]||x||'Sin dato'};
   const out=[];
@@ -241,12 +246,13 @@ function parseSheet(v){
     const wk=parseInt(r[ix.w]),cat=String(r[ix.cat]||'').trim();
     out.push({d:iso,y,m:mo,w:isNaN(wk)?0:wk,p:pl==='Instagram'?'IG':'TT',div:CAT_DIV[cat]||'Sin clasificar',cat:cat||'Sin dato',prod:String(r[ix.prod]||''),fmt:String(r[ix.fmt]||'').trim(),
       camp:cl(r[ix.camp]),ct:cl(r[ix.ct]),cre:cl(r[ix.cre]),aud:cl(r[ix.aud]),link:String(r[ix.link]||'').trim(),txt:String(r[ix.txt]||'').replace(/​/g,'').slice(0,140),
-      reach:num(r[ix.reach]),int:num(r[ix.int]),er:num(r[ix.er]),views:num(r[ix.views]),vtr:num(r[ix.vtr])});
+      reach:num(r[ix.reach]),int:num(r[ix.int]),dur:num(r[ix.dur]),er:num(r[ix.er]),views:num(r[ix.views]),vtr:num(r[ix.vtr])});
   }
   return out;
 }
 // ¿Es video? TikTok siempre; en IG, reels y videos.
-const isVid=r=>r.p==='TT'||/^(reel|video)$/i.test(r.fmt||'');
+const isVid=r=>/^(reel|video)$/i.test(r.fmt||'');
+const isShort=r=>isVid(r)&&r.dur>0&&r.dur<30;
 
 let DATA=[],plat='IG',mode='div',hidden=new Set(),cur=[],vis=[],colorOf=()=>OTRAS,groups=[];
 let rA=null,rB=null; // rango de fechas libres aplicado (ISO)
@@ -355,11 +361,13 @@ function render(){
   $('empty').style.display=vis.length?'none':'flex';
   const vids=vis.filter(r=>isVid(r)&&r.vtr!=null),aInt=avg(vis,'int'),nAbove=vis.filter(r=>r[c.thrK]!=null&&r[c.thrK]>c.thr).length,nIntUp=vis.filter(r=>r.int!=null&&r.int>aInt).length;
   // Overview
-  const k=[['Posteos',nf.format(vis.length),'',0],[`Arriba de ${c.thr}% de ${c.thrL}`,nf.format(nAbove),`${pct(nAbove,vis.length)}% de los posteos`,0],
+  const sh=vis.filter(r=>isShort(r)&&r.vtr!=null);
+  const k=[['Posteos',nf.format(vis.length),'','n'],[`Arriba de ${c.thr}% de ${c.thrL}`,nf.format(nAbove),`${pct(nAbove,vis.length)}% de los posteos`,0],
     [`${c.xl} promedio`,nf.format(Math.round(avg(vis,c.x))),'',1],[`${c.yl} promedio`,avg(vis,c.y).toFixed(2)+'%','',1],
     ['Interacciones prom. por post',nf.format(Math.round(aInt)),'',1],
-    plat==='IG'?['VTR promedio (videos)',vids.length?avg(vids,'vtr').toFixed(2)+'%':'—',`${vids.length} videos`,1]:['ER promedio',avg(vis,'er').toFixed(2)+'%','',1]];
-  $('kpis').innerHTML=k.map(([l,v,sm,a])=>`<div class="kpi${a?' avg':''}"><small>${esc(l)}</small><b>${v}</b>${sm?`<span class="sm">${esc(sm)}</span>`:''}</div>`).join('');
+    plat==='IG'?['VTR promedio (videos)',vids.length?avg(vids,'vtr').toFixed(2)+'%':'—',`${vids.length} videos`,1]:['ER promedio',avg(vis,'er').toFixed(2)+'%','',1],
+    ['VTR videos de menos de 30 s',sh.length?avg(sh,'vtr').toFixed(2)+'%':'—',`${sh.length} videos`,1]];
+  $('kpis').innerHTML=k.map(([l,v,sm,a])=>`<div class="kpi${a==='n'?' n':a?' avg':''}"><small>${esc(l)}</small><b>${v}</b>${sm?`<span class="sm">${esc(sm)}</span>`:''}</div>`).join('');
   // Cuadrantes
   const q={Q1:0,Q2:0,Q3:0,Q4:0};vis.forEach(r=>q[quad(r,c)]++);
   const desc={Q1:`Alto ${c.xl.toLowerCase()} · alto ${c.yl}`,Q2:`Bajo ${c.xl.toLowerCase()} · alto ${c.yl}`,Q3:`Bajo ${c.xl.toLowerCase()} · bajo ${c.yl}`,Q4:`Alto ${c.xl.toLowerCase()} · bajo ${c.yl}`};
