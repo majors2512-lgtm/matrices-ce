@@ -96,6 +96,10 @@ main{padding:12px clamp(12px,2vw,28px) 32px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
 .head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 14px}
 .head h2{font-size:15px;font-weight:600;margin:0}
+.hr{display:flex;align-items:center;gap:10px}
+.cutb{display:flex;align-items:center;gap:5px;font:600 12px Poppins,sans-serif;border:1px solid var(--skyb);background:var(--sky);color:var(--navy);border-radius:999px;padding:4px 11px;min-height:30px;cursor:pointer}
+.cutb:disabled{opacity:.45;cursor:default}.cutb .ico{width:14px;height:14px}
+.hit.hx{cursor:ew-resize;touch-action:none}.hit.hy{cursor:ns-resize;touch-action:none}
 .cnt{color:var(--mute);font-size:12.5px}
 .legend{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12px}
 .legend button{display:flex;align-items:center;gap:5px;border:0;background:none;color:var(--ink);font:500 12px Poppins,sans-serif;cursor:pointer;padding:3px 2px}
@@ -198,7 +202,7 @@ svg a{cursor:pointer}svg a circle{transition:r .15s}svg a:hover circle{r:9}
 <section class="kpis" id="kpis"></section>
 <div class="main">
 <section class="card chart">
-<div class="head"><h2 id="ttl"></h2><div class="legend" id="leg"></div><span class="cnt" id="cnt"></span></div>
+<div class="head"><h2 id="ttl"></h2><div class="legend" id="leg"></div><span class="hr"><button class="cutb" id="cut-reset" type="button" disabled><svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/></svg><span id="cut-t">Cortes originales</span></button><span class="cnt" id="cnt"></span></span></div>
 <div class="chips" id="chips" role="group" aria-label="Colorear puntos por"><span>Colorear por:</span><button data-m="div" aria-pressed="true">División</button><button data-m="ct">Tipo de contenido</button><button data-m="camp">Campaña</button><button data-m="cre">Tipo de creatividad</button><button data-m="aud">Audience segment</button></div>
 <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Matriz de cuadrantes"></svg><div class="tip" id="tip"></div><div class="empty" id="empty">No hay posteos con estos filtros.</div></div>
 <p class="note" id="note"></p>
@@ -232,8 +236,8 @@ const AUTH={
 const DATA_URL='data.json';
 const LAYOUT='a'; // diseño: 'a' panel a la derecha, 'b' panel a la izquierda, 'c' Top 3 al costado
 const CFG={
-  IG:{name:'Instagram Feed',x:'reach',y:'er',xl:'Alcance',yl:'ER',xmax:20000,ymax:10,xmid:10000,ymid:5,yfmt:v=>v.toFixed(v%1?1:0)+'%',thrK:'er',thr:3.5,thrL:'ER'},
-  TT:{name:'TikTok',x:'views',y:'vtr',xl:'Views',yl:'VTR',xmax:6000,ymax:50,xmid:3000,ymid:25,yfmt:v=>v.toFixed(0)+'%',thrK:'vtr',thr:20,thrL:'VTR'}
+  IG:{name:'Instagram Feed',x:'reach',y:'er',xl:'Alcance',yl:'ER',xmax:20000,ymax:10,xmid:10000,ymid:5,x0:10000,y0:5,xs:100,ys:0.1,yfmt:v=>v.toFixed(v%1?1:0)+'%',thrK:'er',thr:3.5,thrL:'ER'},
+  TT:{name:'TikTok',x:'views',y:'vtr',xl:'Views',yl:'VTR',xmax:6000,ymax:50,xmid:3000,ymid:25,x0:3000,y0:25,xs:50,ys:0.5,yfmt:v=>v.toFixed(0)+'%',thrK:'vtr',thr:20,thrL:'VTR'}
 };
 const DIVS={'DA':'#22c55e','VD':'#a855f7','MNT':'#f97316','One CE':'#38bdf8','One Samsung':'#475569','Sin clasificar':'#94a3b8'};
 const CTS={'Local':'#1240e0','Global':'#22c55e','Regional':'#f97316'};
@@ -362,7 +366,7 @@ function draw(){
   const small=W<520,m={l:small?40:56,r:14,t:14,b:small?40:48};
   const iw=W-m.l-m.r,ih=H-m.t-m.b;
   const X=v=>m.l+Math.min(Math.max(v,0),c.xmax)/c.xmax*iw, Y=v=>m.t+ih-Math.min(Math.max(v,0),c.ymax)/c.ymax*ih;
-  const xt=[0,c.xmid/2,c.xmid,c.xmid*1.5,c.xmax].filter((_,i)=>!small||i%2===0), yt=[0,c.ymid/2,c.ymid,c.ymid*1.5,c.ymax].filter((_,i)=>!small||i%2===0);
+  const xt=[0,.25,.5,.75,1].map(f=>c.xmax*f).filter((_,i)=>!small||i%2===0), yt=[0,.25,.5,.75,1].map(f=>c.ymax*f).filter((_,i)=>!small||i%2===0);G={m,iw,ih,c};
   const qc={Q1:0,Q2:0,Q3:0,Q4:0};vis.forEach(r=>qc[quad(r,c)]++);
   const qr=(k,x0,y0,x1,y1)=>`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="${QB[k]}" fill-opacity=".6"/>`;
   let s=`<defs><filter id="sh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-opacity=".25"/></filter></defs>`+qr('Q2',m.l,m.t,X(c.xmid),Y(c.ymid))+qr('Q1',X(c.xmid),m.t,m.l+iw,Y(c.ymid))+qr('Q3',m.l,Y(c.ymid),X(c.xmid),m.t+ih)+qr('Q4',X(c.xmid),Y(c.ymid),m.l+iw,m.t+ih);
@@ -374,11 +378,25 @@ function draw(){
   s+=`<text x="${m.l+iw}" y="${H-6}" text-anchor="end" font-size="12" font-weight="600" fill="var(--ink)">${c.xl.toUpperCase()} →</text><text transform="translate(13 ${m.t+ih/2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">${c.yl} →</text>`;
   s+=vis.map(r=>{const out=r[c.x]>c.xmax||r[c.y]>c.ymax;
     return `<a href="${esc(r.link)}" target="_blank" rel="noopener" data-i="${cur.indexOf(r)}"><circle cx="${X(r[c.x])}" cy="${Y(r[c.y])}" r="${small?5:6.5}" filter="url(#sh)" fill="${colorOf(r)}" fill-opacity=".9" stroke="${out?'var(--ink)':'var(--card)'}" stroke-width="${out?1.5:1}"/></a>`}).join('');
+  const xv=X(c.xmid),yv=Y(c.ymid),fx=v=>nf.format(Math.round(v)),fy=v=>(+v.toFixed(1))+'%';
+  const badge=(x,y,t,anchor)=>{const w=t.length*6.6+16;const bx=anchor==='end'?x-w:anchor==='middle'?x-w/2:x;return `<g pointer-events="none"><rect x="${bx}" y="${y-11}" width="${w}" height="22" rx="11" fill="var(--solid)"/><text x="${bx+w/2}" y="${y+4}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fff">${esc(t)}</text></g>`};
+  s+=`<line class="hit hx" data-drag="x" x1="${xv}" x2="${xv}" y1="${m.t}" y2="${m.t+ih}" stroke="transparent" stroke-width="18"/><line class="hit hy" data-drag="y" x1="${m.l}" x2="${m.l+iw}" y1="${yv}" y2="${yv}" stroke="transparent" stroke-width="18"/>`;
+  s+=`<circle class="hit hx" data-drag="x" cx="${xv}" cy="${m.t+ih}" r="7" fill="var(--solid)" stroke="#fff" stroke-width="2"/><circle class="hit hy" data-drag="y" cx="${m.l}" cy="${yv}" r="7" fill="var(--solid)" stroke="#fff" stroke-width="2"/>`;
+  s+=badge(Math.min(Math.max(xv,m.l+50),m.l+iw-50),m.t+ih-26,`${c.xl} ${fx(c.xmid)}`,'middle')+badge(m.l+14,Math.min(Math.max(yv-20,m.t+44),m.t+ih-40),`${c.yl} ${fy(c.ymid)}`,'start');
   svg.innerHTML=s;
 }
 const ro=new ResizeObserver(draw);ro.observe(svg);
 const vtrTxt=r=>isVid(r)&&r.vtr!=null?r.vtr.toFixed(2)+'%':'no aplica';
-svg.addEventListener('mousemove',e=>{const a=e.target.closest('a');if(!a){tip.style.display='none';return}
+let G=null,drag=null,rafP=false;
+svg.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-drag]');if(!h||!G)return;e.preventDefault();drag=h.dataset.drag;try{svg.setPointerCapture(e.pointerId)}catch(_){}tip.style.display='none'});
+svg.addEventListener('pointermove',e=>{if(!drag||!G)return;const r=svg.getBoundingClientRect(),c=CFG[plat],{m,iw,ih}=G;
+  if(drag==='x'){let v=(e.clientX-r.left-m.l)/iw*c.xmax;v=Math.round(v/c.xs)*c.xs;c.xmid=Math.min(Math.max(v,c.xs),c.xmax-c.xs)}
+  else{let v=(m.t+ih-(e.clientY-r.top))/ih*c.ymax;v=Math.round(v/c.ys)*c.ys;c.ymid=+Math.min(Math.max(v,c.ys),c.ymax-c.ys).toFixed(2)}
+  if(!rafP){rafP=true;requestAnimationFrame(()=>{rafP=false;topKey='';render()})}});
+const endDrag=()=>{if(drag){drag=null;topKey='';render()}};
+svg.addEventListener('pointerup',endDrag);svg.addEventListener('pointercancel',endDrag);
+$('cut-reset').addEventListener('click',()=>{const c=CFG[plat];c.xmid=c.x0;c.ymid=c.y0;topKey='';render()});
+svg.addEventListener('mousemove',e=>{if(drag)return;const a=e.target.closest('a');if(!a){tip.style.display='none';return}
   const r=cur[+a.dataset.i],c=CFG[plat],fig=$('fig').getBoundingClientRect();if(!r)return;
   tip.innerHTML=`<b>${esc(fd(r.d))} · ${esc(r.div)} · ${esc(r.fmt)}</b><br>${c.xl}: ${nf.format(r[c.x])} · ${c.yl}: ${r[c.y].toFixed(2)}%<br>Interacciones: ${r.int!=null?nf.format(r.int):'—'} · VTR: ${vtrTxt(r)}${plat==='TT'?` · ER: ${r.er!=null?r.er.toFixed(2)+'%':'—'}`:''}<br>Campaña: ${esc(r.camp)}<br>Creatividad: ${esc(r.cre)} · Audiencia: ${esc(r.aud)}<br>${esc(r.ct)}<br><span style="opacity:.75">${esc(r.txt.slice(0,90))}…</span><br><i>Clic para abrir el post</i>`;
   tip.style.display='block';let x=e.clientX-fig.left+12,y=e.clientY-fig.top+12;if(x+260>fig.width)x-=284;if(y+200>fig.height)y-=220;tip.style.left=Math.max(0,x)+'px';tip.style.top=Math.max(0,y)+'px'});
@@ -413,7 +431,8 @@ function render(){
   const rows=[[c.xl,nf.format(Math.round(avg(vis,c.x))),'eye'],[c.yl,avg(vis,c.y).toFixed(2)+'%',plat==='IG'?'heart':'play'],['VTR promedio (videos)',vids.length?avg(vids,'vtr').toFixed(2)+'%':'—','play'],['Interacciones promedio',nf.format(Math.round(aInt)),'click'],['Posteos sobre ese promedio',`${nIntUp} · ${pct(nIntUp,vis.length)}%`,'users']];
   $('avg').innerHTML=rows.map(([a,b,i])=>`<div class="row"><span class="rl">${ic(i)}${esc(a)}</span><span>${b}</span></div>`).join('');
   const out=vis.filter(r=>r[c.x]>c.xmax||r[c.y]>c.ymax).length;
-  $('note').textContent=`Cortes fijos: ${c.xl} ${nf.format(c.xmid)} · ${c.yl} ${c.ymid}%. ${out?out+' puntos fuera de rango se muestran pegados al borde (con contorno). ':''}Clic en un punto para abrir el posteo; clic en la leyenda para ocultar un grupo.`;
+  const moved=c.xmid!==c.x0||c.ymid!==c.y0;$('cut-reset').disabled=!moved;$('cut-t').textContent=`Regresar a ${nf.format(c.x0)} · ${c.y0}%`;
+  $('note').textContent=`Cortes: ${c.xl} ${nf.format(c.xmid)} · ${c.yl} ${+c.ymid.toFixed(1)}%${moved?' (movidos)':''}. Arrastra las líneas punteadas para moverlos. ${out?out+' puntos fuera de rango se muestran pegados al borde (con contorno). ':''}Clic en un punto para abrir el posteo; clic en la leyenda para ocultar un grupo.`;
   renderTop(c);draw();
 }
 function embedUrl(r){let m;
