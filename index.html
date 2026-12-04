@@ -178,11 +178,13 @@ svg a{cursor:pointer}svg a circle{transition:r .15s}svg a:hover circle{r:9}
 .kfil{display:flex;gap:8px;flex-wrap:wrap}
 .kgrid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr);gap:12px;margin-top:12px;align-items:stretch}
 .kbig{display:grid;grid-template-columns:1fr 1fr;gap:0}
-.kb{display:grid;grid-template-columns:auto auto auto;align-items:center;justify-content:center;gap:14px;padding:6px 8px}
+.kb{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;padding:10px 14px}
 .kb+.kb{border-left:1px solid var(--line)}
-.kb .kl h4{margin:0;font-size:22px;font-weight:700;color:var(--ink);line-height:1.1}.kb .kl small{color:var(--mute);font-size:10.5px;display:block;line-height:1.35}
-.kb .goal{display:inline-block;margin-top:8px;background:var(--sky);color:var(--navy);font-weight:600;font-size:11.5px;border-radius:10px;padding:5px 11px}
-.kb svg.b{width:clamp(120px,11vw,165px);height:auto;display:block;filter:drop-shadow(0 6px 10px rgba(11,42,122,.12))}
+.kb .kl h4{margin:0;font-size:18px;font-weight:700;color:var(--ink);line-height:1.1}.kb .kl small{color:var(--mute);font-size:10.5px;display:block;line-height:1.35}
+.kb .goal{display:inline-block;margin-top:8px;background:var(--sky);color:var(--navy);font-weight:600;font-size:10.5px;border-radius:8px;padding:4px 9px}
+.kb .cnt2{font-size:10px;color:var(--mute)}
+.kb .kl small.ksp{font-size:9px;margin-top:2px;opacity:.85}
+.kb svg.b{width:clamp(96px,8vw,130px);height:auto;display:block;filter:drop-shadow(0 6px 10px rgba(11,42,122,.12))}
 .kb .liq{animation:fillUp 1.8s cubic-bezier(.22,.8,.3,1) both}
 .kb .wave{animation:wave 2.6s linear infinite}
 .kb .bub{animation:bub 3.2s ease-in infinite;animation-delay:1.6s}.kb .bub.b2{animation-delay:2.3s}.kb .bub.b3{animation-delay:2.9s}
@@ -192,13 +194,13 @@ svg a{cursor:pointer}svg a circle{transition:r .15s}svg a:hover circle{r:9}
 @keyframes bub{0%{transform:translateY(0);opacity:0}15%{opacity:.6}100%{transform:translateY(-120px);opacity:0}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.kb .liq,.kb .wave,.kb .bub,.kb .bv{animation:none}}
-.kb .kr{display:flex;flex-direction:column;gap:8px}
-.badge{display:flex;align-items:center;gap:5px;font-size:10.5px;white-space:nowrap;font-weight:600;border-radius:10px;padding:7px 10px;line-height:1.2}
-.badge .ico{width:14px;height:14px}
+.kb .kr{display:flex;flex-direction:column;gap:7px;min-width:0;max-width:150px}
+.badge{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:600;border-radius:10px;padding:7px 10px;line-height:1.2}
+.badge .ico{width:14px;height:14px}.badge small{display:block;font-size:10px;font-weight:500;opacity:.85}
 .badge.ok{background:#dcfce7;color:#166534}.badge.near{background:#fef3c7;color:#92400e}.badge.far{background:#fee2e2;color:#991b1b}
 :root[data-theme=dark] .badge.ok{background:#11331f;color:#86efac}:root[data-theme=dark] .badge.near{background:#3a2b0c;color:#fcd34d}:root[data-theme=dark] .badge.far{background:#3b1418;color:#fca5a5}
 .vsb{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:10.5px;color:var(--mute)}
-.vsb b{display:block;font-size:17px;line-height:1.2}.vsb b.up{color:#16a34a}.vsb b.dn{color:#dc2626}.vsb b.eq{color:var(--navy)}
+.vsb b{display:block;font-size:15px;line-height:1.2}.vsb b.up{color:#16a34a}.vsb b.dn{color:#dc2626}.vsb b.eq{color:var(--navy)}
 .klist{display:flex;flex-direction:column;justify-content:center;padding:6px 14px}
 .kli{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
 .kli:last-child{border:0}
@@ -678,9 +680,9 @@ function renderKPI(){
   bid=0;
   const big=(k)=>{const {c,l}=S.IG,cur=c[k],ly=l[k],gl=kgoal('IG',k,ly),r=cur!=null&&gl.v?cur/gl.v:null;
     const gp=cur!=null&&gl.v!=null?cur-gl.v:null,gps=gp==null?'':`${gp>=0?'+':'−'}${Math.abs(gp).toFixed(1)} pp`;
-    const bd=r==null?'':r>=1?`<span class="badge ok">${KI.ok}Meta alcanzada (${gps})</span>`:r>=.9?`<span class="badge near">${KI.warn}Cerca de la meta (${gps})</span>`:`<span class="badge far">${KI.warn}Lejos de la meta (${gps})</span>`;
+    const bd=r==null?'':r>=1?`<span class="badge ok">${KI.ok}<span>Meta alcanzada<small>${gps}</small></span></span>`:r>=.9?`<span class="badge near">${KI.warn}<span>Cerca de la meta<small>${gps}</small></span></span>`:`<span class="badge far">${KI.warn}<span>Lejos de la meta<small>${gps}</small></span></span>`;
     const d=cur!=null&&ly!=null?cur-ly:null,dc=d==null?'eq':Math.abs(d)<.05?'eq':d>0?'up':'dn';
-    return `<div class="kb"><div class="kl"><h4>${k==='er'?'ER':'VTR'}</h4><small>${k==='er'?'(Engagement Rate)':'(Video Through Rate)'}</small><small>Instagram · ${k==='er'?'Feed':'videos de menos de 30 s'}</small><span class="goal">Meta: ${pp(gl.v)}${gl.prov?'*':''}</span></div>${bottle(cur,gl.v,kcolor(r))}
+    return `<div class="kb"><div class="kl"><h4>${k==='er'?'ER':'VTR'}</h4><small>${k==='er'?'(Engagement Rate)':'(Video Through Rate)'}</small><small class="ksp">Instagram · ${k==='er'?'Feed':'videos &lt;30 s'}</small><span class="goal">Meta: ${pp(gl.v)}${gl.prov?'*':''}</span></div>${bottle(cur,gl.v,kcolor(r))}
       <div class="kr">${bd}<div class="vsb">vs. ${KY-1}<b class="${dc}">${d==null?'—':(d>0?'▲ +':d<0?'▼ −':'')+Math.abs(d).toFixed(2)+' pp'}</b>${ly!=null?`(${ly.toFixed(2)}%)`:''}</div><span class="cnt2">${k==='er'?c.n+' posteos':c.nv+' videos'}</span></div></div>`};
   $('k-main').innerHTML=big('er')+big('vtr');
   const li=(g,k,name,sub)=>{const {c,l}=S[g],r=c[k]!=null?c[k]/KPI[k]:null;return `<div class="kli">${KI[g]}<span class="n">${name}<small>${sub?sub+' · ':''}Meta ${KPI[k]}%</small></span><span class="v" style="color:${kcolor(r)}">${pp(c[k])}</span>${delta(c[k],l[k])}</div>`};
