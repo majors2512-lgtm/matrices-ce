@@ -139,6 +139,7 @@ svg a{cursor:pointer}svg a circle{transition:r .15s}svg a:hover circle{r:9}
 .qchips{display:flex;gap:4px}.qchips button{font:600 12px Poppins,sans-serif;min-height:34px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:5px;padding:0 9px}
 .qchips button i{width:9px;height:9px;border-radius:50%;background:var(--qc)}
 .qchips button[aria-pressed=true]{background:var(--qb);border-color:var(--qc);color:var(--qt)}
+.tn{display:flex;align-items:center;gap:4px;margin-left:auto}.tn span{font-size:11.5px;color:var(--mute);margin-right:2px}.tn button{font:600 12px Poppins,sans-serif;min-height:34px;min-width:36px;border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--ink);cursor:pointer}.tn button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
 .tops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .lay-c .tops{grid-template-columns:minmax(0,1fr)}
 .tc{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
@@ -280,7 +281,7 @@ svg a{cursor:pointer}svg a circle{transition:r .15s}svg a:hover circle{r:9}
 </aside>
 <section class="card top"><h2 id="top-h"></h2>
 <p class="sub2">Usa el periodo o las fechas libres de arriba. Clic en una tarjeta para abrir el posteo.</p>
-<div class="tf"><div class="dd" id="ms-tdiv"></div><div class="dd" id="ms-tct"></div><div class="dd" id="ms-tcamp"></div><div class="qchips" id="t-q" role="group" aria-label="Cuadrantes"></div></div>
+<div class="tf"><div class="dd" id="ms-tdiv"></div><div class="dd" id="ms-tct"></div><div class="dd" id="ms-tcamp"></div><div class="qchips" id="t-q" role="group" aria-label="Cuadrantes"></div><div class="tn" id="t-n" role="group" aria-label="Cuántos posteos"><span>Ver top:</span><button type="button" data-n="3" aria-pressed="true">3</button><button type="button" data-n="5" aria-pressed="false">5</button><button type="button" data-n="10" aria-pressed="false">10</button></div></div>
 <div class="tops" id="tops"></div></section>
 </div>
 </main>
@@ -517,10 +518,11 @@ function embedUrl(r){let m;
   if(r.p==='TT'&&(m=r.link.match(/\/video\/(\d+)/)))return `https://www.tiktok.com/embed/v2/${m[1]}`;
   return ''}
 let topKey='';const tqs=new Set();
+let topN=3;
 function renderTop(c){
-  $('top-h').textContent=`Top 3 posteos por ${c.yl} · ${c.name}`;
-  const t=byTime(base()).filter(inSet('ms-tdiv','div')).filter(inSet('ms-tct','ct')).filter(inSet('ms-tcamp','camp')).filter(r=>!tqs.size||tqs.has(quad(r,c))).sort((a,b)=>b[c.y]-a[c.y]).slice(0,3);
-  const key=plat+t.map(r=>r.link).join('|');if(key===topKey)return;topKey=key;
+  $('top-h').textContent=`Top ${topN} posteos por ${c.yl} · ${c.name}`;
+  const t=byTime(base()).filter(inSet('ms-tdiv','div')).filter(inSet('ms-tct','ct')).filter(inSet('ms-tcamp','camp')).filter(r=>!tqs.size||tqs.has(quad(r,c))).sort((a,b)=>b[c.y]-a[c.y]).slice(0,topN);
+  const key=plat+topN+t.map(r=>r.link).join('|');if(key===topKey)return;topKey=key;
   if(!t.length){$('tops').innerHTML='<p class="sub2">No hay posteos con estos filtros.</p>';return}
   const eh=plat==='IG'?'460px':'580px';
   $('tops').innerHTML=t.map((r,i)=>{const u=embedUrl(r);return `<article class="tc" style="--eh:${eh}">
@@ -586,6 +588,7 @@ msMake('ms-camp','Campaña','Todas',()=>render());
 msMake('ms-tdiv','División','Todas',()=>{campOpts();renderTop(cfg())});
 msMake('ms-tct','Tipo de contenido','Todos',()=>{campOpts();renderTop(cfg())});
 msMake('ms-tcamp','Campaña','Todas',()=>renderTop(cfg()));
+$('t-n').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;topN=+b.dataset.n;document.querySelectorAll('#t-n button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderTop(cfg())});
 $('t-q').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.q;tqs.has(k)?tqs.delete(k):tqs.add(k);b.setAttribute('aria-pressed',tqs.has(k));renderTop(cfg())});
 $('reset').addEventListener('click',()=>{$('f-per').selectedIndex=0;['ms-div','ms-ct','ms-camp'].forEach(id=>MS[id].sel.clear());hidden.clear();rA=rB=ca=cb=null;$('cal-t').textContent='Fechas libres';$('cal-f').classList.remove('on');buildFilters();render()});
 document.querySelectorAll('#ptabs button').forEach(b=>b.addEventListener('click',()=>{plat=b.dataset.p;$('igv').style.display=plat==='IG'?'flex':'none';hidden.clear();document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));try{location.hash=plat==='IG'?'instagram':'tiktok'}catch(e){}buildFilters();calInit();render()}));
