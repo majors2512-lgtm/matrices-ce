@@ -179,6 +179,32 @@ svg a{cursor:pointer}svg a circle{transition:r .15s}svg a:hover circle{r:9}
 .sbox{display:flex;align-items:center;gap:7px;background:var(--white);border:1px solid var(--line);border-radius:8px;padding:0 10px;min-height:34px;min-width:190px}
 .sbox .ico{width:15px;height:15px;color:var(--mute)}.sbox input{border:0;outline:0;background:transparent;font:500 12.5px Poppins,sans-serif;color:var(--ink);width:100%;min-width:0}
 .sbox:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(29,78,216,.12)}
+#v-res:not([hidden]){display:flex;flex-direction:column;gap:18px}
+.rtop{display:flex;flex-direction:column;gap:10px}
+.gw{position:relative}
+.gchart .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s cubic-bezier(.3,.7,.3,1) forwards}
+.gchart .ar{opacity:0;animation:fadeIn .8s .35s forwards}.gchart .pt{opacity:0;animation:fadeIn .4s .8s forwards}
+.gchart .gl{opacity:0}.gchart .hv:hover+.gl,.gchart .gl.on{opacity:1}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pbars .tr i{animation:grow .9s cubic-bezier(.3,.7,.3,1)}@keyframes grow{from{width:0}}
+.dnt .arc{animation:arc 1.1s cubic-bezier(.3,.7,.3,1)}@keyframes arc{from{stroke-dasharray:0 999}}
+.rtip{position:fixed;z-index:30;pointer-events:none;background:var(--ink);color:var(--card);border-radius:8px;padding:7px 10px;font-size:11.5px;line-height:1.35;box-shadow:0 8px 20px rgba(0,0,0,.18);opacity:0;transition:opacity .12s;white-space:nowrap}
+.rtip b{display:block;font-size:14px}.rtip.on{opacity:1}
+.cmpw{position:relative}.cmpl{position:absolute;top:calc(100% + 4px);left:0;z-index:9;background:var(--white);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 28px rgba(11,42,122,.16);padding:5px;min-width:260px;max-height:280px;overflow:auto;display:none}
+.cmpl.open{display:block}.cmpl button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;background:none;font:500 12px Poppins,sans-serif;color:var(--ink);padding:7px 9px;border-radius:7px;cursor:pointer}
+.cmpl button:hover,.cmpl button.act{background:var(--sky)}.cmpl button small{color:var(--mute);font-weight:400}.cmpl mark{background:none;color:var(--blue);font-weight:700}
+.lhd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.dlb{display:flex;align-items:center;gap:6px;font:600 12px Poppins,sans-serif;color:#fff;background:var(--navy);border:0;border-radius:8px;padding:7px 12px;cursor:pointer;min-height:34px}.dlb .ico{width:15px;height:15px}
+.dlw{position:relative}.dlw .menu{left:auto;right:0}.dlw .menu button{display:flex;gap:8px;align-items:center;width:100%;border:0;background:none;text-align:left;font:500 12.5px Poppins,sans-serif;color:var(--ink);padding:8px 10px;border-radius:7px;cursor:pointer}.dlw .menu button:hover{background:var(--sky)}.dlw .menu small{display:block;color:var(--mute);font-size:10.5px}
+.ltw{overflow:auto;max-height:640px;border:1px solid var(--line);border-radius:10px}
+.ltab{border-collapse:collapse;font-size:11.5px;min-width:1500px;width:100%}
+.ltab th{position:sticky;top:0;background:var(--bg);font-weight:600;font-size:10.5px;text-align:left;padding:8px 9px;white-space:nowrap;cursor:pointer;user-select:none;z-index:1;border-bottom:1px solid var(--line)}
+.ltab th.n,.ltab td.n{text-align:right}.ltab th .ar2{color:var(--blue);margin-left:3px}
+.ltab td{padding:6px 9px;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+.ltab tr:hover td{background:var(--sky)}
+.ltab a{color:var(--blue);font-weight:600;text-decoration:none}.ltab a:hover{text-decoration:underline}
+.ltab .pf{display:inline-flex;align-items:center;gap:6px}.ltab .pf i{width:8px;height:8px;border-radius:50%}
+.lmore{display:flex;justify-content:center;gap:10px;align-items:center;margin-top:10px;font-size:11px;color:var(--mute)}.lmore button{font:600 12px Poppins,sans-serif;border:1px solid var(--line);background:var(--white);color:var(--navy);border-radius:8px;padding:6px 14px;cursor:pointer}
 .rtop{display:flex;flex-direction:column;gap:10px}.rtop .kfil{justify-content:flex-start}
 .rov{padding:20px 22px}
 .rbig{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
@@ -344,7 +370,7 @@ svg a{cursor:pointer}svg a circle{transition:r .15s}svg a:hover circle{r:9}
 </main>
 <main id="v-res" hidden>
 <div class="rtop"><div><h2 class="kt">Resumen ejecutivo</h2><p class="ksub" id="r-sub"></p></div>
-<div class="kfil"><label class="sbox"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="r-qc" type="search" placeholder="Buscar por campaña" aria-label="Buscar por campaña"></label><label class="sbox"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="r-qt" type="search" placeholder="Buscar por copy" aria-label="Buscar por copy"></label>
+<div class="kfil"><div class="cmpw"><label class="sbox"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="r-qc" type="search" placeholder="Buscar por campaña" aria-label="Buscar por campaña" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="r-qcl"></label><div class="cmpl" id="r-qcl" role="listbox"></div></div><label class="sbox"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="r-qt" type="search" placeholder="Buscar por copy" aria-label="Buscar por copy"></label>
 <div class="dd" id="ss-ry"></div><select id="r-y" style="display:none"></select><div class="wrap" id="rcal-w"><button class="field" id="rcal-f" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="rcal-t">Fechas libres</span></button></div><div class="dd" id="ms-rpl"></div><div class="dd" id="ms-rdiv"></div><div class="dd" id="ms-rct"></div><div class="dd" id="ms-rcamp"></div></div></div>
 <section class="card rov"><div class="rbig" id="r-big"></div><div class="rmini" id="r-mini"></div></section>
 <div class="rrow"><section class="card rcard"><h3>Pagado vs. orgánico</h3><p class="sub">Parte del alcance y de las interacciones del periodo</p><div id="r-org"></div></section>
@@ -353,7 +379,13 @@ svg a{cursor:pointer}svg a circle{transition:r .15s}svg a:hover circle{r:9}
 <div class="rrow" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><section class="card rcard" id="r-c1"></section><section class="card rcard" id="r-c2"></section></div>
 <div class="rsech"><div><h3>KPIs de la cuenta</h3><p id="r-kgran"></p></div></div>
 <div class="rrow" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><section class="card kc" id="r-k1"></section><section class="card kc" id="r-k2"></section></div>
+<section class="card rcard"><div class="lhd"><div><h3>Listado de posteos</h3><p class="sub" id="r-lsub"></p></div>
+<div class="dlw"><button class="dlb" id="r-dl" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Descargar</button><div class="menu" id="r-dlm">
+<button type="button" data-a="sheets"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></svg><span>Abrir en Google Sheets<small>Crea un Sheet nuevo en tu Drive con el listado</small></span></button>
+<button type="button" data-a="csv"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><span>Descargar CSV<small>Se puede importar en Sheets o Excel</small></span></button></div></div></div>
+<div class="ltw"><table class="ltab" id="r-ltab"></table></div><div class="lmore" id="r-lmore"></div></section>
 <footer class="kfoot" id="r-note"></footer>
+<div class="rtip" id="r-tip" role="tooltip"></div>
 </main>
 <div class="lsw" id="lsw"><span>Opción de diseño:</span><button data-l="a">A · Panel a la derecha</button><button data-l="b">B · Panel a la izquierda</button><button data-l="c">C · Top 3 al costado</button></div>
 <script>
@@ -396,7 +428,7 @@ const pct=(n,d)=>d?Math.round(n/d*100):0;
 
 function parseSheet(v){
   const h=v[0].map(x=>String(x).trim()),C=k=>h.indexOf(k);
-  const ix={d:C('Date'),p:C('Platform'),cat:C('Categoría'),prod:C('Product'),fmt:C('Formato'),camp:C('Campaign'),link:C('Enlace permanente'),txt:C('Descripción'),reach:C('Reach'),int:C('Total Interactions'),dur:C('Duración'),views:C('Video Views'),ct:C('Content Type'),w:C('Week'),cre:C('Type of creativity'),aud:C('Audience segment'),vtr:C('Retention'),er:C('ER'),org:C('Organic/Paid'),com:C('Comentarios'),shr:C('Shares'),imp:C('Impressions')};
+  const ix={d:C('Date'),p:C('Platform'),cat:C('Categoría'),prod:C('Product'),fmt:C('Formato'),camp:C('Campaign'),link:C('Enlace permanente'),txt:C('Descripción'),reach:C('Reach'),int:C('Total Interactions'),dur:C('Duración'),views:C('Video Views'),ct:C('Content Type'),w:C('Week'),cre:C('Type of creativity'),aud:C('Audience segment'),vtr:C('Retention'),er:C('ER'),org:C('Organic/Paid'),com:C('Comentarios'),phase:C('Phase'),clk:C('Clics'),img:C('Imagen'),shr:C('Shares'),imp:C('Impressions')};
   const num=x=>{const n=parseFloat(String(x??'').replace(/[,%\s]/g,''));return isNaN(n)?null:n};
   const cl=x=>{x=String(x??'').trim();return FIX[x]||x||'Sin dato'};
   const out=[];
@@ -408,7 +440,7 @@ function parseSheet(v){
     const wk=parseInt(r[ix.w]),cat=String(r[ix.cat]||'').trim();
     out.push({d:iso,y,m:mo,w:isNaN(wk)?0:wk,p:pc,div:CAT_DIV[cat]||'Sin clasificar',cat:cat||'Sin dato',prod:String(r[ix.prod]||''),fmt:String(r[ix.fmt]||'').trim(),
       camp:cl(r[ix.camp]),ct:cl(r[ix.ct]),cre:cl(r[ix.cre]),aud:cl(r[ix.aud]),link:String(r[ix.link]||'').trim(),txt:String(r[ix.txt]||'').replace(/​/g,'').slice(0,140),
-      reach:num(r[ix.reach]),int:num(r[ix.int]),dur:num(r[ix.dur]),er:num(r[ix.er]),views:num(r[ix.views]),vtr:num(r[ix.vtr]),org:ix.org>=0?String(r[ix.org]||'').trim():'',com:ix.com>=0?num(r[ix.com]):undefined,shr:ix.shr>=0?num(r[ix.shr]):undefined,imp:ix.imp>=0?num(r[ix.imp]):undefined});
+      reach:num(r[ix.reach]),int:num(r[ix.int]),dur:num(r[ix.dur]),er:num(r[ix.er]),views:num(r[ix.views]),vtr:num(r[ix.vtr]),org:ix.org>=0?String(r[ix.org]||'').trim():'',com:ix.com>=0?num(r[ix.com]):undefined,phase:ix.phase>=0?String(r[ix.phase]||'').trim():'',clk:ix.clk>=0?num(r[ix.clk]):undefined,img:ix.img>=0?String(r[ix.img]||'').trim():'',shr:ix.shr>=0?num(r[ix.shr]):undefined,imp:ix.imp>=0?num(r[ix.imp]):undefined});
   }
   return out;
 }
@@ -826,10 +858,10 @@ function lchart(bk,vals,opt){const W=560,H=opt.h||190,L=46,R=10,T=10,B=22,iw=W-L
   if(opt.goal)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(opt.goal)}" y2="${Y(opt.goal)}" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="5 4" opacity=".8"/>`;
   const segs=[];let cur=[];vals.forEach((v,i)=>{if(v==null){if(cur.length)segs.push(cur);cur=[]}else cur.push([X(i),Y(v)])});if(cur.length)segs.push(cur);
   g+=`<defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".18"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>`;
-  segs.forEach(sg=>{const d=smooth(sg);if(!opt.goal&&sg.length>1)g+=`<path d="${d}L${sg[sg.length-1][0].toFixed(1)} ${T+ih}L${sg[0][0].toFixed(1)} ${T+ih}Z" fill="url(#${id})"/>`;g+=`<path d="${d}" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`});
+  segs.forEach(sg=>{const d=smooth(sg);if(!opt.goal&&sg.length>1)g+=`<path class="ar" d="${d}L${sg[sg.length-1][0].toFixed(1)} ${T+ih}L${sg[0][0].toFixed(1)} ${T+ih}Z" fill="url(#${id})"/>`;g+=`<path class="ln" pathLength="1" d="${d}" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`});
   vals.forEach((v,i)=>{if(v==null)return;const ok=opt.goal?v>=opt.goal:null;
-    if(opt.goal||n<=16)g+=`<circle cx="${X(i)}" cy="${Y(v)}" r="${opt.goal?3.6:2.8}" fill="${ok==null?col:ok?'#4ade80':'#fbbf24'}" stroke="var(--card)" stroke-width="1.5"/>`;
-    const w=n===1?iw:iw/(n-1);g+=`<rect class="hv" x="${X(i)-w/2}" y="${T}" width="${w}" height="${ih}"><title>${esc(bk.list[i].ll)}: ${opt.fmt2(v)}</title></rect>`});
+    if(opt.goal||n<=40)g+=`<circle class="pt" cx="${X(i)}" cy="${Y(v)}" r="${opt.goal?3.6:n<=16?3:2.2}" fill="${ok==null?col:ok?'#4ade80':'#fbbf24'}" stroke="var(--card)" stroke-width="1.5"/>`;
+    const w=n===1?iw:iw/(n-1);g+=`<rect class="hv" x="${X(i)-w/2}" y="${T}" width="${w}" height="${ih}" data-l="${esc(bk.list[i].ll)}" data-v="${esc(opt.fmt2(v))}" data-s="${esc(opt.tipSub||'')}"/><g class="gl" pointer-events="none"><line x1="${X(i)}" x2="${X(i)}" y1="${T}" y2="${T+ih}" stroke="${col}" stroke-width="1" stroke-dasharray="2 3" opacity=".6"/><circle cx="${X(i)}" cy="${Y(v)}" r="5.5" fill="${col}" stroke="var(--card)" stroke-width="2"/></g>`});
   return `<svg class="gchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opt.name||'')}">${g}</svg>`}
 function spark(vals,goal){const W=110,H=26,n=vals.length,vv=vals.filter(v=>v!=null);if(!vv.length)return '';const mx=Math.max(...vv,goal||0)*1.1||1,X=i=>2+(W-4)*(n===1?.5:i/(n-1)),Y=v=>H-2-(H-4)*v/mx;
   const pts=vals.map((v,i)=>v==null?null:[X(i),Y(v)]).filter(Boolean);
@@ -861,7 +893,7 @@ function renderRes(soft){
   if(!cur.some(r=>r.org))$('r-org').innerHTML=`<p class="na2">Se llena con la columna "Organic/Paid" del Sheet al entrar con Google.</p>`;
   else{const O=cur.filter(r=>/^organic/i.test(r.org)),P=cur.filter(r=>/^paid/i.test(r.org));
     const dn=(t,k)=>{const o=sum(O.map(r=>r[k])),p=sum(P.map(r=>r[k])),tot=o+p||1,po=o/tot,C=2*Math.PI*44;
-      return `<div><h4>${t}</h4><div class="dnt"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="44" fill="none" stroke="var(--line)" stroke-width="14"/><circle cx="60" cy="60" r="44" fill="none" stroke="#93c5fd" stroke-width="14"/><circle cx="60" cy="60" r="44" fill="none" stroke="var(--blue)" stroke-width="14" stroke-dasharray="${(C*po).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 60 60)" stroke-linecap="butt"/><text x="60" y="57" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">${kfmt(o+p)}</text><text x="60" y="73" text-anchor="middle" font-size="9" fill="var(--mute)">total</text></svg>
+      return `<div><h4>${t}</h4><div class="dnt"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="44" fill="none" stroke="var(--line)" stroke-width="14"/><circle cx="60" cy="60" r="44" fill="none" stroke="#93c5fd" stroke-width="14"/><circle cx="60" cy="60" r="44" fill="none" class="arc" stroke="var(--blue)" stroke-width="14" stroke-dasharray="${(C*po).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 60 60)" stroke-linecap="butt"/><text x="60" y="57" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">${kfmt(o+p)}</text><text x="60" y="73" text-anchor="middle" font-size="9" fill="var(--mute)">total</text></svg>
         <div class="lgd"><div><span><i style="background:var(--blue)"></i>Orgánico · ${Math.round(po*100)}%</span><b>${nf.format(Math.round(o))}</b></div><div><span><i style="background:#93c5fd"></i>Pagado · ${100-Math.round(po*100)}%</span><b>${nf.format(Math.round(p))}</b></div></div></div></div>`};
     $('r-org').innerHTML=`<div class="dnts">${dn('Alcance','reach')}${dn('Interacciones','int')}</div><p class="na2" style="padding-bottom:0">${nf.format(O.length)} posteos orgánicos · ${nf.format(P.length)} pagados</p>`}
   // Learnings
@@ -872,8 +904,8 @@ function renderRes(soft){
       L.push(`<b>${esc(bk.list[bi].ll[0].toUpperCase()+bk.list[bi].ll.slice(1))}</b> fue ${bk.g==='m'?'el mes':bk.g==='w'?'la semana':'el día'} con más alcance (${kfmt(rs[bi])})${tc&&tc[0]!=='Sin dato'?`, impulsado por <b>${esc(tc[0])}</b>`:''}.`)}
     const bp={};cur.forEach(r=>{const g=Object.keys(RPG).find(k=>k!=='ALL'&&RPG[k].c.includes(r.p));bp[g]=(bp[g]||0)+(r.reach||0)});const tp=Object.entries(bp).sort((a,b)=>b[1]-a[1])[0];
     if(tp&&T.reach)L.push(`<b>${RPG[tp[0]].n}</b> aportó el ${Math.round(tp[1]/T.reach*100)}% del alcance total.`);
-    const cg={};cur.filter(r=>r.er!=null&&r.camp&&r.camp!=='Sin dato').forEach(r=>(cg[r.camp]=cg[r.camp]||[]).push(r.er));const ce=Object.entries(cg).filter(([,a])=>a.length>=5).map(([k,a])=>[k,mean(a),a.length]).sort((a,b)=>b[1]-a[1])[0];
-    if(ce)L.push(`La campaña con mejor ER fue <b>${esc(ce[0])}</b> (${ce[1].toFixed(2)}% en ${ce[2]} posteos).`);
+    const cg={};cur.filter(r=>r.p==='IG'&&r.er!=null&&r.camp&&r.camp!=='Sin dato').forEach(r=>(cg[r.camp]=cg[r.camp]||[]).push(r.er));const ce=Object.entries(cg).filter(([,a])=>a.length>=3).map(([k,a])=>[k,mean(a),a.length]).sort((a,b)=>b[1]-a[1])[0];
+    if(ce)L.push(`La campaña con mejor ER en Instagram fue <b>${esc(ce[0])}</b> (${ce[1].toFixed(2)}% en ${ce[2]} posteos de IG Feed).`);
     const fg={};cur.filter(r=>r.p==='IG'&&r.er!=null).forEach(r=>(fg[r.fmt]=fg[r.fmt]||[]).push(r.er));const fe=Object.entries(fg).filter(([,a])=>a.length>=3).map(([k,a])=>[FMTN[k]||k,mean(a)]).sort((a,b)=>b[1]-a[1]);
     if(fe.length>1)L.push(`En IG Feed, <b>${esc(fe[0][0])}</b> tiene el mejor ER (${fe[0][1].toFixed(2)}%) y <b>${esc(fe[fe.length-1][0])}</b> el más bajo (${fe[fe.length-1][1].toFixed(2)}%).`);
     if(T.vtr!=null||T.er!=null)L.push(`El VTR de videos de 30 s o menos va en <b>${pp(T.vtr)}</b> (${T.vtr!=null&&T.vtr>=KPI.vtr?'cumple':'no cumple'} la meta de ${KPI.vtr}%) y el ER en <b>${pp(T.er)}</b> (${T.er!=null&&T.er>=KPI.er?'cumple':'no cumple'} la meta de ${KPI.er}%).`);
@@ -889,11 +921,11 @@ function renderRes(soft){
   const fK={fmt:kfmt,fmt2:v=>nf.format(Math.round(v))},fP={fmt:v=>(v%1?v.toFixed(1):v)+'%',fmt2:v=>v.toFixed(2)+'%'};
   const tR=sum(cp.map(r=>r.reach)),tI=sum(cp.map(r=>r.int)),eP=mean(cp.filter(r=>r.er!=null).map(r=>r.er));
   const bp2={};cp.forEach(r=>{bp2[r.p]=(bp2[r.p]||0)+(r.reach||0)});const pmx=Math.max(...Object.values(bp2),1);
-  $('r-c1').innerHTML=`<div class="ctit"><h4>Alcance ${gn} <small>· ${pn}</small></h4><b>${kfmt(tR)}</b></div>${lchart(bk,sR,{...fK,name:'Alcance'})}
+  $('r-c1').innerHTML=`<div class="ctit"><h4>Alcance ${gn} <small>· ${pn}</small></h4><b>${kfmt(tR)}</b></div>${lchart(bk,sR,{...fK,name:'Alcance',tipSub:'alcance total'})}
     <div class="cdiv"></div><div class="ctit"><h4>Alcance por plataforma</h4><small>suma del periodo</small></div>
     <div class="pbars">${Object.entries(bp2).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="pr"><span>${PNAME[k]}</span><span class="tr"><i style="width:${(v/pmx*100).toFixed(1)}%;background:${PCOL[k]}"></i></span><span class="vv">${kfmt(v)}<small>${tR?Math.round(v/tR*100):0}%</small></span></div>`).join('')||'<p class="na2">Sin datos.</p>'}</div>`;
-  $('r-c2').innerHTML=`<div class="ctit"><h4>Interacciones ${gn} <small>· ${pn}</small></h4><b>${kfmt(tI)}</b></div>${lchart(bk,sI,{...fK,name:'Interacciones',color:'#7c3aed'})}
-    <div class="cdiv"></div><div class="ctit"><h4>ER promedio ${gn} <small>· ${pn}</small></h4><b>${pp(eP)}</b></div>${lchart(bk,sE,{...fP,name:'ER',goal:KPI.er,h:170})}
+  $('r-c2').innerHTML=`<div class="ctit"><h4>Interacciones ${gn} <small>· ${pn}</small></h4><b>${kfmt(tI)}</b></div>${lchart(bk,sI,{...fK,name:'Interacciones',color:'#7c3aed',tipSub:'interacciones totales'})}
+    <div class="cdiv"></div><div class="ctit"><h4>ER promedio ${gn} <small>· ${pn}</small></h4><b>${pp(eP)}</b></div>${lchart(bk,sE,{...fP,name:'ER',goal:KPI.er,h:170,tipSub:'ER promedio'})}
     <div class="lg" style="display:flex;gap:14px;font-size:10px;color:var(--mute);margin-top:4px"><span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ade80;margin-right:5px"></i>Arriba de la meta</span><span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#fbbf24;margin-right:5px"></i>Debajo de la meta</span><span>- - - Meta ${KPI.er}%</span></div>`;
   // KPIs de la cuenta
   $('r-kgran').textContent=`Avance ${gn} contra las metas: VTR ${KPI.vtr}% en videos de 30 s o menos y ER ${KPI.er}% en Instagram Feed.`;
@@ -901,7 +933,7 @@ function renderRes(soft){
     return `<div class="hd"><div><h3>${o.title}</h3><p class="sub">${o.sub}</p></div>${o.val!=null?`<span class="pill ${ok?'ok':'no'}">${ok?'Cumple':'No cumple'}</span>`:''}</div>${o.chips||''}
       <div class="bn"><b style="color:${o.val==null?'var(--mute)':ok?'#15803d':'#b45309'}">${cu(o.val,2,'%')}</b><span>${d==null?'':d>=0?`+${d.toFixed(2)} pp arriba de la meta`:`faltan ${Math.abs(d).toFixed(2)} pp para la meta`}</span></div>
       <div class="st"><div><span>${o.nl}</span><b>${nf.format(o.rows.length)}</b></div><div><span>Llegan a ${o.goal}% solos</span><b>${o.rows.length?Math.round(o.rows.filter(r=>r[o.k]>=o.goal).length/o.rows.length*100):0}%</b></div><div><span>${bk.g==='m'?'Meses':bk.g==='w'?'Semanas':'Días'} que cumplen</span><b>${met} de ${tot}</b></div><div><span>Último ${bk.g==='m'?'mes':bk.g==='w'?'semana':'día'}${li?' · '+bk.list[li[1]].lb:''}</span><b>${li?li[0].toFixed(2)+'%':'—'}</b></div></div>
-      ${lchart(bk,ser,{fmt:v=>(v%1?v.toFixed(1):v)+'%',fmt2:v=>v.toFixed(2)+'%',goal:o.goal,name:o.title,h:170})}
+      ${lchart(bk,ser,{fmt:v=>(v%1?v.toFixed(1):v)+'%',fmt2:v=>v.toFixed(2)+'%',goal:o.goal,name:o.title,h:170,tipSub:o.k==='vtr'?'VTR promedio':'ER promedio'})}
       <div class="lg"><span><i style="background:#4ade80"></i>${bk.g==='m'?'Mes':bk.g==='w'?'Semana':'Día'} que cumple</span><span><i style="background:#fbbf24"></i>${bk.g==='m'?'Mes':bk.g==='w'?'Semana':'Día'} que no cumple</span><span><em></em>Meta ${o.goal}%</span></div>
       <table class="ktab"><thead><tr><th>${o.gl}</th><th>${o.nl}</th><th>${o.k==='vtr'?'VTR':'ER'} prom.</th><th>Cumplen solos</th><th style="text-align:center">${gn[0].toUpperCase()+gn.slice(1)}</th><th>Estado</th></tr></thead><tbody>${o.groups.map(([nm,col,rs])=>{const v=mean(rs.map(r=>r[o.k])),g=v!=null&&v>=o.goal;
         return `<tr><td>${col?`<span class="dot" style="background:${col}"></span>`:''}${esc(nm)}</td><td>${nf.format(rs.length)}</td><td style="color:${g?'#15803d':'#b45309'}">${pp(v)}</td><td>${rs.length?Math.round(rs.filter(r=>r[o.k]>=o.goal).length/rs.length*100):0}%</td><td style="text-align:center">${spark(bser(rs,bk,x=>mean(x.map(r=>r[o.k]))),o.goal)}</td><td><span class="sd" style="background:${g?'#16a34a':'#d97706'}"></span></td></tr>`}).join('')||'<tr><td colspan="6">Sin datos</td></tr>'}</tbody></table>`};
@@ -916,8 +948,84 @@ function renderRes(soft){
   $('r-k2').innerHTML=kcard({title:'ER en Instagram Feed',sub:`Solo feed (sin Stories) · promedio por posteo · meta ${KPI.er}%`,k:'er',goal:KPI.er,val:mean(ig.map(r=>r.er)),rows:ig,nl:'Posts',gl:'Formato',
     groups:Object.entries(fm).sort((a,b)=>b[1].length-a[1].length).map(([k,rs])=>[FMTN[k]||k||'Sin formato',null,rs])});
   $('r-note').innerHTML=`<p><b>Cómo se calcula:</b> Alcance, Interacciones, Reproducciones y Comentarios son sumas de todos los posteos del periodo (orgánicos y pagados, todas las plataformas salvo que filtres). ER = promedio por posteo. VTR = promedio de los videos de 30 s o menos (columna Retention). Las búsquedas filtran por texto dentro del nombre de la campaña o del copy.</p>`;
-  if(!soft)countUp($('v-res'));
+  countUp($('v-res'));rList(cur);
 }
+// ----- Listado de posteos -----
+const ISSTORY=r=>r.p==='IGS'||r.p==='FBS';
+const plink=r=>{const ok=u=>/^https?:\/\//i.test(u||'');return ISSTORY(r)&&ok(r.img)?r.img:ok(r.link)?r.link:ok(r.img)?r.img:''}; // en Stories el testigo viene en "Imagen"
+const n0=v=>v==null||v===undefined?'':nf.format(Math.round(v)),p2=v=>v==null?'':v.toFixed(2)+'%';
+const LCOL=[
+  ['d','Fecha de publicación',r=>fd(r.d),r=>r.d],
+  ['p','Plataforma',r=>`<span class="pf"><i style="background:${PCOL[r.p]}"></i>${PNAME[r.p]}</span>`,r=>PNAME[r.p]],
+  ['cat','Categoría',r=>esc(r.cat),r=>r.cat],
+  ['prod','Producto',r=>esc(r.prod),r=>r.prod],
+  ['fmt','Formato',r=>esc(r.fmt),r=>r.fmt],
+  ['camp','Campaña',r=>esc(r.camp),r=>r.camp],
+  ['phase','Fase',r=>esc(r.phase&&r.phase!=='N/A'?r.phase:''),r=>r.phase&&r.phase!=='N/A'?r.phase:''],
+  ['link','Enlace permanente',r=>{const u=plink(r);return u?`<a href="${esc(u)}" target="_blank" rel="noopener">Ver posteo ↗</a>`:''},r=>plink(r)],
+  ['reach','Alcance',r=>n0(r.reach),r=>r.reach,1],
+  ['int','Interacciones',r=>n0(r.int),r=>r.int,1],
+  ['clk','Clics',r=>n0(r.clk),r=>r.clk,1],
+  ['views','Video Views',r=>n0(r.views),r=>r.views,1],
+  ['ct','Tipo de contenido',r=>esc(r.ct),r=>r.ct],
+  ['w','Semana',r=>r.w||'',r=>r.w,1],
+  ['org','Orgánico / Pagado',r=>r.org?(/^paid/i.test(r.org)?'Pagado':/^organic/i.test(r.org)?'Orgánico':esc(r.org)):'',r=>r.org?(/^paid/i.test(r.org)?'Pagado':/^organic/i.test(r.org)?'Orgánico':r.org):''],
+  ['vtr','VTR',r=>r.vtr?p2(r.vtr):'',r=>r.vtr||null,1],
+  ['er','ER',r=>p2(r.er),r=>r.er,1]];
+let LS={k:'d',dir:-1},LN=100,LROWS=[];
+function rList(cur){LROWS=cur;LN=100;drawList()}
+function sortedL(){const c=LCOL.find(x=>x[0]===LS.k),f=c[3];return [...LROWS].sort((a,b)=>{const x=f(a),y=f(b);if(x==null||x==='')return 1;if(y==null||y==='')return -1;return (typeof x==='number'?x-y:String(x).localeCompare(String(y),'es'))*LS.dir})}
+function drawList(){const rs=sortedL();
+  $('r-lsub').textContent=`${nf.format(rs.length)} ${rs.length===1?'posteo':'posteos'} con los filtros y búsquedas activos · clic en un encabezado para ordenar`;
+  $('r-ltab').innerHTML=`<thead><tr>${LCOL.map(c=>`<th class="${c[4]?'n':''}" data-k="${c[0]}">${c[1]}${LS.k===c[0]?`<span class="ar2">${LS.dir>0?'▲':'▼'}</span>`:''}</th>`).join('')}</tr></thead><tbody>${rs.slice(0,LN).map(r=>`<tr>${LCOL.map(c=>`<td class="${c[4]?'n':''}">${c[2](r)}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${LCOL.length}">Sin posteos con estos filtros.</td></tr>`}</tbody>`;
+  $('r-lmore').innerHTML=rs.length>LN?`<span>Mostrando ${nf.format(LN)} de ${nf.format(rs.length)}</span><button type="button" data-m="more">Ver 100 más</button><button type="button" data-m="all">Ver todos</button>`:''}
+$('r-ltab').addEventListener('click',e=>{const th=e.target.closest('th');if(!th)return;const k=th.dataset.k;LS=LS.k===k?{k,dir:-LS.dir}:{k,dir:['d','reach','int','clk','views','w','vtr','er'].includes(k)?-1:1};drawList()});
+$('r-lmore').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;LN=b.dataset.m==='all'?LROWS.length:LN+100;drawList()});
+// Descarga
+function listMatrix(forSheets){const rs=sortedL();return [LCOL.map(c=>c[1]),...rs.map(r=>LCOL.map(c=>{const v=c[3](r);if(c[0]==='link'&&v&&forSheets)return `=HYPERLINK("${String(v).replace(/"/g,'""')}","Ver posteo")`;if(c[0]==='d')return fd(v);if((c[0]==='vtr'||c[0]==='er')&&v!=null)return forSheets?v/100:v.toFixed(2)+'%';return v==null?'':v}))]}
+function dlCSV(){const m=listMatrix(false),csv='﻿'+m.map(r=>r.map(v=>{v=String(v);return /[",\n;]/.test(v)?`"${v.replace(/"/g,'""')}"`:v}).join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=`posteos_${new Date().toISOString().slice(0,10)}.csv`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+let sheetsTC=null;
+function toSheets(){
+  if(!AUTH.clientId||!window.google||!google.accounts){dlCSV();$('r-lsub').textContent='En la vista previa no se puede crear el Sheet; se descargó el CSV.';return}
+  const w=window.open('about:blank','_blank');if(w)w.document.write('<p style="font:14px sans-serif;padding:20px">Creando el Google Sheet…</p>');
+  const run=async tok=>{try{const H={Authorization:'Bearer '+tok,'Content-Type':'application/json'},m=listMatrix(true);
+      const title=`Posteos CE · ${$('r-sub').textContent.split(' · ')[0]}`;
+      const c=await fetch('https://sheets.googleapis.com/v4/spreadsheets',{method:'POST',headers:H,body:JSON.stringify({properties:{title},sheets:[{properties:{title:'Posteos',gridProperties:{frozenRowCount:1}}}]})}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+      await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${c.spreadsheetId}/values/Posteos!A1?valueInputOption=USER_ENTERED`,{method:'PUT',headers:H,body:JSON.stringify({values:m})}).then(r=>{if(!r.ok)throw new Error(r.status)});
+      const sid=c.sheets[0].properties.sheetId,nr=m.length;
+      await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${c.spreadsheetId}:batchUpdate`,{method:'POST',headers:H,body:JSON.stringify({requests:[
+        {repeatCell:{range:{sheetId:sid,startRowIndex:0,endRowIndex:1},cell:{userEnteredFormat:{textFormat:{bold:true},backgroundColor:{red:.89,green:.95,blue:.99}}},fields:'userEnteredFormat(textFormat,backgroundColor)'}},
+        {repeatCell:{range:{sheetId:sid,startRowIndex:1,endRowIndex:nr,startColumnIndex:15,endColumnIndex:17},cell:{userEnteredFormat:{numberFormat:{type:'PERCENT',pattern:'0.00%'}}},fields:'userEnteredFormat.numberFormat'}},
+        {repeatCell:{range:{sheetId:sid,startRowIndex:1,endRowIndex:nr,startColumnIndex:8,endColumnIndex:12},cell:{userEnteredFormat:{numberFormat:{type:'NUMBER',pattern:'#,##0'}}},fields:'userEnteredFormat.numberFormat'}},
+        {autoResizeDimensions:{dimensions:{sheetId:sid,dimension:'COLUMNS',startIndex:0,endIndex:LCOL.length}}}]})});
+      if(w)w.location.href=c.spreadsheetUrl;else window.open(c.spreadsheetUrl,'_blank')}
+    catch(e){if(w)w.close();$('r-lsub').textContent='No se pudo crear el Google Sheet ('+e.message+'). Prueba con "Descargar CSV".'}};
+  if(!sheetsTC)sheetsTC=google.accounts.oauth2.initTokenClient({client_id:AUTH.clientId,scope:'https://www.googleapis.com/auth/drive.file',callback:resp=>{if(resp.error||!resp.access_token){if(w)w.close();$('r-lsub').textContent='No se dio permiso para crear el Sheet.';return}run(resp.access_token)}});
+  sheetsTC.requestAccessToken()}
+$('r-dl').addEventListener('click',e=>{e.stopPropagation();const m=$('r-dlm');closeMenus(m);m.classList.toggle('open')});
+$('r-dlm').addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;$('r-dlm').classList.remove('open');b.dataset.a==='csv'?dlCSV():toSheets()});
+// Sugerencias del buscador de campañas
+let sgI=-1;
+function sugg(){const q=norm($('r-qc').value.trim()),box=$('r-qcl');if(!q){box.classList.remove('open');$('r-qc').setAttribute('aria-expanded','false');return}
+  const cnt={};ALLD.forEach(r=>{if(r.camp&&r.camp!=='Sin dato'&&norm(r.camp).includes(q))cnt[r.camp]=(cnt[r.camp]||0)+1});
+  const L=Object.entries(cnt).sort((a,b)=>norm(a[0]).indexOf(q)-norm(b[0]).indexOf(q)||b[1]-a[1]).slice(0,12);sgI=-1;
+  if(!L.length){box.innerHTML='<button type="button" disabled>Sin campañas con ese nombre</button>';}
+  else box.innerHTML=L.map(([c,n])=>{const i=norm(c).indexOf(q);return `<button type="button" role="option" data-c="${esc(c)}"><span>${esc(c.slice(0,i))}<mark>${esc(c.slice(i,i+q.length))}</mark>${esc(c.slice(i+q.length))}</span><small>${n} posteos</small></button>`}).join('');
+  box.classList.add('open');$('r-qc').setAttribute('aria-expanded','true')}
+function pickC(c){const ms=MS['ms-rcamp'];$('r-qc').value=c;$('r-qcl').classList.remove('open');$('r-qc').setAttribute('aria-expanded','false');renderRes(true)}
+$('r-qc').addEventListener('input',sugg);$('r-qc').addEventListener('focus',sugg);
+$('r-qc').addEventListener('keydown',e=>{const bs=[...$('r-qcl').querySelectorAll('button[data-c]')];if(!bs.length)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sgI=(sgI+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;bs.forEach((b,i)=>b.classList.toggle('act',i===sgI))}
+  else if(e.key==='Enter'&&sgI>=0){e.preventDefault();pickC(bs[sgI].dataset.c)}else if(e.key==='Escape')$('r-qcl').classList.remove('open')});
+$('r-qcl').addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button[data-c]');if(b)pickC(b.dataset.c)});
+document.addEventListener('click',e=>{if(!e.target.closest('.cmpw'))$('r-qcl').classList.remove('open')});
+// Tooltip de las gráficas
+$('v-res').addEventListener('mouseover',e=>{const h=e.target.closest('.hv');const t=$('r-tip');if(!h){t.classList.remove('on');return}
+  t.innerHTML=`${h.dataset.l}<b>${h.dataset.v}</b>${h.dataset.s?`<span style="opacity:.7;font-size:10.5px">${h.dataset.s}</span>`:''}`;t.classList.add('on')});
+$('v-res').addEventListener('mousemove',e=>{const t=$('r-tip');if(!t.classList.contains('on'))return;const x=Math.min(e.clientX+14,innerWidth-t.offsetWidth-8);t.style.left=x+'px';t.style.top=(e.clientY-t.offsetHeight-12)+'px'});
+$('v-res').addEventListener('mouseleave',()=>$('r-tip').classList.remove('on'));
+
 const FMTN={Reel:'Reels',Carousel:'Carrusel',Photo:'Foto','False mosaic':'Falso mosaico',Video:'Video'};
 function setView(v){view=v;document.querySelectorAll('.vnav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));$('v-cuad').hidden=v!=='cuad';$('v-kpi').hidden=v!=='kpi';$('v-res').hidden=v!=='res';closeMenus();if(v==='kpi')renderKPI();else if(v==='res')renderRes();else{draw()}}
 document.querySelectorAll('.vnav button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
