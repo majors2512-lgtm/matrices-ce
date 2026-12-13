@@ -1052,16 +1052,16 @@ async function loadLive(token){
   gate.style.display='none';start(parseSheet(j.values||[]));
 }
 function onToken(resp){
-  if(resp.error){gerr.textContent='No se completó el inicio de sesión.';return}
+  if(resp.error){gerr.textContent='No se completó el inicio de sesión'+(resp.error==='access_denied'?': no diste permiso para leer el Sheet.':'. Intenta de nuevo.');return}
   try{sessionStorage.setItem('cm-tok',JSON.stringify({t:resp.access_token,exp:Date.now()+(resp.expires_in-60)*1000}))}catch(e){}
-  loadLive(resp.access_token).catch(e=>{gate.style.display='flex';gerr.textContent=e.message})
+  loadLive(resp.access_token).catch(e=>{gate.style.display='flex';$('gmsg').textContent='No se pudo abrir el dashboard.';gerr.textContent=e.message})
 }
 if(!AUTH.clientId){
-  fetch(DATA_URL).then(r=>r.json()).then(start).catch(()=>{$('cnt').textContent='No se pudieron cargar los datos.'});
+  fetch(DATA_URL).then(r=>{if(!r.ok)throw 0;return r.json()}).then(start).catch(()=>{$('cnt').textContent='No hay datos: esta copia no tiene inicio de sesión con Google (AUTH.clientId vacío) ni un data.json local. Abre la versión publicada en GitHub Pages y entra con Google.'});
 }else{
   gate.style.display='flex';
   let saved=null;try{saved=JSON.parse(sessionStorage.getItem('cm-tok')||'null')}catch(e){}
-  if(saved&&saved.exp>Date.now())loadLive(saved.t).catch(e=>{gerr.textContent=e.message});
+  if(saved&&saved.exp>Date.now())loadLive(saved.t).catch(e=>{try{sessionStorage.removeItem('cm-tok')}catch(_){}gate.style.display='flex';$('gmsg').textContent='Tu sesión expiró. Vuelve a entrar con Google.';gerr.textContent=e.message});
   const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;
   sc.onload=()=>{tokenClient=google.accounts.oauth2.initTokenClient({client_id:AUTH.clientId,scope:'openid email https://www.googleapis.com/auth/spreadsheets.readonly',hd:AUTH.domain&&!AUTH.emails.length?AUTH.domain:undefined,callback:onToken})};
   document.head.appendChild(sc);
