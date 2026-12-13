@@ -399,7 +399,7 @@ const AUTH={
   domain:'ganem.mx',           // dominio de correo aceptado; vacío = cualquier cuenta con acceso al Sheet
   emails:['majo.rs2512@gmail.com'], // correos extra aceptados fuera del dominio (quedan visibles en el código público)
   sheetId:'1l9JDgii4teeg86vNsAzNafEbkixMF_1zQBsOhME6sxY', // SAMSUNG_CE_MENSUAL
-  range:'Query_CE!A1:BH',
+  range:"'Copy of Query_CE'!A1:BH", // la pestaña Query_CE quedó vacía (se borró su fórmula QUERY); esta copia tiene los datos
   from:'', to:''  // ventana de fechas opcional (AAAA-MM-DD); vacío = todas las fechas
 };
 const DATA_URL='data.json';
@@ -427,7 +427,9 @@ const fd=s=>s.split('-').reverse().join('/');
 const pct=(n,d)=>d?Math.round(n/d*100):0;
 
 function parseSheet(v){
+  if(!v.length)throw new Error('La pestaña del Sheet ('+AUTH.range.split('!')[0]+') está vacía.');
   const h=v[0].map(x=>String(x).trim()),C=k=>h.indexOf(k);
+  if(C('Date')<0||C('Platform')<0)throw new Error('La pestaña del Sheet ('+AUTH.range.split('!')[0]+') no tiene los encabezados Date y Platform en la fila 1. Revisa que su fórmula siga ahí.');
   const ix={d:C('Date'),p:C('Platform'),cat:C('Categoría'),prod:C('Product'),fmt:C('Formato'),camp:C('Campaign'),link:C('Enlace permanente'),txt:C('Descripción'),reach:C('Reach'),int:C('Total Interactions'),dur:C('Duración'),views:C('Video Views'),ct:C('Content Type'),w:C('Week'),cre:C('Type of creativity'),aud:C('Audience segment'),vtr:C('Retention'),er:C('ER'),org:C('Organic/Paid'),com:C('Comentarios'),phase:C('Phase'),clk:C('Clics'),img:C('Imagen'),shr:C('Shares'),imp:C('Impressions')};
   const num=x=>{const n=parseFloat(String(x??'').replace(/[,%\s]/g,''));return isNaN(n)?null:n};
   const cl=x=>{x=String(x??'').trim();return FIX[x]||x||'Sin dato'};
