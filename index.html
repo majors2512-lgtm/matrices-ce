@@ -264,11 +264,10 @@ svg a{cursor:pointer}svg a circle{transition:r .15s}svg a:hover circle{r:9}
 .kb .goal{display:inline-block;margin-top:8px;background:var(--sky);color:var(--navy);font-weight:600;font-size:10.5px;border-radius:8px;padding:4px 9px}
 .kb .cnt2{font-size:10px;color:var(--mute)}
 .kb .kl small.ksp{font-size:10px;margin-top:3px;opacity:.9}
-.kb svg.b{width:clamp(96px,8vw,130px);height:auto;display:block;filter:drop-shadow(0 6px 10px rgba(11,42,122,.12))}.kb svg.b.estrella{width:clamp(120px,10vw,160px)}
+.kb svg.b{width:clamp(96px,8vw,130px);height:auto;display:block;filter:drop-shadow(0 6px 10px rgba(11,42,122,.12))}
 .khd{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:10px 14px 8px;border-bottom:1px solid var(--line)}
 .khd .igl{width:34px;height:34px;border-radius:10px;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%);display:flex;align-items:center;justify-content:center;flex:none}
 .khd .igl .ico{width:20px;height:20px;color:#fff!important}.khd b{font-size:15px;display:block;line-height:1.1}.khd small{font-size:10.5px;color:var(--mute)}
-.kshp{margin-left:auto;display:flex;align-items:center;gap:4px;font-size:11px;color:var(--mute)}.kshp button{font:600 11.5px Poppins,sans-serif;border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--ink);padding:4px 10px;min-height:30px;cursor:pointer}.kshp button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
 .kb .kl small.ksp{display:flex!important;align-items:center;gap:4px}.kb .kl small.ksp .ico{width:13px;height:13px}
 .kb .liq{animation:fillUp 1.8s cubic-bezier(.22,.8,.3,1) both}
 .kb .wave{animation:wave 2.6s linear infinite}
@@ -738,16 +737,14 @@ function kcolor(r){return r==null?'#94a3b8':r>=1?'#16a34a':r>=.9?'#4ade80':r>=.7
 let KY=2026,bid=0;
 const pp=v=>v!=null?v.toFixed(2)+'%':'—';
 function delta(cur,ly){if(KCM)return '';if(cur==null||ly==null)return `<span class="dl eq">sin dato ${cur==null?KY:KY-1}</span>`;const d=cur-ly,c=Math.abs(d)<.05?'eq':d>0?'up':'dn';return `<span class="dl ${c}" title="${KY-1}: ${ly.toFixed(2)}%">${d>0?'▲':d<0?'▼':'='} ${d>0?'+':d<0?'−':''}${Math.abs(d).toFixed(2)} pp <small>vs. ${KY-1}</small></span>`}
-// Recipiente (vaso o estrella): la línea punteada (meta) siempre está al 70% de la altura; el líquido sube según valor/meta y se anima al cargar.
+// Vaso: la línea punteada (meta) siempre está al 70% de la altura; el líquido sube según valor/meta y se anima al cargar.
 const SHAPES={
   vaso:{w:140,h:272,top:26,bot:252,path:'M12 14h116l-14 236a16 16 0 0 1-16 16H42a16 16 0 0 1-16-16z',
     deco:'<path d="M26 34l10 200" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".45"/><path d="M40 34l3 60" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".3"/>',
-    rim:'<ellipse cx="70" cy="14" rx="58" ry="6" fill="none" stroke="var(--skyb)" stroke-width="3"/>'},
-  estrella:{w:140,h:136,top:6,bot:128,path:'M70 4l19.6 40.6 44.6 6.3-32.4 31.3 7.8 44.4L70 105.6l-39.6 21 7.8-44.4L5.8 50.9l44.6-6.3z',
-    deco:'<path d="M42 58l12 3" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5"/>',rim:''}};
-let KSHAPE=(()=>{try{return localStorage.getItem('cm-kshape')||'vaso'}catch(e){return 'vaso'}})();if(!SHAPES[KSHAPE])KSHAPE='vaso';
+    rim:'<ellipse cx="70" cy="14" rx="58" ry="6" fill="none" stroke="var(--skyb)" stroke-width="3"/>'}};
+const KSHAPE='vaso';
 function bottle(val,goal,col){const S=SHAPES[KSHAPE],W=S.w,H=S.h,id='bc'+(bid++),r=val!=null&&goal?val/goal:0,lv=Math.max(0,Math.min(1,r*.7)),top=S.top,bot=S.bot,h=bot-top,y=bot-h*lv,gy=bot-h*.7,path=S.path;
-  const st=KSHAPE==='estrella',ty=st?Math.min(bot-14,Math.max(78,y+24)):Math.min(bot-16,Math.max(y+30,gy+30)),lt=st?lv>.45:lv>.3,fs=st?19:23;
+  const st=false,ty=Math.min(bot-16,Math.max(y+30,gy+30)),lt=lv>.3,fs=23;
   return `<svg class="b ${KSHAPE}" viewBox="0 0 ${W} ${H+12}" aria-hidden="true"><defs>
   <clipPath id="${id}c"><path d="${path}"/></clipPath>
   <linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".18" stop-color="#fff" stop-opacity=".12"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#0b2a7a" stop-opacity=".12"/><stop offset="1" stop-color="#0b2a7a" stop-opacity=".28"/></linearGradient>
@@ -807,8 +804,7 @@ function renderKPI(){
     const d=cur!=null&&ly!=null?cur-ly:null,dc=d==null?'eq':Math.abs(d)<.05?'eq':d>0?'up':'dn';
     return `<div class="kb"><div class="kl"><h4>${k==='er'?'ER':'VTR'}</h4><small>${k==='er'?'(Engagement Rate)':'(Video Through Rate)'}</small><small class="ksp">${KI.IG}Instagram · ${k==='er'?'Feed':c.vAll?'todos los videos (no hay de &lt;30 s)':'videos &lt;30 s'}</small><span class="goal">Meta: ${pp(gl.v)}${gl.prov?'*':''}</span></div>${bottle(cur,gl.v,kcolor(r))}
       <div class="kr">${bd}${KCM?'':`<div class="vsb">vs. ${KY-1}<b class="${dc}">${d==null?'—':(d>0?'▲ +':d<0?'▼ −':'')+Math.abs(d).toFixed(2)+' pp'}</b>${ly!=null?`(${ly.toFixed(2)}%)`:''}</div>`}<span class="cnt2">${k==='er'?c.n+' posteos':c.nv+' videos'}</span></div></div>`};
-  const shp=Object.keys(SHAPES).map(n=>`<button type="button" data-s="${n}" aria-pressed="${n===KSHAPE}">${n==='vaso'?'Vaso':'Estrella'}</button>`).join('');
-  $('k-main').innerHTML=`<div class="khd"><span class="igl">${KI.IG}</span><div><b>Instagram</b><small>Los recipientes muestran solo Instagram: ER de Feed y VTR de videos de ${S.IG.c.vAll?'la campaña (no tiene videos de menos de 30 s)':'menos de 30 s'}</small></div><div class="kshp" role="group" aria-label="Forma del recipiente"><span>Forma:</span>${shp}</div></div>`+big('er')+big('vtr');
+    $('k-main').innerHTML=`<div class="khd"><span class="igl">${KI.IG}</span><div><b>Instagram</b><small>Los vasos muestran solo Instagram: ER de Feed y VTR de videos de ${S.IG.c.vAll?'la campaña (no tiene videos de menos de 30 s)':'menos de 30 s'}</small></div></div>`+big('er')+big('vtr');
   const li=(g,k,name,sub)=>{const {c,l}=S[g];if(k==='vtr'&&c.vAll)sub=(g==='ALL'?'Todas las plataformas · ':'')+'todos los videos (no hay de <30 s)';const r=c[k]!=null?c[k]/KPI[k]:null;return `<div class="kli">${KI[g]}<span class="n">${name}<small>${sub?sub+' · ':''}Meta ${KPI[k]}%</small></span><span class="v" style="color:${kcolor(r)}">${pp(c[k])}</span>${delta(c[k],l[k])}</div>`};
   $('k-list').innerHTML=li('TT','er','ER en TikTok')+li('TT','vtr','VTR en TikTok','Videos <30 s')+li('ALL','er','ER total','Todas las plataformas')+li('ALL','vtr','VTR total','Todas las plataformas · videos <30 s');
   const chg=(a,b)=>a!=null&&b?(a-b)/b:null;
@@ -821,12 +817,11 @@ function renderKPI(){
       ins=`<b>Q${q}</b> · Alcance promedio ${nf.format(Math.round(c.reach))} (centro ${nf.format(cen)}) · ER ${c.er.toFixed(2)}% (meta ${KPI.er}%).`}
     const vt=c.vtr!=null||l.vtr!=null?`<div class="r"><span class="l">VTR</span><b>${pp(c.vtr)}</b>${delta(c.vtr,l.vtr)}</div>`:`<div class="r"><span class="l">VTR</span><b>—</b><span class="cnt2">sin videos &lt;30 s</span></div>`;
     return `<article class="pc" title="${c.n} posteos en ${KY} · ${l.n} en ${KY-1}${c.reach!=null?` · alcance promedio ${nf.format(Math.round(c.reach))}`:''}"><h4><span class="pi" style="background:${bg}">${t}</span>${esc(GNAME[g])}</h4><div class="pb">${mm}<div class="mv"><div class="r"><span class="l">ER</span><b>${pp(c.er)}</b>${delta(c.er,l.er)}</div>${vt}</div></div></article>`}).join('');
-  $('k-note').innerHTML=`<p><b>Periodo:</b> ${per}. <b>Metas:</b> ER 5% · VTR 25%. ER = promedio por posteo; VTR = promedio de los videos de menos de 30 s (columna Retention). Los recipientes (vasos o estrellas) son solo Instagram; los totales incluyen todas las plataformas.</p>
+  $('k-note').innerHTML=`<p><b>Periodo:</b> ${per}. <b>Metas:</b> ER 5% · VTR 25%. ER = promedio por posteo; VTR = promedio de los videos de menos de 30 s (columna Retention). Los vasos son solo Instagram; los totales incluyen todas las plataformas.</p>
   ${KCM?`<p><b>Búsqueda de campaña:</b> se muestran las métricas de la campaña sin comparar con ${KY-1}. Si la campaña no tiene videos de menos de 30 s, el VTR usa todos sus videos.</p>`:''}
   <p><b>Desempeño por plataforma:</b> el punto es el promedio de la plataforma. Centro de alcance: FB ${nf.format(PCEN.FB)} · X ${nf.format(PCEN.X)} · LinkedIn ${nf.format(PCEN.LI)} · YouTube ${nf.format(PCEN.YT)}; centro de ER: ${KPI.er}%.</p>
   <p class="kq">${[1,2,3,4].map(q=>`<span><i style="background:${KQC[q]}"></i>Q${q} · ${KQN[q]}</span>`).join('')}</p>`;
 }
-$('k-main').addEventListener('click',e=>{const b=e.target.closest('.kshp button');if(!b)return;KSHAPE=b.dataset.s;try{localStorage.setItem('cm-kshape',KSHAPE)}catch(x){}renderKPI()});
 // ===== Resumen ejecutivo =====
 const PNAME={IG:'Instagram',IGS:'Instagram Stories',FB:'Facebook',FBS:'Facebook Stories',TT:'TikTok',X:'X',LI:'LinkedIn',YT:'YouTube',YTS:'YouTube Shorts'};
 const PCOL={IG:'#d6249f',IGS:'#f472b6',FB:'#1877f2',FBS:'#60a5fa',TT:'#111827',X:'#64748b',LI:'#0a66c2',YT:'#ff0033',YTS:'#fb7185'};
