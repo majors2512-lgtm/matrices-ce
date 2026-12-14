@@ -418,7 +418,7 @@ svg a{cursor:pointer}svg a circle{transition:r .15s}svg a:hover circle{r:9}
 </main>
 <main id="v-camp" hidden>
 <div class="rtop"><div><h2 class="kt" id="c-ttl">Reporte de campaña</h2><p class="ksub" id="c-sub"></p></div>
-<div class="kfil"><div class="cmpw"><label class="sbox"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="c-qc" type="search" placeholder="Buscar campaña" aria-label="Buscar campaña" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="c-qcl"></label><div class="cmpl" id="c-qcl" role="listbox"></div></div>
+<div class="kfil"><div class="cmpw"><label class="sbox"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="c-qc" type="search" placeholder="Buscar campaña" aria-label="Buscar campaña" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="c-qcl"></label><div class="cmpl" id="c-qcl" role="listbox"></div></div><div class="cmpw"><label class="sbox"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="c-vs" type="search" placeholder="Comparar contra (opcional)" aria-label="Comparar contra otra campaña" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="c-vsl"></label><div class="cmpl" id="c-vsl" role="listbox"></div></div>
 <div class="dd" id="ss-cy"></div><select id="c-y" style="display:none"></select><div class="dd" id="ms-cdiv"></div><div class="dd" id="ms-cct"></div>
 <button class="dlb" id="c-ppt" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Descargar PPT</button><span class="cmsg" id="c-msg" role="status"></span></div></div>
 <div id="c-body"></div>
@@ -1082,8 +1082,7 @@ $('v-res').addEventListener('mousemove',e=>{const t=$('r-tip');if(!t.classList.c
 $('v-res').addEventListener('mouseleave',()=>$('r-tip').classList.remove('on'));
 
 // ===== Reporte de campaña =====
-// Comparación del overview: 'avg' = promedio por campaña del año; 'reg' = campañas Regionales del año; 'none' = sin comparación.
-const CCMP='avg';
+// Comparación del overview: solo contra la campaña que se elija en "Comparar contra" (cualquier año, con los mismos filtros de división y tipo de contenido).
 let cInit=false,cPickKey='',CR=null,CC={ig:[],tt:[]};const cPick=new Set();
 const CPL=['FB','IG','IGS','TT','YT','YTS','X','LI'];
 const CPLN={FB:'Facebook',IG:'Instagram',IGS:'Instagram Stories',TT:'TikTok',YT:'YouTube',YTS:'YouTube Shorts',X:'X',LI:'LinkedIn'};
@@ -1097,10 +1096,10 @@ const cYear=()=>+$('c-y').value;
 function cBase(){if(!$('c-y').options.length)return [];const y=cYear();return ALLD.filter(r=>+r.d.slice(0,4)===y).filter(inSet('ms-cdiv','div')).filter(inSet('ms-cct','ct'))}
 function cMetrics(rows){const v=rows.filter(r=>isVid(r)&&r.vtr!=null&&r.vtr>0),e=rows.filter(r=>r.er!=null);
   return{n:rows.length,reach:sum(rows.map(r=>r.reach)),int:sum(rows.map(r=>r.int)),views:sum(rows.map(r=>r.views)),er:mean(e.map(r=>r.er)),vtr:mean(v.map(r=>r.vtr))}}
-function cBench(base,camp){if(CCMP==='none')return null;let rs=base.filter(r=>r.camp&&r.camp!=='Sin dato'&&r.camp!==camp);if(CCMP==='reg')rs=rs.filter(r=>r.ct==='Regional');
-  const g={};rs.forEach(r=>(g[r.camp]=g[r.camp]||[]).push(r));const cs=Object.values(g).map(cMetrics);if(!cs.length)return null;const m=k=>mean(cs.map(c=>c[k]));
-  return{n:m('n'),reach:m('reach'),int:m('int'),views:m('views'),er:mean(rs.filter(r=>r.er!=null).map(r=>r.er)),vtr:mean(rs.filter(r=>isVid(r)&&r.vtr!=null&&r.vtr>0).map(r=>r.vtr)),
-    lab:CCMP==='reg'?'Regional':'prom. campañas '+cYear(),labEn:CCMP==='reg'?'Regional':'avg. campaigns '+cYear()}}
+function cBench(base,camp){const q=norm($('c-vs').value.trim());if(!q)return null;
+  const rs=ALLD.filter(inSet('ms-cdiv','div')).filter(inSet('ms-cct','ct')).filter(r=>r.camp&&r.camp!=='Sin dato');const names=[...new Set(rs.map(r=>r.camp))];
+  const nm=names.find(n=>norm(n)===q)||(()=>{const m=names.filter(n=>norm(n).includes(q));return m.length===1?m[0]:null})();if(!nm||nm===camp)return null;
+  return{...cMetrics(rs.filter(r=>r.camp===nm)),lab:nm,labEn:nm}}
 function cPlat(rows){return CPL.map(p=>{const rs=rows.filter(r=>r.p===p);return rs.length?{p,name:CPLN[p],...cMetrics(rs)}:null}).filter(Boolean)}
 // Top: mitad ER (IG) o VTR (TikTok) y mitad alcance, como percentil dentro de la campaña.
 const prank=(a,v)=>a.length<2?1:a.filter(x=>x<v).length/(a.length-1);
@@ -1150,12 +1149,13 @@ function renderCamp(){if(!ALLD.length)return;if(!$('c-y').options.length)cSetup(
   ${CC.ig.length?`<div class="cgrp">Instagram <small>· mejores ${CC.ig.length} por ER y alcance</small></div><div class="ctop">${CC.ig.map(cCard).join('')}</div>`:''}
   ${CC.tt.length?`<div class="cgrp" style="margin-top:14px">TikTok <small>· mejores ${CC.tt.length} por VTR y alcance</small></div><div class="ctop">${CC.tt.map(cCard).join('')}</div>`:''}
   ${!CC.ig.length&&!CC.tt.length?'<p class="na2">Esta campaña no tiene posteos de Instagram o TikTok para el top.</p>':''}</div></section>
-  <p class="cfoot">Source: SNS Samsung ${esc(enRange(A,Z))}.${B?` Comparación contra ${esc(B.lab)} con los mismos filtros.`:''} ER = promedio por posteo; VTR = promedio de todos los videos.</p>`}
+  <p class="cfoot">Source: SNS Samsung ${esc(enRange(A,Z))}.${B?` Comparación contra la campaña ${esc(B.lab)}.`:$('c-vs').value.trim()?' No se encontró la campaña para comparar; elige una de las sugerencias.':''} ER = promedio por posteo; VTR = promedio de todos los videos.</p>`}
 $('c-body').addEventListener('click',e=>{const b=e.target.closest('.cpk button');if(b){$('c-qc').value=b.dataset.c;renderCamp()}});
 $('c-body').addEventListener('change',e=>{const i=e.target.closest('.pick input');if(!i)return;const l=i.dataset.l;
   if(i.checked){if(cPick.size>=5){i.checked=false;$('c-msg').textContent='Máximo 5 posteos en el top.';return}cPick.add(l)}else cPick.delete(l);
   i.closest('.tc').classList.toggle('off',!i.checked);$('c-msg').textContent='';$('c-toph').textContent=`Top ${cTop().length}`});
 campSearch('c-qc','c-qcl',()=>cBase(),renderCamp,renderCamp);
+campSearch('c-vs','c-vsl',()=>ALLD,renderCamp,renderCamp);
 // Descarga en PowerPoint con gráficas nativas (editables) usando PptxGenJS.
 function loadPptx(){return window.PptxGenJS?Promise.resolve():new Promise((ok,ko)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js';s.onload=ok;s.onerror=()=>ko(new Error('lib'));document.head.appendChild(s)})}
 const enN=new Intl.NumberFormat('en-US'),kE=v=>v==null?'—':v>=1e6?(v/1e6).toFixed(1)+'M':v>=1e3?(v/1e3).toFixed(1)+'K':String(Math.round(v));
@@ -1170,8 +1170,9 @@ function cBuild(){const P=new PptxGenJS();P.layout='LAYOUT_WIDE';const s=P.addSl
   band(by,'Overview');
   const fI=v=>enN.format(Math.round(v)),fR=v=>v.toFixed(2)+'%';
   const ov=[['Posts','n',fI,0,''],['Reach','reach',fI,0,''],['Interactions','int',fI,0,''],['Video views','views',fI,0,''],['AVG E. Rate','er',fR,1,'*'],['AVG VTR','vtr',fR,1,'']],cw=(bw-.3)/6;
+  const ofs=Math.min(14,...ov.map(([l,k,f,,st])=>Math.floor(cw*72/((`► ${l}: ${M[k]==null?'—':f(M[k])}${st}`).length*.56))));
   ov.forEach(([l,k,f,rt,st],i)=>{const x=bx+.2+cw*i,v=M[k];
-    s.addText(`► ${l}: ${v==null?'—':f(v)}${st}`,{x,y:by+.48,w:cw,h:.34,fontFace:F,fontSize:14,bold:true,color:'000000',margin:0,fit:'shrink'});
+    const tt=`► ${l}: ${v==null?'—':f(v)}${st}`;s.addText(tt,{x,y:by+.48,w:cw,h:.34,fontFace:F,fontSize:ofs,bold:true,color:'000000',margin:0,fit:'shrink'});
     if(B&&v!=null&&B[k]!=null){const d=rt?v-B[k]:B[k]?(v-B[k])/B[k]*100:null;if(d!=null)s.addText([{text:`${d>=0?'+':'-'}${Math.abs(d).toFixed(2)}${rt?'pp':'%'}`,options:{color:d>=0?'34A853':'9AA0A6'}},{text:` vs ${B.labEn} (${f(B[k])})`,options:{color:'000000'}}],{x,y:by+.8,w:cw-.1,h:.34,fontFace:F,fontSize:9,margin:0,valign:'top'})}});
   const pl=R.pl,lab=pl.map(p=>p.name);
   if(pl.length)s.addChart(P.ChartType.bar,[['Reach','reach'],['Total Interactions','int'],['Video Views','views']].map(([n,k])=>({name:n,labels:lab,values:pl.map(p=>Math.round(p[k]||0))})),
