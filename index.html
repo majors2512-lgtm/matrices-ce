@@ -180,6 +180,28 @@ svg a{cursor:pointer}svg a circle{transition:r .15s}svg a:hover circle{r:9}
 .sbox .ico{width:15px;height:15px;color:var(--mute)}.sbox input{border:0;outline:0;background:transparent;font:500 12.5px Poppins,sans-serif;color:var(--ink);width:100%;min-width:0}
 .sbox:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(29,78,216,.12)}
 #v-res:not([hidden]){display:flex;flex-direction:column;gap:18px}
+#v-camp:not([hidden]){display:flex;flex-direction:column;gap:14px}
+.cmsg{font-size:11.5px;color:var(--mute);align-self:center}
+.cpk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.cpk button{font:600 12px Poppins,sans-serif;border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:34px}.cpk button:hover{border-color:var(--blue)}
+.csec{padding:0;overflow:hidden}.csec>h3{margin:0;background:var(--solid);color:#fff;text-align:center;font-size:15px;font-weight:700;padding:9px}
+.csec .cin{padding:16px 18px}
+.cov{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.cov>div{min-width:0}.cov .l{font-size:11px;color:var(--mute);display:flex;align-items:center;gap:6px}.cov .l .ico{width:14px;height:14px;color:var(--blue)}
+.cov .v{font-size:clamp(19px,1.9vw,27px);font-weight:700;color:var(--ink);line-height:1.15;margin:5px 0 2px;font-variant-numeric:tabular-nums}
+.cov .c{font-size:10.5px;color:var(--mute)}.cov .c b.up{color:#16a34a}.cov .c b.dn{color:#dc2626}.cov .c b{font-weight:600}
+.cgr{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.cgr h4{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--ink)}.cgr h4 small{font-weight:400;color:var(--mute);font-size:10.5px}
+.cbar svg{width:100%;height:auto;display:block}.clg{display:flex;gap:12px;justify-content:center;font-size:11px;color:var(--mute);margin-top:4px}.clg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.hb{display:flex;flex-direction:column;gap:7px}.hb .pr{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px;align-items:center;font-size:11.5px}
+.hb .tr{background:var(--bg);border-radius:6px;height:22px;position:relative;overflow:hidden}.hb .tr i{position:absolute;inset:0 auto 0 0;border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-right:7px;color:#fff;font-style:normal;font-weight:700;font-size:10.5px;min-width:44px}
+.ctop{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.ctop .tc{--eh:380px}.ctop .tc.off{opacity:.55}.ctop .pick{position:absolute;top:8px;right:8px;z-index:3;display:flex;align-items:center;gap:6px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:600;cursor:pointer}
+.ctop .pick input{width:16px;height:16px;accent-color:var(--solid)}
+.ctop .sc{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--mute);margin-top:4px}.ctop .sc span{flex:1;height:5px;background:var(--bg);border-radius:3px;overflow:hidden}.ctop .sc span i{display:block;height:100%;background:var(--blue)}
+.cgrp{font-size:12.5px;font-weight:600;color:var(--ink);margin:4px 0 8px}.cgrp small{font-weight:400;color:var(--mute)}
+.cfoot{font-size:10.5px;color:var(--mute)}
+@media(max-width:1100px){.cov{grid-template-columns:repeat(3,minmax(0,1fr))}.cgr{grid-template-columns:minmax(0,1fr)}}
+
 .rtop{display:flex;flex-direction:column;gap:10px}
 .gw{position:relative}
 .gchart .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s cubic-bezier(.3,.7,.3,1) forwards}
@@ -323,7 +345,7 @@ svg a{cursor:pointer}svg a circle{transition:r .15s}svg a:hover circle{r:9}
 <div class="gate" id="gate"><div class="box"><h2>Desempeño de los posteos CE</h2><p id="gmsg">Entra con tu cuenta de Google para ver el dashboard. Los datos se leen en vivo del Sheet con tus propios permisos.</p><button class="gbtn" id="glogin"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>Continuar con Google</button><p class="gerr" id="gerr"></p></div></div>
 <div class="topbar">
 <h1>Desempeño de los posteos CE</h1>
-<nav class="vnav" role="tablist" aria-label="Secciones"><button role="tab" data-v="cuad" aria-selected="true"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Cuadrantes</button><button role="tab" data-v="kpi" aria-selected="false"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>KPIs</button><button role="tab" data-v="res" aria-selected="false"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Resumen</button></nav>
+<nav class="vnav" role="tablist" aria-label="Secciones"><button role="tab" data-v="cuad" aria-selected="true"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Cuadrantes</button><button role="tab" data-v="kpi" aria-selected="false"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>KPIs</button><button role="tab" data-v="res" aria-selected="false"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Resumen</button><button role="tab" data-v="camp" aria-selected="false"><svg class="ico" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg>Campaña</button></nav>
 <span class="upd" id="upd"></span><button class="tbtn" id="refresh" type="button" title="Volver a leer los datos del Sheet"><svg class="ico" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>Actualizar</button><button class="tbtn icon" id="theme" type="button" aria-label="Modo oscuro" title="Modo oscuro"><svg class="ico" viewBox="0 0 24 24" id="theme-i"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
 <span class="logos"><img src="logos-white.png" alt="Samsung · Ganem Group"></span>
 </div>
@@ -393,6 +415,13 @@ svg a{cursor:pointer}svg a circle{transition:r .15s}svg a:hover circle{r:9}
 <div class="ltw"><table class="ltab" id="r-ltab"></table></div><div class="lmore" id="r-lmore"></div></section>
 <footer class="kfoot" id="r-note"></footer>
 <div class="rtip" id="r-tip" role="tooltip"></div>
+</main>
+<main id="v-camp" hidden>
+<div class="rtop"><div><h2 class="kt" id="c-ttl">Reporte de campaña</h2><p class="ksub" id="c-sub"></p></div>
+<div class="kfil"><div class="cmpw"><label class="sbox"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="c-qc" type="search" placeholder="Buscar campaña" aria-label="Buscar campaña" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="c-qcl"></label><div class="cmpl" id="c-qcl" role="listbox"></div></div><div class="cmpw"><label class="sbox"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="c-vs" type="search" placeholder="Comparar contra (opcional)" aria-label="Comparar contra otra campaña" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="c-vsl"></label><div class="cmpl" id="c-vsl" role="listbox"></div></div>
+<div class="dd" id="ss-cy"></div><select id="c-y" style="display:none"></select><div class="dd" id="ms-cdiv"></div><div class="dd" id="ms-cct"></div>
+<button class="dlb" id="c-ppt" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Descargar PPT</button><span class="cmsg" id="c-msg" role="status"></span></div></div>
+<div id="c-body"></div>
 </main>
 <div class="lsw" id="lsw"><span>Opción de diseño:</span><button data-l="a">A · Panel a la derecha</button><button data-l="b">B · Panel a la izquierda</button><button data-l="c">C · Top 3 al costado</button></div>
 <script>
@@ -806,7 +835,7 @@ function renderKPI(){
       <div class="kr">${bd}${KCM?'':`<div class="vsb">vs. ${KY-1}<b class="${dc}">${d==null?'—':(d>0?'▲ +':d<0?'▼ −':'')+Math.abs(d).toFixed(2)+' pp'}</b>${ly!=null?`(${ly.toFixed(2)}%)`:''}</div>`}<span class="cnt2">${k==='er'?c.n+' posteos':c.nv+' videos'}</span></div></div>`};
     $('k-main').innerHTML=`<div class="khd"><span class="igl">${KI.IG}</span><div><b>Instagram</b><small>Los vasos muestran solo Instagram: ER de Feed y VTR de videos de ${S.IG.c.vAll?'la campaña (no tiene videos de menos de 30 s)':'menos de 30 s'}</small></div></div>`+big('er')+big('vtr');
   const li=(g,k,name,sub)=>{const {c,l}=S[g];if(k==='vtr'&&c.vAll)sub=(g==='ALL'?'Todas las plataformas · ':'')+'todos los videos (no hay de <30 s)';const r=c[k]!=null?c[k]/KPI[k]:null;return `<div class="kli">${KI[g]}<span class="n">${name}<small>${sub?sub+' · ':''}Meta ${KPI[k]}%</small></span><span class="v" style="color:${kcolor(r)}">${pp(c[k])}</span>${delta(c[k],l[k])}</div>`};
-  $('k-list').innerHTML=li('TT','er','ER en TikTok')+li('TT','vtr','VTR en TikTok','Videos <30 s')+li('ALL','er','ER total','Todas las plataformas')+li('ALL','vtr','VTR total','Todas las plataformas · videos <30 s');
+  $('k-list').innerHTML=li('TT','er','ER en TikTok')+li('TT','vtr','VTR en TikTok','Videos <30 s')+li('ALL','er','ER total','Todas las plataformas')+li('ALL','vtr','VTR total','Todas las plataformas · videos <30 s')+(KCM?(()=>{const bp=Object.entries(S).filter(([g])=>g!=='ALL'&&S[g].c.n).map(([g,o])=>`${g==='IG'?'IG Feed':g==='TT'?'TikTok':GNAME[g]} ${o.c.n}`).join(' · ');return `<div class="kli"><svg class="ico" viewBox="0 0 24 24" style="color:var(--blue)"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span class="n">Cantidad de posteos<small>${esc(bp||'Todas las plataformas')}</small></span><span class="v">${nf.format(S.ALL.c.n)}</span></div>`})():'');
   const chg=(a,b)=>a!=null&&b?(a-b)/b:null;
   // Tarjetas por plataforma: un punto = promedio del año elegido. Centro X = alcance de referencia (PCEN); centro Y = meta de ER (5%).
   $('k-plat').innerHTML=['FB','X','LI','YT'].map(g=>{const {c,l}=S[g],[bg,t]=PI[g],cen=PCEN[g];let mm,ins;
@@ -1052,8 +1081,127 @@ $('v-res').addEventListener('mouseover',e=>{const h=e.target.closest('.hv');cons
 $('v-res').addEventListener('mousemove',e=>{const t=$('r-tip');if(!t.classList.contains('on'))return;const x=Math.min(e.clientX+14,innerWidth-t.offsetWidth-8);t.style.left=x+'px';t.style.top=(e.clientY-t.offsetHeight-12)+'px'});
 $('v-res').addEventListener('mouseleave',()=>$('r-tip').classList.remove('on'));
 
+// ===== Reporte de campaña =====
+// Comparación del overview: solo contra la campaña que se elija en "Comparar contra" (cualquier año, con los mismos filtros de división y tipo de contenido).
+let cInit=false,cPickKey='',CR=null,CC={ig:[],tt:[]};const cPick=new Set();
+const CPL=['FB','IG','IGS','TT','YT','YTS','X','LI'];
+const CPLN={FB:'Facebook',IG:'Instagram',IGS:'Instagram Stories',TT:'TikTok',YT:'YouTube',YTS:'YouTube Shorts',X:'X',LI:'LinkedIn'};
+const CSER=[['reach','Alcance','#2563eb'],['int','Interacciones','#ef4444'],['views','Reproducciones','#f59e0b']];
+function cSetup(){const ys=[...new Set(ALLD.map(r=>+r.d.slice(0,4)))].sort((a,b)=>b-a),sel=$('c-y'),cv=sel.value;
+  sel.innerHTML=ys.map(y=>`<option value="${y}">${y}</option>`).join('');if(ys.map(String).includes(cv))sel.value=cv;
+  if(!cInit){cInit=true;ssMake('c-y','ss-cy',()=>'Año');sel.addEventListener('change',renderCamp);
+    msMake('ms-cdiv','División','Todas',renderCamp);msMake('ms-cct','Tipo de contenido','Todos',renderCamp)}
+  msFill('ms-cdiv',Object.keys(DIVS).filter(d=>ALLD.some(r=>r.div===d)));msFill('ms-cct',['Local','Global','Regional'].filter(v=>ALLD.some(r=>r.ct===v)));ssAll()}
+const cYear=()=>+$('c-y').value;
+function cBase(){if(!$('c-y').options.length)return [];const y=cYear();return ALLD.filter(r=>+r.d.slice(0,4)===y).filter(inSet('ms-cdiv','div')).filter(inSet('ms-cct','ct'))}
+function cMetrics(rows){const v=rows.filter(r=>isVid(r)&&r.vtr!=null&&r.vtr>0),e=rows.filter(r=>r.er!=null);
+  return{n:rows.length,reach:sum(rows.map(r=>r.reach)),int:sum(rows.map(r=>r.int)),views:sum(rows.map(r=>r.views)),er:mean(e.map(r=>r.er)),vtr:mean(v.map(r=>r.vtr))}}
+function cBench(base,camp){const q=norm($('c-vs').value.trim());if(!q)return null;
+  const rs=ALLD.filter(inSet('ms-cdiv','div')).filter(inSet('ms-cct','ct')).filter(r=>r.camp&&r.camp!=='Sin dato');const names=[...new Set(rs.map(r=>r.camp))];
+  const nm=names.find(n=>norm(n)===q)||(()=>{const m=names.filter(n=>norm(n).includes(q));return m.length===1?m[0]:null})();if(!nm||nm===camp)return null;
+  return{...cMetrics(rs.filter(r=>r.camp===nm)),lab:nm,labEn:nm}}
+function cPlat(rows){return CPL.map(p=>{const rs=rows.filter(r=>r.p===p);return rs.length?{p,name:CPLN[p],...cMetrics(rs)}:null}).filter(Boolean)}
+// Top: mitad ER (IG) o VTR (TikTok) y mitad alcance, como percentil dentro de la campaña.
+const prank=(a,v)=>a.length<2?1:a.filter(x=>x<v).length/(a.length-1);
+function cCands(rows){const sc=(rs,k)=>{const a=rs.map(r=>r[k]),b=rs.map(r=>r.reach);return rs.map(r=>({r,s:.5*prank(a,r[k])+.5*prank(b,r.reach)})).sort((x,y)=>y.s-x.s||y.r.reach-x.r.reach)};
+  return{ig:sc(rows.filter(r=>r.p==='IG'&&r.er!=null&&r.reach!=null),'er').slice(0,5),tt:sc(rows.filter(r=>r.p==='TT'&&r.vtr!=null&&r.vtr>0&&r.reach!=null),'vtr').slice(0,3)}}
+function cResolve(base){const q=norm($('c-qc').value.trim()),cs={};base.forEach(r=>{if(r.camp&&r.camp!=='Sin dato')cs[r.camp]=(cs[r.camp]||0)+(r.reach||0)});
+  const names=Object.keys(cs),top=l=>l.sort((a,b)=>cs[b]-cs[a]).slice(0,12);if(!q)return{list:top(names)};
+  const ex=names.find(n=>norm(n)===q);if(ex)return{camp:ex};const m=names.filter(n=>norm(n).includes(q));return m.length===1?{camp:m[0]}:{list:top(m)}}
+const MEN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const ordN=n=>n+((n%100>=11&&n%100<=13)?'th':(['th','st','nd','rd'][n%10]||'th'));
+const enD=s=>`${MEN[+s.slice(5,7)-1]} ${ordN(+s.slice(8,10))}`;
+const enRange=(a,b)=>a.slice(0,4)===b.slice(0,4)?`${enD(a)} – ${enD(b)}, ${b.slice(0,4)}`:`${enD(a)}, ${a.slice(0,4)} – ${enD(b)}, ${b.slice(0,4)}`;
+const cK=v=>v==null?'—':nf.format(Math.round(v)),cP=v=>v==null?'—':v.toFixed(2)+'%';
+function cBars(pl){if(!pl.length)return '<p class="na2">Sin datos.</p>';const W=560,H=250,L=48,R=8,T=18,B=30,iw=W-L-R,ih=H-T-B,mx0=Math.max(1,...pl.flatMap(p=>CSER.map(([k])=>p[k]||0)));
+  const nice=x=>{const p=Math.pow(10,Math.floor(Math.log10(x))),f=x/p;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p},st=nice(mx0/4),mx=st*Math.ceil(mx0/st);let g='';
+  for(let v=0;v<=mx+1e-9;v+=st){const y=T+ih*(1-v/mx);g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${L-6}" y="${y+3}" text-anchor="end" font-size="9.5" fill="var(--mute)">${kfmt(v)}</text>`}
+  const gw=iw/pl.length,bw=Math.min(28,gw*.8/3);
+  pl.forEach((p,i)=>{const x0=L+gw*i+gw/2-bw*1.5;CSER.forEach(([k,l,c],j)=>{const v=p[k]||0,h=ih*v/mx,x=x0+bw*j,y=T+ih-h;
+      g+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw-2}" height="${h.toFixed(1)}" rx="2" fill="${c}"><title>${esc(p.name)} · ${l}: ${cK(v)}</title></rect><text x="${(x+bw/2-1).toFixed(1)}" y="${(y-3).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="600" fill="${c}">${kfmt(v)}</text>`});
+    g+=`<text x="${L+gw*i+gw/2}" y="${H-10}" text-anchor="middle" font-size="10" fill="var(--ink)">${esc(p.name)}</text>`});
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Alcance, interacciones y reproducciones por plataforma">${g}</svg><div class="clg">${CSER.map(([,l,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')}</div>`}
+function cHB(pl,k,col){const rs=pl.filter(p=>p[k]!=null).sort((a,b)=>b[k]-a[k]);if(!rs.length)return '<p class="na2">Sin datos.</p>';const mx=rs[0][k]||1;
+  return `<div class="hb">${rs.map(p=>`<div class="pr"><span>${esc(p.name)}</span><span class="tr"><i style="width:${Math.max(8,p[k]/mx*100).toFixed(1)}%;background:${col}">${p[k].toFixed(2)}%</i></span></div>`).join('')}</div>`}
+function cCard(o,i){const r=o.r,u=embedUrl(r),on=cPick.has(r.link);
+  return `<article class="tc${on?'':' off'}" style="--eh:${r.p==='IG'?'380px':'470px'}"><label class="pick"><input type="checkbox" data-l="${esc(r.link)}"${on?' checked':''}>Incluir</label>
+  <div class="emb"><span class="rk">${i+1}</span>${u?`<iframe src="${esc(u)}" loading="lazy" scrolling="no" title="Opción ${i+1}"></iframe>`:''}</div>
+  <div class="info"><div class="big">${r.p==='IG'?cP(r.er)+' <small>ER</small>':cP(r.vtr)+' <small>VTR</small>'}</div>
+  <div class="meta">Alcance: <b>${cK(r.reach)}</b> · Interacciones: <b>${cK(r.int)}</b></div><div class="meta">${r.p==='IG'?`VTR: <b>${vtrTxt(r)}</b>`:`ER: <b>${cP(r.er)}</b>`} · ${esc(fd(r.d))}</div>
+  <div class="sc">Puntaje<span><i style="width:${Math.round(o.s*100)}%"></i></span>${Math.round(o.s*100)}</div>
+  <a class="open" href="${esc(r.link)}" target="_blank" rel="noopener">Ver posteo ↗</a></div></article>`}
+const cTop=()=>[...CC.ig,...CC.tt].filter(o=>cPick.has(o.r.link)).map(o=>o.r);
+function renderCamp(){if(!ALLD.length)return;if(!$('c-y').options.length)cSetup();ssAll();
+  const base=cBase(),res=cResolve(base),y=cYear();$('c-msg').textContent='';
+  if(!res.camp){CR=null;$('c-ttl').textContent='Reporte de campaña';$('c-sub').textContent=`${y} MKT CE · elige una campaña`;$('c-ppt').disabled=true;
+    $('c-body').innerHTML=`<section class="card"><h3 style="margin:0;font-size:15px">${$('c-qc').value.trim()?'Varias campañas coinciden':'Elige una campaña'}</h3><p class="sub">Escribe en el buscador o elige una de las campañas con más alcance en ${y}.</p><div class="cpk">${res.list.length?res.list.map(c=>`<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join(''):'<span class="na2">Sin campañas con estos filtros.</span>'}</div></section>`;return}
+  const camp=res.camp,rows=base.filter(r=>r.camp===camp),M=cMetrics(rows),B=cBench(base,camp),pl=cPlat(rows);CC=cCands(rows);
+  const key=[camp,y,...MS['ms-cdiv'].sel,'|',...MS['ms-cct'].sel].join('~');
+  if(key!==cPickKey){cPickKey=key;cPick.clear();CC.ig.slice(0,CC.tt.length?3:4).forEach(o=>cPick.add(o.r.link));if(CC.tt.length)cPick.add(CC.tt[0].r.link)}
+  const ds=rows.map(r=>r.d).sort(),A=ds[0],Z=ds[ds.length-1];CR={camp,y,M,B,pl,A,Z};
+  $('c-ttl').textContent=`CE | ${camp}`;$('c-sub').textContent=`${y} MKT CE · ${fd(A)} – ${fd(Z)} · ${nf.format(M.n)} ${M.n===1?'posteo':'posteos'}`;$('c-ppt').disabled=false;
+  const cmp=(k,f,rt)=>{if(!B||M[k]==null||B[k]==null)return '';const d=rt?M[k]-B[k]:B[k]?(M[k]-B[k])/B[k]*100:null;if(d==null)return '';return `<b class="${d>=0?'up':'dn'}">${d>=0?'+':'−'}${Math.abs(d).toFixed(2)}${rt?' pp':'%'}</b> vs ${esc(B.lab)} (${f(B[k])})`};
+  const ov=[['layers','Posteos','n',cK,0],['eye','Alcance','reach',cK,0],['heart','Interacciones','int',cK,0],['play','Reproducciones','views',cK,0],['trend','ER promedio','er',cP,1],['video','VTR promedio','vtr',cP,1]];
+  const nT=cTop().length;
+  $('c-body').innerHTML=`<section class="card csec"><h3>Overview</h3><div class="cin"><div class="cov">${ov.map(([i,l,k,f,rt])=>`<div><span class="l">${ic(i)}${l}</span><div class="v">${f(M[k])}</div><span class="c">${cmp(k,f,rt)}</span></div>`).join('')}</div>
+  <div class="cgr"><div class="cbar"><h4>Alcance, interacciones y reproducciones <small>· por plataforma</small></h4>${cBars(pl)}</div><div><h4>ER promedio <small>· por contenido</small></h4>${cHB(pl,'er','#2563eb')}</div><div><h4>VTR promedio <small>· videos</small></h4>${cHB(pl,'vtr','#7c3aed')}</div></div></div></section>
+  <section class="card csec"><h3 id="c-toph">Top ${nT}</h3><div class="cin"><p class="sub2" style="margin-top:0">Marca los posteos que van en la descarga (máximo 5). El puntaje pondera mitad ER en Instagram o VTR en TikTok y mitad alcance, comparados dentro de la campaña.</p>
+  ${CC.ig.length?`<div class="cgrp">Instagram <small>· mejores ${CC.ig.length} por ER y alcance</small></div><div class="ctop">${CC.ig.map(cCard).join('')}</div>`:''}
+  ${CC.tt.length?`<div class="cgrp" style="margin-top:14px">TikTok <small>· mejores ${CC.tt.length} por VTR y alcance</small></div><div class="ctop">${CC.tt.map(cCard).join('')}</div>`:''}
+  ${!CC.ig.length&&!CC.tt.length?'<p class="na2">Esta campaña no tiene posteos de Instagram o TikTok para el top.</p>':''}</div></section>
+  <p class="cfoot">Source: SNS Samsung ${esc(enRange(A,Z))}.${B?` Comparación contra la campaña ${esc(B.lab)}.`:$('c-vs').value.trim()?' No se encontró la campaña para comparar; elige una de las sugerencias.':''} ER = promedio por posteo; VTR = promedio de todos los videos.</p>`}
+$('c-body').addEventListener('click',e=>{const b=e.target.closest('.cpk button');if(b){$('c-qc').value=b.dataset.c;renderCamp()}});
+$('c-body').addEventListener('change',e=>{const i=e.target.closest('.pick input');if(!i)return;const l=i.dataset.l;
+  if(i.checked){if(cPick.size>=5){i.checked=false;$('c-msg').textContent='Máximo 5 posteos en el top.';return}cPick.add(l)}else cPick.delete(l);
+  i.closest('.tc').classList.toggle('off',!i.checked);$('c-msg').textContent='';$('c-toph').textContent=`Top ${cTop().length}`});
+campSearch('c-qc','c-qcl',()=>cBase(),renderCamp,renderCamp);
+campSearch('c-vs','c-vsl',()=>ALLD,renderCamp,renderCamp);
+// Descarga en PowerPoint con gráficas nativas (editables) usando PptxGenJS.
+function loadPptx(){return window.PptxGenJS?Promise.resolve():new Promise((ok,ko)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js';s.onload=ok;s.onerror=()=>ko(new Error('lib'));document.head.appendChild(s)})}
+const enN=new Intl.NumberFormat('en-US'),kE=v=>v==null?'—':v>=1e6?(v/1e6).toFixed(1)+'M':v>=1e3?(v/1e3).toFixed(1)+'K':String(Math.round(v));
+function cBuild(){const P=new PptxGenJS();P.layout='LAYOUT_WIDE';const s=P.addSlide(),F='Arial',NV='1F2F98',W=13.333,R=CR,M=R.M,B=R.B,top=cTop();
+  s.addText(`${R.y} MKT CE`,{x:.35,y:.06,w:4,h:.28,fontFace:F,fontSize:11,color:'000000',margin:0});
+  s.addText('Proprietary and Confidential',{x:W-4.6,y:.04,w:4.2,h:.28,fontFace:F,fontSize:12,color:'E0301E',align:'right',margin:0});
+  s.addShape(P.ShapeType.line,{x:.35,y:.33,w:W-.7,h:0,line:{color:'000000',width:1}});
+  s.addText(`CE | ${R.camp}`,{x:.38,y:.42,w:W-.8,h:.62,fontFace:F,fontSize:36,bold:true,color:'000000',margin:0,fit:'shrink'});
+  const bx=.5,bw=12.33,by=1.11;
+  s.addShape(P.ShapeType.rect,{x:bx,y:by,w:bw,h:5.75,fill:{color:'FFFFFF'},line:{color:NV,width:1.25}});
+  const band=(y,t)=>{s.addShape(P.ShapeType.rect,{x:bx,y,w:bw,h:.34,fill:{color:NV},line:{color:NV}});s.addText(t,{x:bx,y,w:bw,h:.34,fontFace:F,fontSize:15,bold:true,color:'FFFFFF',align:'center',margin:0})};
+  band(by,'Overview');
+  const fI=v=>enN.format(Math.round(v)),fR=v=>v.toFixed(2)+'%';
+  const ov=[['Posts','n',fI,0,''],['Reach','reach',fI,0,''],['Interactions','int',fI,0,''],['Video views','views',fI,0,''],['AVG E. Rate','er',fR,1,'*'],['AVG VTR','vtr',fR,1,'']],cw=(bw-.3)/6;
+  const ofs=Math.min(14,...ov.map(([l,k,f,,st])=>Math.floor(cw*72/((`► ${l}: ${M[k]==null?'—':f(M[k])}${st}`).length*.56))));
+  ov.forEach(([l,k,f,rt,st],i)=>{const x=bx+.2+cw*i,v=M[k];
+    const tt=`► ${l}: ${v==null?'—':f(v)}${st}`;s.addText(tt,{x,y:by+.48,w:cw,h:.34,fontFace:F,fontSize:ofs,bold:true,color:'000000',margin:0,fit:'shrink'});
+    if(B&&v!=null&&B[k]!=null){const d=rt?v-B[k]:B[k]?(v-B[k])/B[k]*100:null;if(d!=null)s.addText([{text:`${d>=0?'+':'-'}${Math.abs(d).toFixed(2)}${rt?'pp':'%'}`,options:{color:d>=0?'34A853':'9AA0A6'}},{text:` vs ${B.labEn} (${f(B[k])})`,options:{color:'000000'}}],{x,y:by+.8,w:cw-.1,h:.34,fontFace:F,fontSize:9,margin:0,valign:'top'})}});
+  const pl=R.pl,lab=pl.map(p=>p.name);
+  if(pl.length)s.addChart(P.ChartType.bar,[['Reach','reach'],['Total Interactions','int'],['Video Views','views']].map(([n,k])=>({name:n,labels:lab,values:pl.map(p=>Math.round(p[k]||0))})),
+    {x:bx+.05,y:by+1.15,w:5.6,h:2.3,barDir:'col',barGrouping:'clustered',chartColors:['4285F4','EA4335','FBBC04'],showLegend:true,legendPos:'b',legendFontSize:8,legendFontFace:F,showValue:true,dataLabelFontSize:7,dataLabelPosition:'outEnd',dataLabelFormatCode:'#,##0',catAxisLabelFontSize:8,valAxisLabelFontSize:8,valAxisLabelFormatCode:'#,##0',catAxisLabelFontFace:F,valAxisLabelFontFace:F,valGridLine:{color:'E5E7EB',size:.5},barGapWidthPct:60});
+  const hbar=(k,ttl,x,w)=>{const rs=pl.filter(p=>p[k]!=null).sort((a,b)=>a[k]-b[k]);if(!rs.length)return;
+    s.addChart(P.ChartType.bar,[{name:ttl,labels:rs.map(p=>p.name),values:rs.map(p=>+p[k].toFixed(2))}],{x,y:by+1.15,w,h:2.15,barDir:'bar',chartColors:['4285F4'],showTitle:true,title:ttl,titleFontSize:11,titleColor:'5F6368',titleFontFace:F,showLegend:false,showValue:true,dataLabelPosition:'inEnd',dataLabelColor:'FFFFFF',dataLabelFontSize:7,dataLabelFormatCode:'0.00',catAxisLabelFontSize:7.5,catAxisLabelFontFace:F,valAxisHidden:true,valGridLine:{style:'none'},barGapWidthPct:40})};
+  hbar('er','Average ER*',bx+5.75,3.25);hbar('vtr','Average VTR',bx+9.1,bw-9.2);
+  s.addText('*AVG E.Rate per content',{x:bx+5.9,y:by+3.3,w:3,h:.2,fontFace:F,fontSize:7.5,color:'000000',margin:0});
+  const ty=by+3.52;band(ty,`Top ${top.length}`);
+  const n=Math.max(1,top.length),slot=Math.min(2.85,(bw-.4)/n),x0=bx+(bw-slot*n)/2,iw=Math.min(1.32,slot*.52),ih=1.68,iy=ty+.47;
+  top.forEach((r,i)=>{const x=x0+slot*i+.05,tx=x+iw+.12,tw=slot-iw-.2;
+    s.addShape(P.ShapeType.rect,{x,y:iy,w:iw,h:ih,fill:{color:'E5E7EB'},line:{color:'D1D5DB',width:.75}});
+    s.addText([{text:'Pega aquí la imagen',options:{breakLine:true}},{text:'Ver posteo',options:{hyperlink:{url:r.link},color:'1D4ED8'}}],{x,y:iy,w:iw,h:ih,fontFace:F,fontSize:8,color:'6B7280',align:'center',valign:'middle'});
+    s.addShape(P.ShapeType.ellipse,{x:tx,y:iy+.02,w:.32,h:.32,fill:{color:'000000'},line:{color:'000000'}});
+    s.addText(r.p==='IG'?'IG':'TT',{x:tx,y:iy+.02,w:.32,h:.32,fontFace:F,fontSize:8,bold:true,color:'FFFFFF',align:'center',valign:'middle',margin:0});
+    const L=[`Reach: ${kE(r.reach)}`,`Interactions: ${r.int!=null?enN.format(Math.round(r.int)):'—'}`,`ER: ${r.er!=null?r.er.toFixed(2)+'%':'—'}`];if(r.p==='TT'||isVid(r)&&r.vtr>0)L.push(`VTR: ${r.vtr!=null?r.vtr.toFixed(2)+'%':'—'}`);
+    s.addText(L.join('\n'),{x:tx,y:iy+.42,w:tw,h:.85,fontFace:F,fontSize:slot<2.4?9:11,bold:true,color:'000000',valign:'top',margin:0})});
+  s.addText(`Source: SNS Samsung ${enRange(R.A,R.Z)}`,{x:.2,y:6.9,w:8,h:.26,fontFace:F,fontSize:12,bold:true,color:'000000',margin:0});
+  s.addShape(P.ShapeType.rect,{x:0,y:7.18,w:W,h:.32,fill:{color:'000000'},line:{color:'000000'}});
+  s.addText('SAMSUNG',{x:W-2.6,y:7.18,w:2.45,h:.32,fontFace:F,fontSize:15,bold:true,color:'FFFFFF',align:'right',charSpacing:2,margin:0});
+  return P}
+async function cPPT(){if(!CR)return;const b=$('c-ppt');b.disabled=true;$('c-msg').textContent='Generando PPT…';
+  try{await loadPptx();await cBuild().writeFile({fileName:`CE ${CR.camp} ${CR.y}`.replace(/[\\/:*?"<>|]/g,'')+'.pptx'});$('c-msg').textContent='PPT descargado.'}
+  catch(e){$('c-msg').textContent=e&&e.message==='lib'?'No se pudo cargar la librería de PowerPoint. Revisa tu conexión.':'No se pudo generar el PPT.'}
+  finally{b.disabled=false}}
+$('c-ppt').addEventListener('click',cPPT);
+
 const FMTN={Reel:'Reels',Carousel:'Carrusel',Photo:'Foto','False mosaic':'Falso mosaico',Video:'Video'};
-function setView(v){view=v;document.querySelectorAll('.vnav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));$('v-cuad').hidden=v!=='cuad';$('v-kpi').hidden=v!=='kpi';$('v-res').hidden=v!=='res';closeMenus();if(v==='kpi')renderKPI();else if(v==='res')renderRes();else{draw()}}
+function setView(v){view=v;document.querySelectorAll('.vnav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));$('v-cuad').hidden=v!=='cuad';$('v-kpi').hidden=v!=='kpi';$('v-res').hidden=v!=='res';$('v-camp').hidden=v!=='camp';closeMenus();if(v==='kpi')renderKPI();else if(v==='res')renderRes();else if(v==='camp')renderCamp();else{draw()}}
 document.querySelectorAll('.vnav button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
 $('igv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;igv=b.dataset.g==='vtr';document.querySelectorAll('#igv button').forEach(x=>x.setAttribute('aria-pressed',x===b));hidden.clear();topKey='';buildFilters();calInit();render()});
 function start(d){
@@ -1062,7 +1210,7 @@ function start(d){
   if(!DATA.length){$('cnt').textContent='No hay posteos de IG o TikTok en el rango configurado.';return}
   if(location.hash==='#tiktok'){plat='TT';$('tab-TT').setAttribute('aria-selected','true');$('tab-IG').setAttribute('aria-selected','false')}
   $('igv').style.display=plat==='IG'?'flex':'none';
-  buildFilters();calInit();render();stamp();kSetup();rSetup();if(view==='kpi')renderKPI();if(view==='res')renderRes();
+  buildFilters();calInit();render();stamp();kSetup();rSetup();if(view==='kpi')renderKPI();if(view==='res')renderRes();if(view==='camp')renderCamp();
 }
 const gate=$('gate'),gerr=$('gerr');let tokenClient=null;
 async function loadLive(token){
