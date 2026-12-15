@@ -1157,9 +1157,10 @@ $('c-body').addEventListener('change',e=>{const i=e.target.closest('.pick input'
 campSearch('c-qc','c-qcl',()=>cBase(),renderCamp,renderCamp);
 campSearch('c-vs','c-vsl',()=>ALLD,renderCamp,renderCamp);
 // Descarga en PowerPoint con gráficas nativas (editables) usando PptxGenJS.
-const PPTX_SRC=['https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js','https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js'];
+// La librería va dentro del repo (vendor/) para no depender de un CDN que algunas redes bloquean; los CDN quedan de respaldo.
+const PPTX_SRC=['vendor/pptxgen.bundle.js','https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js','https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js'];
 function loadPptx(i=0){return window.PptxGenJS?Promise.resolve():new Promise((ok,ko)=>{const s=document.createElement('script');s.src=PPTX_SRC[i];s.onload=ok;s.onerror=()=>i+1<PPTX_SRC.length?loadPptx(i+1).then(ok,ko):ko(new Error('lib'));document.head.appendChild(s)})}
-const pptName=()=>`CE ${CR.camp} ${CR.y}`.replace(/[\\/:*?"<>|]/g,'');
+const pptName=()=>`CE ${CR.camp}${String(CR.camp).includes(CR.y)?'':' '+CR.y}`.replace(/[\\/:*?"<>|]/g,'');
 const enN=new Intl.NumberFormat('en-US'),kE=v=>v==null?'—':v>=1e6?(v/1e6).toFixed(1)+'M':v>=1e3?(v/1e3).toFixed(1)+'K':String(Math.round(v));
 function cBuild(){const P=new PptxGenJS();P.layout='LAYOUT_WIDE';const s=P.addSlide(),F='Arial',NV='1F2F98',W=13.333,R=CR,M=R.M,B=R.B,top=cTop();
   s.addText(`${R.y} MKT CE`,{x:.35,y:.06,w:4,h:.28,fontFace:F,fontSize:11,color:'000000',margin:0});
@@ -1201,7 +1202,7 @@ async function cPPT(){if(!CR)return;const b=$('c-ppt');b.disabled=true;$('c-msg'
   try{await loadPptx();const blob=await cBuild().write({outputType:'blob'}),u=URL.createObjectURL(blob),a=document.createElement('a');
     a.href=u;a.download=pptName()+'.pptx';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
     $('c-msg').textContent='PPT listo. Si no se descargó, usa "Subir a Google Slides".'}
-  catch(e){console.error(e);$('c-msg').textContent=e&&e.message==='lib'?'No se pudo cargar la librería de PowerPoint. Revisa tu conexión o una extensión que bloquee scripts.':'No se pudo generar el PPT ('+(e&&e.message||e)+').'}
+  catch(e){console.error(e);$('c-msg').textContent=e&&e.message==='lib'?'No se pudo cargar la librería de PowerPoint. Recarga la página e intenta de nuevo.':'No se pudo generar el PPT ('+(e&&e.message||e)+').'}
   finally{b.disabled=false}}
 // Subir a Google Slides: se sube el PPTX a tu Drive y Google lo convierte en presentación.
 let slidesTC=null;
