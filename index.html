@@ -420,7 +420,7 @@ svg a{cursor:pointer}svg a circle{transition:r .15s}svg a:hover circle{r:9}
 <div class="rtop"><div><h2 class="kt" id="c-ttl">Reporte de campaña</h2><p class="ksub" id="c-sub"></p></div>
 <div class="kfil"><div class="cmpw"><label class="sbox"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="c-qc" type="search" placeholder="Buscar campaña" aria-label="Buscar campaña" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="c-qcl"></label><div class="cmpl" id="c-qcl" role="listbox"></div></div><div class="cmpw"><label class="sbox"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="c-vs" type="search" placeholder="Comparar contra (opcional)" aria-label="Comparar contra otra campaña" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="c-vsl"></label><div class="cmpl" id="c-vsl" role="listbox"></div></div>
 <div class="dd" id="ss-cy"></div><select id="c-y" style="display:none"></select><div class="dd" id="ms-cdiv"></div><div class="dd" id="ms-cct"></div>
-<button class="dlb" id="c-ppt" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Descargar PPT</button><span class="cmsg" id="c-msg" role="status"></span></div></div>
+<button class="dlb" id="c-ppt" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Descargar PPT</button><button class="dlb" id="c-gs" type="button"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>Subir a Google Slides</button><span class="cmsg" id="c-msg" role="status"></span></div></div>
 <div id="c-body"></div>
 </main>
 <div class="lsw" id="lsw"><span>Opción de diseño:</span><button data-l="a">A · Panel a la derecha</button><button data-l="b">B · Panel a la izquierda</button><button data-l="c">C · Top 3 al costado</button></div>
@@ -1133,13 +1133,13 @@ function cCard(o,i){const r=o.r,u=embedUrl(r),on=cPick.has(r.link);
 const cTop=()=>[...CC.ig,...CC.tt].filter(o=>cPick.has(o.r.link)).map(o=>o.r);
 function renderCamp(){if(!ALLD.length)return;if(!$('c-y').options.length)cSetup();ssAll();
   const base=cBase(),res=cResolve(base),y=cYear();$('c-msg').textContent='';
-  if(!res.camp){CR=null;$('c-ttl').textContent='Reporte de campaña';$('c-sub').textContent=`${y} MKT CE · elige una campaña`;$('c-ppt').disabled=true;
+  if(!res.camp){CR=null;$('c-ttl').textContent='Reporte de campaña';$('c-sub').textContent=`${y} MKT CE · elige una campaña`;$('c-ppt').disabled=true;$('c-gs').disabled=true;
     $('c-body').innerHTML=`<section class="card"><h3 style="margin:0;font-size:15px">${$('c-qc').value.trim()?'Varias campañas coinciden':'Elige una campaña'}</h3><p class="sub">Escribe en el buscador o elige una de las campañas con más alcance en ${y}.</p><div class="cpk">${res.list.length?res.list.map(c=>`<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join(''):'<span class="na2">Sin campañas con estos filtros.</span>'}</div></section>`;return}
   const camp=res.camp,rows=base.filter(r=>r.camp===camp),M=cMetrics(rows),B=cBench(base,camp),pl=cPlat(rows);CC=cCands(rows);
   const key=[camp,y,...MS['ms-cdiv'].sel,'|',...MS['ms-cct'].sel].join('~');
   if(key!==cPickKey){cPickKey=key;cPick.clear();CC.ig.slice(0,CC.tt.length?3:4).forEach(o=>cPick.add(o.r.link));if(CC.tt.length)cPick.add(CC.tt[0].r.link)}
   const ds=rows.map(r=>r.d).sort(),A=ds[0],Z=ds[ds.length-1];CR={camp,y,M,B,pl,A,Z};
-  $('c-ttl').textContent=`CE | ${camp}`;$('c-sub').textContent=`${y} MKT CE · ${fd(A)} – ${fd(Z)} · ${nf.format(M.n)} ${M.n===1?'posteo':'posteos'}`;$('c-ppt').disabled=false;
+  $('c-ttl').textContent=`CE | ${camp}`;$('c-sub').textContent=`${y} MKT CE · ${fd(A)} – ${fd(Z)} · ${nf.format(M.n)} ${M.n===1?'posteo':'posteos'}`;$('c-ppt').disabled=false;$('c-gs').disabled=false;
   const cmp=(k,f,rt)=>{if(!B||M[k]==null||B[k]==null)return '';const d=rt?M[k]-B[k]:B[k]?(M[k]-B[k])/B[k]*100:null;if(d==null)return '';return `<b class="${d>=0?'up':'dn'}">${d>=0?'+':'−'}${Math.abs(d).toFixed(2)}${rt?' pp':'%'}</b> vs ${esc(B.lab)} (${f(B[k])})`};
   const ov=[['layers','Posteos','n',cK,0],['eye','Alcance','reach',cK,0],['heart','Interacciones','int',cK,0],['play','Reproducciones','views',cK,0],['trend','ER promedio','er',cP,1],['video','VTR promedio','vtr',cP,1]];
   const nT=cTop().length;
@@ -1157,7 +1157,9 @@ $('c-body').addEventListener('change',e=>{const i=e.target.closest('.pick input'
 campSearch('c-qc','c-qcl',()=>cBase(),renderCamp,renderCamp);
 campSearch('c-vs','c-vsl',()=>ALLD,renderCamp,renderCamp);
 // Descarga en PowerPoint con gráficas nativas (editables) usando PptxGenJS.
-function loadPptx(){return window.PptxGenJS?Promise.resolve():new Promise((ok,ko)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js';s.onload=ok;s.onerror=()=>ko(new Error('lib'));document.head.appendChild(s)})}
+const PPTX_SRC=['https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js','https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js'];
+function loadPptx(i=0){return window.PptxGenJS?Promise.resolve():new Promise((ok,ko)=>{const s=document.createElement('script');s.src=PPTX_SRC[i];s.onload=ok;s.onerror=()=>i+1<PPTX_SRC.length?loadPptx(i+1).then(ok,ko):ko(new Error('lib'));document.head.appendChild(s)})}
+const pptName=()=>`CE ${CR.camp} ${CR.y}`.replace(/[\\/:*?"<>|]/g,'');
 const enN=new Intl.NumberFormat('en-US'),kE=v=>v==null?'—':v>=1e6?(v/1e6).toFixed(1)+'M':v>=1e3?(v/1e3).toFixed(1)+'K':String(Math.round(v));
 function cBuild(){const P=new PptxGenJS();P.layout='LAYOUT_WIDE';const s=P.addSlide(),F='Arial',NV='1F2F98',W=13.333,R=CR,M=R.M,B=R.B,top=cTop();
   s.addText(`${R.y} MKT CE`,{x:.35,y:.06,w:4,h:.28,fontFace:F,fontSize:11,color:'000000',margin:0});
@@ -1194,10 +1196,30 @@ function cBuild(){const P=new PptxGenJS();P.layout='LAYOUT_WIDE';const s=P.addSl
   s.addShape(P.ShapeType.rect,{x:0,y:7.18,w:W,h:.32,fill:{color:'000000'},line:{color:'000000'}});
   s.addText('SAMSUNG',{x:W-2.6,y:7.18,w:2.45,h:.32,fontFace:F,fontSize:15,bold:true,color:'FFFFFF',align:'right',charSpacing:2,margin:0});
   return P}
+// Descarga: se arma el archivo como blob y se baja con un link propio (funciona en el sitio; la vista previa de Claude no permite descargas).
 async function cPPT(){if(!CR)return;const b=$('c-ppt');b.disabled=true;$('c-msg').textContent='Generando PPT…';
-  try{await loadPptx();await cBuild().writeFile({fileName:`CE ${CR.camp} ${CR.y}`.replace(/[\\/:*?"<>|]/g,'')+'.pptx'});$('c-msg').textContent='PPT descargado.'}
-  catch(e){$('c-msg').textContent=e&&e.message==='lib'?'No se pudo cargar la librería de PowerPoint. Revisa tu conexión.':'No se pudo generar el PPT.'}
+  try{await loadPptx();const blob=await cBuild().write({outputType:'blob'}),u=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=u;a.download=pptName()+'.pptx';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
+    $('c-msg').textContent='PPT listo. Si no se descargó, usa "Subir a Google Slides".'}
+  catch(e){console.error(e);$('c-msg').textContent=e&&e.message==='lib'?'No se pudo cargar la librería de PowerPoint. Revisa tu conexión o una extensión que bloquee scripts.':'No se pudo generar el PPT ('+(e&&e.message||e)+').'}
   finally{b.disabled=false}}
+// Subir a Google Slides: se sube el PPTX a tu Drive y Google lo convierte en presentación.
+let slidesTC=null;
+function cSlides(){if(!CR)return;
+  if(!AUTH.clientId||!window.google||!google.accounts){$('c-msg').textContent='Para subir a Google Slides entra al dashboard con tu cuenta de Google.';return}
+  const w=window.open('about:blank','_blank');if(w)w.document.write('<p style="font:14px sans-serif;padding:20px">Subiendo la presentación a Google Slides…</p>');
+  const run=async tok=>{const b=$('c-gs');b.disabled=true;$('c-msg').textContent='Subiendo a Google Slides…';
+    try{await loadPptx();const blob=await cBuild().write({outputType:'blob'});
+      const fd=new FormData();fd.append('metadata',new Blob([JSON.stringify({name:pptName(),mimeType:'application/vnd.google-apps.presentation'})],{type:'application/json'}));
+      fd.append('file',new Blob([blob],{type:'application/vnd.openxmlformats-officedocument.presentationml.presentation'}));
+      const r=await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,webViewLink',{method:'POST',headers:{Authorization:'Bearer '+tok},body:fd});
+      if(!r.ok)throw new Error(r.status);const f=await r.json(),url=f.webViewLink||`https://docs.google.com/presentation/d/${f.id}/edit`;
+      if(w)w.location.href=url;else window.open(url,'_blank');$('c-msg').innerHTML=`Listo: <a href="${esc(url)}" target="_blank" rel="noopener">abrir en Google Slides</a>.`}
+    catch(e){if(w)w.close();$('c-msg').textContent='No se pudo subir a Google Slides ('+(e&&e.message||e)+').'}
+    finally{b.disabled=false}};
+  if(!slidesTC)slidesTC=google.accounts.oauth2.initTokenClient({client_id:AUTH.clientId,scope:'https://www.googleapis.com/auth/drive.file',callback:resp=>{if(resp.error||!resp.access_token){if(slidesTC._w)slidesTC._w.close();$('c-msg').textContent='No se dio permiso para subir a Drive.';return}slidesTC._run(resp.access_token)}});
+  slidesTC._w=w;slidesTC._run=run;slidesTC.requestAccessToken()}
+$('c-gs').addEventListener('click',cSlides);
 $('c-ppt').addEventListener('click',cPPT);
 
 const FMTN={Reel:'Reels',Carousel:'Carrusel',Photo:'Foto','False mosaic':'Falso mosaico',Video:'Video'};
