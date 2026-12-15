@@ -347,9 +347,11 @@ svg a{cursor:pointer}svg a circle{transition:r .15s}svg a:hover circle{r:9}
 #v-qf:not([hidden]){display:flex;flex-direction:column;gap:14px}
 .qpl{display:flex;flex-wrap:wrap;gap:6px}.qpl button{font:600 12.5px Poppins,sans-serif;min-height:36px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--white);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}.qpl button .dot{width:9px;height:9px;border-radius:50%}.qpl button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.qpl button.nd{opacity:.6}
 #q-n button{padding:0 10px}
-.qcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}
+.qcols{display:block}
+.qcard .qhd{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}
+.qins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:6px}.qins>div{background:var(--bg,#f1f4fa);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}.qins em{font-style:normal;font-weight:700;color:var(--blue);font-size:14px}.qins small{font-size:11.5px;color:var(--mute)}
 .qcol{display:flex;flex-direction:column;gap:10px;min-width:0}
-.qcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:7px}
+.qcard{font:inherit;text-align:left;color:inherit;transition:box-shadow .15s,border-color .15s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:7px}
 .qcard .h{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--navy)}.qcard .h .ico{width:18px;height:18px}
 .qcard .v{font-size:12px;color:var(--mute)}.qcard .v b{color:var(--ink);font-size:15px}
 .qfm{display:flex;flex-wrap:wrap;gap:4px}.qfm span{font-size:11px;color:var(--mute);background:var(--bg,#f1f4fa);border:1px solid var(--line);border-radius:999px;padding:2px 8px}.qfm span b{color:var(--ink);font-weight:600}
@@ -362,9 +364,15 @@ svg a{cursor:pointer}svg a circle{transition:r .15s}svg a:hover circle{r:9}
 .qex .ft{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:7px 10px;font-size:11.5px;color:var(--mute)}.qex .ft b{font-size:15px;color:var(--navy)}
 .qex .noemb{display:flex;align-items:center;justify-content:center;height:100%;padding:14px;text-align:center;color:var(--ink);font-size:12px;line-height:1.4}
 .qex>a.cover{position:absolute;inset:0;z-index:3}
+.qcard:hover{box-shadow:0 6px 18px rgba(11,42,122,.1)}.qcard[aria-pressed=true]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}.qcard:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;align-items:start;margin-top:4px}
+.qob button[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}
+.qth{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.qth h2{flex:1}
+.qcm{margin-top:10px}.qcm h4{margin:0 0 6px;font-size:13px;color:var(--navy)}.qcm ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;counter-reset:c}.qcm li{counter-increment:c;display:flex;align-items:baseline;gap:6px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px;min-width:0}.qcm li::before{content:counter(c);font-weight:700;color:var(--mute);font-size:11.5px}.qcm li{flex-wrap:wrap}.qcm .n{flex:1 1 80%;min-width:0;font-weight:600}.qcm b{margin-left:14px}.qcm b{color:var(--blue)}.qcm small{color:var(--mute);font-size:10.5px;white-space:nowrap}
+.qhint{margin:6px 0;padding:28px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--mute);font-size:13.5px}
 .qna{font-size:12px;color:var(--mute);padding:4px 2px}
-@media(max-width:1100px){.qcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.qcols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1100px){.qins{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.qins{grid-template-columns:minmax(0,1fr)}.qgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body class="lay-a">
@@ -452,8 +460,11 @@ svg a{cursor:pointer}svg a circle{transition:r .15s}svg a:hover circle{r:9}
 <main id="v-qf" hidden>
 <div class="rtop"><div><h2 class="kt">Qué funciona</h2><p class="ksub" id="q-sub"></p></div>
 <div class="qpl" id="q-pl" role="group" aria-label="Plataforma"></div>
-<div class="kfil"><div class="wrap" id="qcal-w"><button class="field" id="qcal-f" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="qcal-t">Fechas libres</span></button></div><div class="dd" id="ss-qy"></div><select id="q-y" style="display:none"></select><div class="dd" id="ss-qm"></div><select id="q-m" style="display:none"></select><div class="dd" id="ms-qdiv"></div><div class="dd" id="ms-qct"></div><div class="cmpw"><label class="sbox"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q-qc" type="search" placeholder="Buscar por campaña" aria-label="Buscar por campaña" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="q-qcl"></label><div class="cmpl" id="q-qcl" role="listbox"></div></div><div class="cmpw"><label class="sbox"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q-qp" type="search" placeholder="Buscar por producto" aria-label="Buscar por producto" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="q-qpl"></label><div class="cmpl" id="q-qpl" role="listbox"></div></div><button class="reset" id="q-reset" type="button" style="margin-left:0"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/></svg>Limpiar filtros</button><div class="tn" id="q-n" role="group" aria-label="Cuántos ejemplos"><span>Ejemplos:</span><button type="button" data-n="5" aria-pressed="true">Top 5</button><button type="button" data-n="10" aria-pressed="false">Top 10</button><button type="button" data-n="15" aria-pressed="false">Top 15</button></div></div></div>
+<div class="qpl qob" id="q-ob" role="group" aria-label="Objetivo"><span class="sub2" style="margin:0 4px 0 0;align-self:center">Objetivo:</span><button type="button" data-m="reach" aria-pressed="false">Alcance</button><button type="button" data-m="int" aria-pressed="false">Interacción</button><button type="button" data-m="er" aria-pressed="false">ER</button><button type="button" data-m="vtr" aria-pressed="false">VTR</button></div>
+<div class="kfil"><div class="wrap" id="qcal-w"><button class="field" id="qcal-f" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="qcal-t">Fechas libres</span></button></div><div class="dd" id="ss-qy"></div><select id="q-y" style="display:none"></select><div class="dd" id="ss-qm"></div><select id="q-m" style="display:none"></select><div class="dd" id="ms-qdiv"></div><div class="dd" id="ms-qct"></div><div class="cmpw"><label class="sbox"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q-qc" type="search" placeholder="Buscar por campaña" aria-label="Buscar por campaña" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="q-qcl"></label><div class="cmpl" id="q-qcl" role="listbox"></div></div><div class="cmpw"><label class="sbox"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q-qp" type="search" placeholder="Buscar por producto" aria-label="Buscar por producto" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="q-qpl"></label><div class="cmpl" id="q-qpl" role="listbox"></div></div><button class="reset" id="q-reset" type="button" style="margin-left:0"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/></svg>Limpiar filtros</button></div></div>
 <div class="qcols" id="q-cols"></div>
+<p class="qhint" id="q-hint">Elige un objetivo para ver qué funciona y los mejores posteos.</p>
+<section class="card top" id="q-top"><div class="qth"><h2 id="q-th" style="margin:0"></h2><div class="tn" id="q-n" role="group" aria-label="Cuántos ejemplos"><span>Ver:</span><button type="button" data-n="5" aria-pressed="true">Top 5</button><button type="button" data-n="10" aria-pressed="false">Top 10</button><button type="button" data-n="15" aria-pressed="false">Top 15</button></div></div><p class="sub2">Clic en un posteo para abrirlo.</p><div class="qgrid" id="q-grid"></div></section>
 </main>
 <div class="lsw" id="lsw"><span>Opción de diseño:</span><button data-l="a">A · Panel a la derecha</button><button data-l="b">B · Panel a la izquierda</button><button data-l="c">C · Top 3 al costado</button></div>
 <script>
@@ -1275,7 +1286,7 @@ const QM={reach:{l:'Alcance',i:'users',f:kfmt,ok:r=>r.reach>0},int:{l:'Interacci
 const DOW=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 const qDur=r=>!(r.dur>0)?'':r.dur<15?'Menos de 15 s':r.dur<30?'15 a 30 s':r.dur<60?'30 a 60 s':'Más de 60 s';
 const QD=[['fmt','Formato'],['cre','Tipo de creatividad'],['aud','Audiencia'],['ct','Tipo de contenido'],['div','División'],['dur','Duración del video',qDur],['dow','Día de publicación',r=>DOW[new Date(r.d+'T12:00').getDay()]]];
-let qInit=false,qP='IG',qN=5,qA=null,qB=null,qTopKey='';
+let qInit=false,qP='IG',qObj='',qN=5,qA=null,qB=null,qTopKey='';
 // Vista previa del posteo: IG y TikTok como en Cuadrantes; además Facebook y YouTube. Si hay imagen en el Sheet y no hay embed, se usa la imagen.
 function qEmb(r){const u=embedUrl(r);if(u)return u;const l=r.link||'';let m;
   if(/^(FB|FBS)$/.test(r.p)&&/facebook\.com/.test(l))return /\/videos?\/|\/reel\/|watch/.test(l)?`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(l)}&show_text=false`:`https://www.facebook.com/plugins/post.php?href=${encodeURIComponent(l)}&show_text=true`;
@@ -1290,6 +1301,7 @@ function qSetup(){
   if(!qInit){qInit=true;ssMake('q-y','ss-qy',()=>'Año');ssMake('q-m','ss-qm',()=>'Mes');sy.addEventListener('change',()=>{if(!sy.value)sm.value='';renderQF()});sm.addEventListener('change',renderQF);
     msMake('ms-qdiv','División','Todas',renderQF);msMake('ms-qct','Tipo de contenido','Todos',renderQF);
     $('q-pl').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;qP=b.dataset.p;$('q-pl').querySelectorAll('button[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderQF()});
+    const qSel=m=>{qObj=m;renderQF()};$('q-ob').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(b)qSel(b.dataset.m)});
     $('q-n').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;qN=+b.dataset.n;$('q-n').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderQF()});
     $('q-reset').addEventListener('click',()=>{['ms-qdiv','ms-qct'].forEach(id=>{MS[id].sel.clear();msFill(id,MS[id].vals)});$('q-qc').value='';$('q-qp').value='';$('q-m').value='';qA=qB=null;$('qcal-t').textContent='Fechas libres';$('qcal-f').classList.remove('on');renderQF()});
     campSearch('q-qc','q-qcl',()=>qBase(true),renderQF,renderQF);campSearch('q-qp','q-qpl',()=>qBase(true),renderQF,renderQF,prodsOf,'productos')}
@@ -1307,28 +1319,33 @@ function qAnalyze(rows,k){const M=QM[k],rs=rows.filter(M.ok).sort((a,b)=>b[k]-a[
     const vals=Object.keys(ca).map(v=>{const st=(ct[v]||0)/nT,sa=ca[v]/na;return{v,nt:ct[v]||0,st,sa,lift:sa?st/sa:0,avg:mean(rs.filter(r=>g(r)===v).map(r=>r[k]))}}).sort((a,b)=>b.st-a.st||b.lift-a.lift);
     return{d,l,vals}}).filter(Boolean);
   return{rs,top,dims}}
-function qBest(an){const c=[];an.dims.forEach(D=>D.vals.forEach(x=>{if(x.nt>=2&&x.lift>=1.15&&x.st>=.3)c.push({...x,l:D.l})}));return c.sort((a,b)=>b.lift*b.st-a.lift*a.st).filter((x,i,a)=>a.findIndex(y=>y.l===x.l)===i).slice(0,2)}
+function qBest(an,n,skip){const c=[];an.dims.forEach(D=>{if(D.d===skip)return;D.vals.forEach(x=>{if(x.nt>=2&&x.lift>=1.1&&x.st>=.25)c.push({...x,l:D.l})})});return c.sort((a,b)=>b.lift*b.st-a.lift*a.st).filter((x,i,a)=>a.findIndex(y=>y.l===x.l)===i).slice(0,n||2)}
 const qPc=v=>Math.round(v*100)+'%';
 function renderQF(){if(!ALLD.length)return;if(!qInit||!$('q-y').options.length)qSetup();
   $('q-m').disabled=!!qA||!$('q-y').value;$('q-y').disabled=!!qA;ssAll();
   const rows=qBase(),pn=(QPL.find(([p])=>p===qP)||[,''])[1];
   $('q-sub').textContent=`${pn} · ${rows.length} posteos`;
-  const cols=Object.entries(QM).map(([k,M])=>{const a=qAnalyze(rows,k),b=qBest(a)[0];
+  const an={};Object.keys(QM).forEach(k=>an[k]=qAnalyze(rows,k));
+  $('q-ob').querySelectorAll('button[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===qObj));
+  ['q-cols','q-top'].forEach(id=>$(id).style.display=qObj?'':'none');$('q-hint').style.display=qObj?'none':'';if(!qObj)return;
+  {const k=qObj,M=QM[k],a=an[k],ins=qBest(a,4,'fmt');
     const fm={};a.rs.forEach(r=>{const f=r.fmt||'Sin formato';(fm[f]=fm[f]||[]).push(r[k])});
     const fms=Object.entries(fm).map(([f,v])=>[f,mean(v)]).sort((x,y)=>y[1]-x[1]);
-    const t=a.rs.slice(0,qN);
-    const card=`<div class="qcard"><span class="h">${ic(M.i)}${M.l}</span>
+    const cm={};a.rs.forEach(r=>{if(r.camp&&r.camp!=='Sin dato')(cm[r.camp]=cm[r.camp]||[]).push(r[k])});
+    const cms=Object.entries(cm).filter(([c,v])=>v.length>=2).map(([c,v])=>[c,mean(v),v.length]).sort((x,y)=>y[1]-x[1]).slice(0,5);
+    $('q-cols').innerHTML=`<section class="qcard"><div class="qhd"><span class="h">${ic(M.i)}Qué funciona para ${M.l}</span>
       ${a.rs.length?`<span class="v">Promedio <b>${M.f(mean(a.rs.map(r=>r[k])))}</b></span>
-      ${fms.length>1||fms[0]&&fms[0][0]!=='Sin formato'?`<div class="qfm">${fms.map(([f,v])=>`<span>${esc(f)} <b>${M.f(v)}</b></span>`).join('')}</div>`:''}
-      ${a.rs.length>=5&&b?`<span class="r">Funciona: <em>${esc(b.v)}</em> <span style="color:var(--mute)">(${esc(b.l.toLowerCase())})</span></span>`:''}`
-      :`<span class="qna">${k==='vtr'&&rows.length?'No hay videos con VTR.':'Sin posteos con estos filtros.'}</span>`}</div>`;
-    const ex=t.map((r,i)=>{const u=qEmb(r),eh=u?qEH(r):r.img?300:150;
+      ${fms.length>1||fms[0]&&fms[0][0]!=='Sin formato'?`<span class="qfm"><span style="border:0;background:none;padding-left:0">Por formato:</span>${fms.map(([f,v])=>`<span>${esc(f)} <b>${M.f(v)}</b></span>`).join('')}</span>`:''}`
+      :`<span class="qna">${k==='vtr'&&rows.length?'No hay videos con VTR.':'Sin posteos con estos filtros.'}</span>`}</div>
+      ${a.rs.length>=5?(ins.length?`<div class="qins">${ins.map(x=>`<div><em>${esc(x.v)}</em><small>${esc(x.l)} · ${qPc(x.st)} del top</small></div>`).join('')}</div>`:'<p class="qna">Sin un patrón claro: los mejores se parecen al resto.</p>'):''}
+      ${cms.length?`<div class="qcm"><h4>Campañas que mejor funcionan</h4><ol>${cms.map(([c,v,n])=>`<li><span class="n">${esc(c)}</span><b>${M.f(v)}</b><small>${n} posteos</small></li>`).join('')}</ol></div>`:''}</section>`}
+  const M=QM[qObj],t=an[qObj].rs.slice(0,qN);
+  $('q-th').textContent=`Top ${t.length||qN} para ${M.l} · ${pn}`;
+  const key=qP+qObj+qN+t.map(r=>r.link).join('|');if(key===qTopKey)return;qTopKey=key;
+  $('q-grid').innerHTML=t.length?t.map((r,i)=>{const u=qEmb(r),eh=u?qEH(r):r.img?300:150;
       return `<article class="qex" style="--eh:${eh}px"><div class="emb"><span class="rk">${i+1}</span>${u?`<iframe src="${esc(u)}" loading="lazy" scrolling="no" title="${esc(M.l)} · posteo ${i+1}"></iframe>`:r.img?`<img src="${esc(r.img)}" alt="" loading="lazy">`:`<div class="noemb">${esc(r.txt||'Abre el posteo para verlo')}</div>`}</div>
-      <div class="ft"><b>${M.f(r[k])}</b><span>${esc(r.fmt||'')} · ${esc(fd(r.d))}</span></div>${r.link?`<a class="cover" href="${esc(r.link)}" target="_blank" rel="noopener" aria-label="Abrir posteo ${i+1} de ${esc(M.l)}"></a>`:''}</article>`}).join('');
-    return {k:k+t.map(r=>r.link).join('|'),h:`<div class="qcol">${card}<div class="qlist">${ex}</div></div>`,card}});
-  const key=qP+qN+cols.map(c=>c.k).join('#');
-  if(key===qTopKey){$('q-cols').querySelectorAll('.qcard').forEach((el,i)=>el.outerHTML=cols[i].card);return}
-  qTopKey=key;$('q-cols').innerHTML=cols.map(c=>c.h).join('')}
+      <div class="ft"><b>${M.f(r[qObj])}</b><span>${esc(r.fmt||'')} · ${esc(fd(r.d))}</span></div>${r.link?`<a class="cover" href="${esc(r.link)}" target="_blank" rel="noopener" aria-label="Abrir posteo ${i+1}"></a>`:''}</article>`}).join('')
+    :`<p class="qna">${qObj==='vtr'&&rows.length?'No hay videos con VTR con estos filtros.':'No hay posteos con estos filtros.'}</p>`}
 $('qcal-f').onclick=e=>{e.stopPropagation();calOpen('qf')};
 function setView(v){view=v;document.querySelectorAll('.vnav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));$('v-cuad').hidden=v!=='cuad';$('v-kpi').hidden=v!=='kpi';$('v-res').hidden=v!=='res';$('v-camp').hidden=v!=='camp';$('v-qf').hidden=v!=='qf';closeMenus();if(v==='kpi')renderKPI();else if(v==='res')renderRes();else if(v==='camp')renderCamp();else if(v==='qf')renderQF();else{draw()}}
 document.querySelectorAll('.vnav button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
