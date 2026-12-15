@@ -344,13 +344,35 @@ svg a{cursor:pointer}svg a circle{transition:r .15s}svg a:hover circle{r:9}
 @media(max-width:1100px){.lay-a .main{grid-template-columns:minmax(0,1.3fr) minmax(300px,1fr)}.sg{grid-template-columns:minmax(0,1fr);gap:0}}
 @media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.reset{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.tc,svg a circle{transition:none}.spin .ico{animation:none}}
+#v-qf:not([hidden]){display:flex;flex-direction:column;gap:14px}
+.qpl{display:flex;flex-wrap:wrap;gap:6px}.qpl button{font:600 12.5px Poppins,sans-serif;min-height:36px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--white);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}.qpl button .dot{width:9px;height:9px;border-radius:50%}.qpl button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.qsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.qsum button{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;transition:box-shadow .15s,border-color .15s}
+.qsum button:hover{box-shadow:0 6px 18px rgba(11,42,122,.1)}.qsum button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.qsum button[aria-selected=true]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.qsum .h{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--navy)}.qsum .h .ico{width:18px;height:18px}
+.qsum .v{font-size:12px;color:var(--mute)}.qsum .v b{color:var(--ink)}
+.qsum .r{font-size:12.5px;line-height:1.45;color:var(--ink)}.qsum .r em{font-style:normal;font-weight:600;color:var(--blue)}
+.qsum button[disabled]{opacity:.55;cursor:default}
+.qpat{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px 26px}
+.qpat h4{margin:0 0 8px;font-size:13px;color:var(--navy)}
+.qrow{display:grid;grid-template-columns:minmax(0,1fr) 120px 44px;align-items:center;gap:8px;font-size:12px;margin:5px 0}
+.qrow .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qbar{position:relative;height:16px;background:var(--line);border-radius:4px;overflow:hidden}
+.qbar i{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:4px}.qbar s{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);opacity:.55}
+.qrow .lf{font-weight:700;text-align:right;color:var(--mute)}.qrow .lf.up{color:#16a34a}
+.qleg{display:flex;gap:14px;font-size:11.5px;color:var(--mute);margin-top:2px;flex-wrap:wrap}.qleg span{display:inline-flex;align-items:center;gap:5px}.qleg i{display:inline-block;width:12px;height:10px;background:var(--blue);border-radius:2px}.qleg s{display:inline-block;width:2px;height:12px;background:var(--ink);opacity:.55}
+.qth{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tc .cp{font-size:12px;color:var(--ink);margin:6px 0 4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tc .noemb{display:flex;align-items:center;justify-content:center;height:100%;padding:20px;text-align:center;color:var(--mute);font-size:12.5px}
+@media(max-width:1000px){.qsum{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body class="lay-a">
 <div class="gate" id="gate"><div class="box"><h2>Desempeño de los posteos CE</h2><p id="gmsg">Entra con tu cuenta de Google para ver el dashboard. Los datos se leen en vivo del Sheet con tus propios permisos.</p><button class="gbtn" id="glogin"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>Continuar con Google</button><p class="gerr" id="gerr"></p></div></div>
 <div class="topbar">
 <h1>Desempeño de los posteos CE</h1>
-<nav class="vnav" role="tablist" aria-label="Secciones"><button role="tab" data-v="cuad" aria-selected="true"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Cuadrantes</button><button role="tab" data-v="kpi" aria-selected="false"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>KPIs</button><button role="tab" data-v="res" aria-selected="false"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Resumen</button><button role="tab" data-v="camp" aria-selected="false"><svg class="ico" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg>Campaña</button></nav>
+<nav class="vnav" role="tablist" aria-label="Secciones"><button role="tab" data-v="cuad" aria-selected="true"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Cuadrantes</button><button role="tab" data-v="kpi" aria-selected="false"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>KPIs</button><button role="tab" data-v="res" aria-selected="false"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Resumen</button><button role="tab" data-v="camp" aria-selected="false"><svg class="ico" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg>Campaña</button><button role="tab" data-v="qf" aria-selected="false"><svg class="ico" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Qué funciona</button></nav>
 <span class="upd" id="upd"></span><button class="tbtn" id="refresh" type="button" title="Volver a leer los datos del Sheet"><svg class="ico" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>Actualizar</button><button class="tbtn icon" id="theme" type="button" aria-label="Modo oscuro" title="Modo oscuro"><svg class="ico" viewBox="0 0 24 24" id="theme-i"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
 <span class="logos"><img src="logos-white.png" alt="Samsung · Ganem Group"></span>
 </div>
@@ -427,6 +449,14 @@ svg a{cursor:pointer}svg a circle{transition:r .15s}svg a:hover circle{r:9}
 <div class="dd" id="ss-cy"></div><select id="c-y" style="display:none"></select><div class="dd" id="ms-cdiv"></div><div class="dd" id="ms-cct"></div><div class="dd" id="ms-cph"></div>
 <button class="dlb" id="c-ppt" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Descargar PPT</button><span class="cmsg" id="c-msg" role="status"></span></div></div>
 <div id="c-body"></div>
+</main>
+<main id="v-qf" hidden>
+<div class="rtop"><div><h2 class="kt">Qué funciona</h2><p class="ksub" id="q-sub">Ejemplos de los posteos que mejor funcionan y lo que tienen en común</p></div>
+<div class="qpl" id="q-pl" role="group" aria-label="Plataforma"></div>
+<div class="kfil"><div class="wrap" id="qcal-w"><button class="field" id="qcal-f" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="qcal-t">Fechas libres</span></button></div><div class="dd" id="ss-qy"></div><select id="q-y" style="display:none"></select><div class="dd" id="ss-qm"></div><select id="q-m" style="display:none"></select><div class="dd" id="ms-qdiv"></div><div class="dd" id="ms-qct"></div><div class="cmpw"><label class="sbox"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q-qc" type="search" placeholder="Buscar por campaña" aria-label="Buscar por campaña" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="q-qcl"></label><div class="cmpl" id="q-qcl" role="listbox"></div></div><div class="cmpw"><label class="sbox"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q-qp" type="search" placeholder="Buscar por producto" aria-label="Buscar por producto" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="q-qpl"></label><div class="cmpl" id="q-qpl" role="listbox"></div></div><button class="reset" id="q-reset" type="button" style="margin-left:0"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/></svg>Limpiar filtros</button></div></div>
+<div class="qsum" id="q-sum" role="tablist" aria-label="Qué funciona para"></div>
+<section class="card csec"><h3 id="q-ph"></h3><div class="cin"><p class="sub2" style="margin-top:0" id="q-pn"></p><div class="qpat" id="q-pat"></div></div></section>
+<section class="card top"><div class="qth"><h2 id="q-th" style="margin:0"></h2><div class="tn" id="q-n" role="group" aria-label="Cuántos posteos"><span>Ver top:</span><button type="button" data-n="3" aria-pressed="true">3</button><button type="button" data-n="5" aria-pressed="false">5</button><button type="button" data-n="10" aria-pressed="false">10</button></div></div><p class="sub2">Clic en una tarjeta para abrir el posteo.</p><div class="tops" id="q-tops"></div></section>
 </main>
 <div class="lsw" id="lsw"><span>Opción de diseño:</span><button data-l="a">A · Panel a la derecha</button><button data-l="b">B · Panel a la izquierda</button><button data-l="c">C · Top 3 al costado</button></div>
 <script>
@@ -704,9 +734,9 @@ $('cal-prev').onclick=()=>{cm--;if(cm<0){cm=11;cy--}calDraw()};
 $('cal-next').onclick=()=>{cm++;if(cm>11){cm=0;cy++}calDraw()};
 $('cal-m').onchange=e=>{cm=+e.target.value;calDraw()};$('cal-y').onchange=e=>{cy=+e.target.value;calDraw()};
 $('pop').addEventListener('click',e=>e.stopPropagation());
-const CALW={cuad:()=>$('cal-f').parentNode,kpi:()=>$('kcal-w'),res:()=>$('rcal-w')};
-const CALG={cuad:()=>[rA,rB],kpi:()=>[kA,kB],res:()=>[resA,resB]};
-const CALS={cuad:(a,b)=>setRange(a,b),kpi:(a,b)=>setKRange(a,b),res:(a,b)=>setRRange(a,b)};
+const CALW={cuad:()=>$('cal-f').parentNode,kpi:()=>$('kcal-w'),res:()=>$('rcal-w'),qf:()=>$('qcal-w')};
+const CALG={cuad:()=>[rA,rB],kpi:()=>[kA,kB],res:()=>[resA,resB],qf:()=>[qA,qB]};
+const CALS={cuad:(a,b)=>setRange(a,b),kpi:(a,b)=>setKRange(a,b),res:(a,b)=>setRRange(a,b),qf:(a,b)=>setQRange(a,b)};
 function calOpen(t){const pop=$('pop'),w=CALW[t](),was=pop.classList.contains('open')&&calT===t;
   closeMenus();if(calT!==t||pop.parentNode!==w){calT=t;w.appendChild(pop);calInit()}
   if(was){pop.classList.remove('open');return}
@@ -1241,7 +1271,69 @@ async function cPPT(){if(!CR)return;const b=$('c-ppt');b.disabled=true;$('c-msg'
 $('c-ppt').addEventListener('click',cPPT);
 
 const FMTN={Reel:'Reels',Carousel:'Carrusel',Photo:'Foto','False mosaic':'Falso mosaico',Video:'Video'};
-function setView(v){view=v;document.querySelectorAll('.vnav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));$('v-cuad').hidden=v!=='cuad';$('v-kpi').hidden=v!=='kpi';$('v-res').hidden=v!=='res';$('v-camp').hidden=v!=='camp';closeMenus();if(v==='kpi')renderKPI();else if(v==='res')renderRes();else if(v==='camp')renderCamp();else{draw()}}
+// ===== Qué funciona =====
+// Para cada métrica: el 20% de posteos con mejor resultado (mínimo 3) contra todos los posteos filtrados; muestra qué se repite más en los ganadores.
+const QPL=[['IG','IG Feed'],['IGS','IG Stories'],['TT','TikTok'],['FB','Facebook'],['FBS','FB Stories'],['YT','YouTube'],['YTS','YT Shorts'],['X','X'],['LI','LinkedIn']];
+const QM={reach:{l:'Alcance',i:'users',f:kfmt,ok:r=>r.reach>0},int:{l:'Interacción',i:'heart',f:kfmt,ok:r=>r.int!=null},er:{l:'ER',i:'trend',f:v=>cP(v),ok:r=>r.er!=null},vtr:{l:'VTR',i:'play',f:v=>cP(v),ok:r=>isVid(r)&&r.vtr>0}};
+const DOW=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const qDur=r=>!(r.dur>0)?'':r.dur<15?'Menos de 15 s':r.dur<30?'15 a 30 s':r.dur<60?'30 a 60 s':'Más de 60 s';
+const QD=[['fmt','Formato'],['cre','Tipo de creatividad'],['aud','Audiencia'],['ct','Tipo de contenido'],['div','División'],['dur','Duración del video',qDur],['dow','Día de publicación',r=>DOW[new Date(r.d+'T12:00').getDay()]]];
+let qInit=false,qP='IG',qMet='reach',qN=3,qA=null,qB=null,qTopKey='';
+function qSetup(){const pls=QPL.filter(([p])=>ALLD.some(r=>r.p===p));if(!pls.some(([p])=>p===qP))qP=(pls[0]||['IG'])[0];
+  $('q-pl').innerHTML='<span class="sub2" style="margin:0 4px 0 0;align-self:center">Plataforma:</span>'+pls.map(([p,n])=>`<button type="button" data-p="${p}" aria-pressed="${p===qP}"><span class="dot" style="background:${PCOL[p]}"></span>${n}</button>`).join('');
+  const ys=[...new Set(ALLD.map(r=>+r.d.slice(0,4)))].sort((a,b)=>b-a),sy=$('q-y'),cv=sy.value;
+  sy.innerHTML='<option value="">Todos</option>'+ys.map(y=>`<option value="${y}">${y}</option>`).join('');sy.value=ys.map(String).includes(cv)?cv:String(ys[0]||'');
+  const sm=$('q-m'),mv=sm.value;sm.innerHTML='<option value="">Todo el año</option>'+MESES.slice(1).map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');sm.value=mv;
+  if(!qInit){qInit=true;ssMake('q-y','ss-qy',()=>'Año');ssMake('q-m','ss-qm',()=>'Mes');sy.addEventListener('change',()=>{if(!sy.value)sm.value='';renderQF()});sm.addEventListener('change',renderQF);
+    msMake('ms-qdiv','División','Todas',renderQF);msMake('ms-qct','Tipo de contenido','Todos',renderQF);
+    $('q-pl').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;qP=b.dataset.p;$('q-pl').querySelectorAll('button[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderQF()});
+    $('q-sum').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b||b.disabled)return;qMet=b.dataset.m;renderQF()});
+    $('q-n').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;qN=+b.dataset.n;$('q-n').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderQF()});
+    $('q-reset').addEventListener('click',()=>{['ms-qdiv','ms-qct'].forEach(id=>{MS[id].sel.clear();msFill(id,MS[id].vals)});$('q-qc').value='';$('q-qp').value='';$('q-m').value='';qA=qB=null;$('qcal-t').textContent='Fechas libres';$('qcal-f').classList.remove('on');renderQF()});
+    campSearch('q-qc','q-qcl',()=>qBase(true),renderQF,renderQF);campSearch('q-qp','q-qpl',()=>qBase(true),renderQF,renderQF,prodsOf,'productos')}
+  msFill('ms-qdiv',Object.keys(DIVS).filter(d=>ALLD.some(r=>r.div===d)));msFill('ms-qct',['Local','Global','Regional'].filter(v=>ALLD.some(r=>r.ct===v)));ssAll()}
+function setQRange(a,b){qA=a;qB=b;$('qcal-t').textContent=a?`${fd(a)} – ${fd(b)}`:'Fechas libres';$('qcal-f').classList.toggle('on',!!a);renderQF()}
+function qBase(noSearch){const y=$('q-y').value,m=+$('q-m').value;
+  let rs=ALLD.filter(r=>r.p===qP).filter(r=>qA?r.d>=qA&&r.d<=qB:(!y||r.d.slice(0,4)===y)&&(!m||+r.d.slice(5,7)===m)).filter(inSet('ms-qdiv','div')).filter(inSet('ms-qct','ct'));
+  if(noSearch)return rs;const qc=norm($('q-qc').value.trim()),qp=norm($('q-qp').value.trim());
+  return rs.filter(r=>!qc||norm(r.camp).includes(qc)).filter(r=>!qp||prodsOf(r).some(x=>norm(x).includes(qp)))}
+function qAnalyze(rows,k){const M=QM[k],rs=rows.filter(M.ok).sort((a,b)=>b[k]-a[k]);if(!rs.length)return{rs,top:[],dims:[]};
+  const nt=Math.min(rs.length,Math.max(3,Math.ceil(rs.length*.2))),top=rs.slice(0,nt);
+  const dims=QD.filter(([d])=>d!=='dur'||k==='vtr').map(([d,l,fn])=>{const g=fn||(r=>r[d]),ca={},ct={};
+    rs.forEach(r=>{const v=g(r);if(v&&v!=='Sin dato')ca[v]=(ca[v]||0)+1});top.forEach(r=>{const v=g(r);if(v&&v!=='Sin dato')ct[v]=(ct[v]||0)+1});
+    const na=Object.values(ca).reduce((a,b)=>a+b,0),nT=Object.values(ct).reduce((a,b)=>a+b,0);if(Object.keys(ca).length<2||!nT)return null;
+    const vals=Object.keys(ca).map(v=>{const st=(ct[v]||0)/nT,sa=ca[v]/na;return{v,nt:ct[v]||0,st,sa,lift:sa?st/sa:0,avg:mean(rs.filter(r=>g(r)===v).map(r=>r[k]))}}).sort((a,b)=>b.st-a.st||b.lift-a.lift);
+    return{d,l,vals}}).filter(Boolean);
+  return{rs,top,dims}}
+function qBest(an){const c=[];an.dims.forEach(D=>D.vals.forEach(x=>{if(x.nt>=2&&x.lift>=1.15&&x.st>=.3)c.push({...x,l:D.l})}));return c.sort((a,b)=>b.lift*b.st-a.lift*a.st).filter((x,i,a)=>a.findIndex(y=>y.l===x.l)===i).slice(0,2)}
+const qPc=v=>Math.round(v*100)+'%';
+function renderQF(){if(!ALLD.length)return;if(!qInit||!$('q-y').options.length)qSetup();
+  $('q-m').disabled=!!qA||!$('q-y').value;$('q-y').disabled=!!qA;ssAll();
+  const rows=qBase(),pn=(QPL.find(([p])=>p===qP)||[,''])[1],an={};Object.keys(QM).forEach(k=>an[k]=qAnalyze(rows,k));
+  if(!an[qMet].rs.length){const f=Object.keys(QM).find(k=>an[k].rs.length);if(f)qMet=f}
+  $('q-sub').textContent=`${pn} · ${rows.length} posteos con estos filtros. Compara el 20% con mejor resultado contra el total.`;
+  $('q-sum').innerHTML=Object.entries(QM).map(([k,M])=>{const a=an[k],b=qBest(a);
+    return `<button type="button" role="tab" data-m="${k}" aria-selected="${k===qMet}"${a.rs.length?'':' disabled'}><span class="h">${ic(M.i)}Qué funciona para ${M.l}</span>
+    <span class="v">${a.rs.length?`Promedio <b>${M.f(mean(a.rs.map(r=>r[k])))}</b> · Mejor <b>${M.f(a.rs[0][k])}</b>`:k==='vtr'?'No hay videos con VTR':'Sin datos'}</span>
+    <span class="r">${a.rs.length<5?(a.rs.length?'Pocos posteos para sacar patrones.':''):b.length?b.map(x=>`<em>${esc(x.v)}</em> (${esc(x.l.toLowerCase())}): ${qPc(x.st)} del top vs ${qPc(x.sa)} del total`).join('<br>'):'Sin un patrón claro: los mejores se parecen al resto.'}</span></button>`}).join('');
+  const M=QM[qMet],a=an[qMet];
+  $('q-ph').textContent=`Qué tienen en común los mejores posteos por ${M.l}`;
+  $('q-pn').innerHTML=a.rs.length<5?'Hay muy pocos posteos con estos filtros para comparar. Amplía las fechas o quita filtros.':`Top ${a.top.length} de ${a.rs.length} posteos por ${M.l}. La barra es qué parte del top tiene cada característica; la línea, qué parte del total. Si la barra pasa la línea, esa característica aparece más en los ganadores.<span class="qleg"><span><i></i>% del top</span><span><s></s>% del total</span><span><b style="color:#16a34a">×1.5</b> veces más frecuente en el top</span></span>`;
+  $('q-pat').innerHTML=a.rs.length<5?'':a.dims.map(D=>`<div><h4>${esc(D.l)}</h4>${D.vals.slice(0,4).map(x=>`<div class="qrow" title="${esc(x.v)}: ${x.nt} posteos en el top · ${M.l} promedio ${M.f(x.avg)}"><span class="n">${esc(x.v)}</span><span class="qbar"><i style="width:${(x.st*100).toFixed(1)}%"></i><s style="left:calc(${(x.sa*100).toFixed(1)}% - 1px)"></s></span><span class="lf${x.lift>=1.15&&x.nt>=2?' up':''}">${x.nt?'×'+x.lift.toFixed(1):'—'}</span></div>`).join('')}</div>`).join('');
+  $('q-th').textContent=`Top ${Math.min(qN,a.rs.length)} posteos por ${M.l} · ${pn}`;
+  const t=a.rs.slice(0,qN),key=qP+qMet+t.map(r=>r.link).join('|');if(key===qTopKey)return;qTopKey=key;
+  if(!t.length){$('q-tops').innerHTML='<p class="sub2">No hay posteos con estos filtros.</p>';return}
+  $('q-tops').innerHTML=t.map((r,i)=>{const u=embedUrl(r),eh=u?(r.p==='TT'?'580px':'460px'):'140px';return `<article class="tc" style="--eh:${eh}">
+    <div class="emb"><span class="rk">${i+1}</span>${u?`<iframe src="${esc(u)}" loading="lazy" scrolling="no" title="Posteo ${i+1}"></iframe>`:`<div class="noemb">Vista previa no disponible para ${esc(pn)}. Abre el posteo para verlo.</div>`}</div>
+    <div class="info"><div class="big">${M.f(r[qMet])} <small>${M.l}</small></div>
+    <div class="meta">Alcance: <b>${kfmt(r.reach)}</b> · Interacciones: <b>${r.int!=null?nf.format(r.int):'—'}</b></div>
+    <div class="meta">ER: <b>${cP(r.er)}</b> · VTR: <b>${vtrTxt(r)}</b> · ${esc(fd(r.d))}</div>
+    ${r.txt?`<p class="cp">${esc(r.txt)}</p>`:''}
+    <span class="chip">${esc(r.fmt||'—')}</span><span class="chip">${esc(r.cre)}</span><span class="chip">${esc(r.aud)}</span><span class="chip">${esc(r.camp)}</span>
+    <span class="open">Ver posteo ↗</span></div>
+    ${r.link?`<a class="cover" href="${esc(r.link)}" target="_blank" rel="noopener" aria-label="Abrir posteo ${i+1}"></a>`:''}</article>`}).join('')}
+$('qcal-f').onclick=e=>{e.stopPropagation();calOpen('qf')};
+function setView(v){view=v;document.querySelectorAll('.vnav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));$('v-cuad').hidden=v!=='cuad';$('v-kpi').hidden=v!=='kpi';$('v-res').hidden=v!=='res';$('v-camp').hidden=v!=='camp';$('v-qf').hidden=v!=='qf';closeMenus();if(v==='kpi')renderKPI();else if(v==='res')renderRes();else if(v==='camp')renderCamp();else if(v==='qf')renderQF();else{draw()}}
 document.querySelectorAll('.vnav button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
 $('igv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;igv=b.dataset.g==='vtr';document.querySelectorAll('#igv button').forEach(x=>x.setAttribute('aria-pressed',x===b));hidden.clear();topKey='';buildFilters();calInit();render()});
 function start(d){
@@ -1250,7 +1342,7 @@ function start(d){
   if(!DATA.length){$('cnt').textContent='No hay posteos de IG o TikTok en el rango configurado.';return}
   if(location.hash==='#tiktok'){plat='TT';$('tab-TT').setAttribute('aria-selected','true');$('tab-IG').setAttribute('aria-selected','false')}
   $('igv').style.display=plat==='IG'?'flex':'none';
-  buildFilters();calInit();render();stamp();kSetup();rSetup();if(view==='kpi')renderKPI();if(view==='res')renderRes();if(view==='camp')renderCamp();
+  buildFilters();calInit();render();stamp();kSetup();rSetup();if(view==='kpi')renderKPI();if(view==='res')renderRes();if(view==='camp')renderCamp();qSetup();if(view==='qf')renderQF();
 }
 const gate=$('gate'),gerr=$('gerr');let tokenClient=null;
 async function loadLive(token){
