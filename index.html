@@ -200,6 +200,11 @@ svg a{cursor:pointer}svg a circle{transition:r .15s}svg a:hover circle{r:9}
 .ctop .sc{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--mute);margin-top:4px}.ctop .sc span{flex:1;height:5px;background:var(--bg);border-radius:3px;overflow:hidden}.ctop .sc span i{display:block;height:100%;background:var(--blue)}
 .cgrp{font-size:12.5px;font-weight:600;color:var(--ink);margin:4px 0 8px}.cgrp small{font-weight:400;color:var(--mute)}
 .cfoot{font-size:10.5px;color:var(--mute)}
+.cvm{display:flex;align-items:center;gap:4px;font-size:11.5px;color:var(--mute)}.cvm button{font:600 12px Poppins,sans-serif;border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:8px;padding:5px 10px;min-height:34px;cursor:pointer}.cvm button[aria-pressed=true]{background:var(--solid);border-color:var(--solid);color:#fff}
+.clh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:12.5px}.clh b{font-weight:600}.clh button{font:600 12px Poppins,sans-serif;border:1px solid var(--line);background:var(--white);color:var(--blue);border-radius:8px;padding:5px 10px;min-height:32px;cursor:pointer}
+.ctab{width:100%;border-collapse:collapse;font-size:12px}.ctab th{background:var(--bg);font-weight:600;font-size:10.5px;text-align:left;padding:7px 8px;white-space:nowrap}.ctab td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.ctab td.n,.ctab th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.ctab td.cp{min-width:220px;max-width:340px;color:var(--mute)}.ctab tr.off td{opacity:.45}.ctab input{width:17px;height:17px;accent-color:var(--solid);cursor:pointer}.ctab a{color:var(--blue);font-weight:600;white-space:nowrap}
+.cwrap{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:10px}.cwrap thead th{position:sticky;top:0;z-index:1}
 @media(max-width:1100px){.cov{grid-template-columns:repeat(3,minmax(0,1fr))}.cgr{grid-template-columns:minmax(0,1fr)}}
 
 .rtop{display:flex;flex-direction:column;gap:10px}
@@ -339,13 +344,34 @@ svg a{cursor:pointer}svg a circle{transition:r .15s}svg a:hover circle{r:9}
 @media(max-width:1100px){.lay-a .main{grid-template-columns:minmax(0,1.3fr) minmax(300px,1fr)}.sg{grid-template-columns:minmax(0,1fr);gap:0}}
 @media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.reset{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.tc,svg a circle{transition:none}.spin .ico{animation:none}}
+#v-qf:not([hidden]){display:flex;flex-direction:column;gap:14px}
+.qpl{display:flex;flex-wrap:wrap;gap:6px}.qpl button{font:600 12.5px Poppins,sans-serif;min-height:36px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--white);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}.qpl button .dot{width:9px;height:9px;border-radius:50%}.qpl button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.qpl button.nd{opacity:.6}
+#q-n button{padding:0 10px}
+.qcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}
+.qcol{display:flex;flex-direction:column;gap:10px;min-width:0}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:7px}
+.qcard .h{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--navy)}.qcard .h .ico{width:18px;height:18px}
+.qcard .v{font-size:12px;color:var(--mute)}.qcard .v b{color:var(--ink);font-size:15px}
+.qfm{display:flex;flex-wrap:wrap;gap:4px}.qfm span{font-size:11px;color:var(--mute);background:var(--bg,#f1f4fa);border:1px solid var(--line);border-radius:999px;padding:2px 8px}.qfm span b{color:var(--ink);font-weight:600}
+.qcard .r{font-size:12px;line-height:1.4;color:var(--ink)}.qcard .r em{font-style:normal;font-weight:600;color:var(--blue)}
+.qex{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;transition:transform .15s,box-shadow .15s}
+.qex:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(11,42,122,.12)}
+.qlist{display:flex;flex-direction:column;gap:10px}
+.qex .emb{position:relative;height:var(--eh);background:var(--line);overflow:hidden}.qex iframe{border:0;width:100%;height:100%;display:block}.qex img{width:100%;height:100%;object-fit:cover;display:block}
+.qex .rk{position:absolute;top:8px;left:8px;z-index:2;background:var(--solid);color:#fff;font-weight:700;border-radius:999px;min-width:26px;height:26px;padding:0 6px;display:flex;align-items:center;justify-content:center;font-size:12px}
+.qex .ft{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:7px 10px;font-size:11.5px;color:var(--mute)}.qex .ft b{font-size:15px;color:var(--navy)}
+.qex .noemb{display:flex;align-items:center;justify-content:center;height:100%;padding:14px;text-align:center;color:var(--ink);font-size:12px;line-height:1.4}
+.qex>a.cover{position:absolute;inset:0;z-index:3}
+.qna{font-size:12px;color:var(--mute);padding:4px 2px}
+@media(max-width:1100px){.qcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.qcols{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body class="lay-a">
 <div class="gate" id="gate"><div class="box"><h2>Desempeño de los posteos CE</h2><p id="gmsg">Entra con tu cuenta de Google para ver el dashboard. Los datos se leen en vivo del Sheet con tus propios permisos.</p><button class="gbtn" id="glogin"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>Continuar con Google</button><p class="gerr" id="gerr"></p></div></div>
 <div class="topbar">
 <h1>Desempeño de los posteos CE</h1>
-<nav class="vnav" role="tablist" aria-label="Secciones"><button role="tab" data-v="cuad" aria-selected="true"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Cuadrantes</button><button role="tab" data-v="kpi" aria-selected="false"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>KPIs</button><button role="tab" data-v="res" aria-selected="false"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Resumen</button><button role="tab" data-v="camp" aria-selected="false"><svg class="ico" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg>Campaña</button></nav>
+<nav class="vnav" role="tablist" aria-label="Secciones"><button role="tab" data-v="cuad" aria-selected="true"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Cuadrantes</button><button role="tab" data-v="kpi" aria-selected="false"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>KPIs</button><button role="tab" data-v="res" aria-selected="false"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Resumen</button><button role="tab" data-v="camp" aria-selected="false"><svg class="ico" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg>Campaña</button><button role="tab" data-v="qf" aria-selected="false"><svg class="ico" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Qué funciona</button></nav>
 <span class="upd" id="upd"></span><button class="tbtn" id="refresh" type="button" title="Volver a leer los datos del Sheet"><svg class="ico" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>Actualizar</button><button class="tbtn icon" id="theme" type="button" aria-label="Modo oscuro" title="Modo oscuro"><svg class="ico" viewBox="0 0 24 24" id="theme-i"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
 <span class="logos"><img src="logos-white.png" alt="Samsung · Ganem Group"></span>
 </div>
@@ -418,10 +444,16 @@ svg a{cursor:pointer}svg a circle{transition:r .15s}svg a:hover circle{r:9}
 </main>
 <main id="v-camp" hidden>
 <div class="rtop"><div><h2 class="kt" id="c-ttl">Reporte de campaña</h2><p class="ksub" id="c-sub"></p></div>
-<div class="kfil"><div class="cmpw"><label class="sbox"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="c-qc" type="search" placeholder="Buscar campaña" aria-label="Buscar campaña" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="c-qcl"></label><div class="cmpl" id="c-qcl" role="listbox"></div></div><div class="cmpw"><label class="sbox"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="c-vs" type="search" placeholder="Comparar contra (opcional)" aria-label="Comparar contra otra campaña" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="c-vsl"></label><div class="cmpl" id="c-vsl" role="listbox"></div></div>
-<div class="dd" id="ss-cy"></div><select id="c-y" style="display:none"></select><div class="dd" id="ms-cdiv"></div><div class="dd" id="ms-cct"></div>
-<button class="dlb" id="c-ppt" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Descargar PPT</button><button class="dlb" id="c-gs" type="button"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>Subir a Google Slides</button><span class="cmsg" id="c-msg" role="status"></span></div></div>
+<div class="kfil"><div class="cmpw"><label class="sbox"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="c-qc" type="search" placeholder="Buscar campaña" aria-label="Buscar campaña" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="c-qcl"></label><div class="cmpl" id="c-qcl" role="listbox"></div></div><div class="cvm" id="c-vm" role="group" aria-label="Comparar contra"><span>Comparar contra:</span><button type="button" data-m="camp" aria-pressed="true">Campaña</button><button type="button" data-m="prod" aria-pressed="false">Producto</button></div><div class="cmpw"><label class="sbox"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="c-vs" type="search" placeholder="Elige campaña (opcional)" aria-label="Campaña o producto para comparar" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="c-vsl"></label><div class="cmpl" id="c-vsl" role="listbox"></div></div>
+<div class="dd" id="ss-cy"></div><select id="c-y" style="display:none"></select><div class="dd" id="ms-cdiv"></div><div class="dd" id="ms-cct"></div><div class="dd" id="ms-cph"></div>
+<button class="dlb" id="c-ppt" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Descargar PPT</button><span class="cmsg" id="c-msg" role="status"></span></div></div>
 <div id="c-body"></div>
+</main>
+<main id="v-qf" hidden>
+<div class="rtop"><div><h2 class="kt">Qué funciona</h2><p class="ksub" id="q-sub"></p></div>
+<div class="qpl" id="q-pl" role="group" aria-label="Plataforma"></div>
+<div class="kfil"><div class="wrap" id="qcal-w"><button class="field" id="qcal-f" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="qcal-t">Fechas libres</span></button></div><div class="dd" id="ss-qy"></div><select id="q-y" style="display:none"></select><div class="dd" id="ss-qm"></div><select id="q-m" style="display:none"></select><div class="dd" id="ms-qdiv"></div><div class="dd" id="ms-qct"></div><div class="cmpw"><label class="sbox"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q-qc" type="search" placeholder="Buscar por campaña" aria-label="Buscar por campaña" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="q-qcl"></label><div class="cmpl" id="q-qcl" role="listbox"></div></div><div class="cmpw"><label class="sbox"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q-qp" type="search" placeholder="Buscar por producto" aria-label="Buscar por producto" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="q-qpl"></label><div class="cmpl" id="q-qpl" role="listbox"></div></div><button class="reset" id="q-reset" type="button" style="margin-left:0"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/></svg>Limpiar filtros</button><div class="tn" id="q-n" role="group" aria-label="Cuántos ejemplos"><span>Ejemplos:</span><button type="button" data-n="5" aria-pressed="true">Top 5</button><button type="button" data-n="10" aria-pressed="false">Top 10</button><button type="button" data-n="15" aria-pressed="false">Top 15</button></div></div></div>
+<div class="qcols" id="q-cols"></div>
 </main>
 <div class="lsw" id="lsw"><span>Opción de diseño:</span><button data-l="a">A · Panel a la derecha</button><button data-l="b">B · Panel a la izquierda</button><button data-l="c">C · Top 3 al costado</button></div>
 <script>
@@ -699,9 +731,9 @@ $('cal-prev').onclick=()=>{cm--;if(cm<0){cm=11;cy--}calDraw()};
 $('cal-next').onclick=()=>{cm++;if(cm>11){cm=0;cy++}calDraw()};
 $('cal-m').onchange=e=>{cm=+e.target.value;calDraw()};$('cal-y').onchange=e=>{cy=+e.target.value;calDraw()};
 $('pop').addEventListener('click',e=>e.stopPropagation());
-const CALW={cuad:()=>$('cal-f').parentNode,kpi:()=>$('kcal-w'),res:()=>$('rcal-w')};
-const CALG={cuad:()=>[rA,rB],kpi:()=>[kA,kB],res:()=>[resA,resB]};
-const CALS={cuad:(a,b)=>setRange(a,b),kpi:(a,b)=>setKRange(a,b),res:(a,b)=>setRRange(a,b)};
+const CALW={cuad:()=>$('cal-f').parentNode,kpi:()=>$('kcal-w'),res:()=>$('rcal-w'),qf:()=>$('qcal-w')};
+const CALG={cuad:()=>[rA,rB],kpi:()=>[kA,kB],res:()=>[resA,resB],qf:()=>[qA,qB]};
+const CALS={cuad:(a,b)=>setRange(a,b),kpi:(a,b)=>setKRange(a,b),res:(a,b)=>setRRange(a,b),qf:(a,b)=>setQRange(a,b)};
 function calOpen(t){const pop=$('pop'),w=CALW[t](),was=pop.classList.contains('open')&&calT===t;
   closeMenus();if(calT!==t||pop.parentNode!==w){calT=t;w.appendChild(pop);calInit()}
   if(was){pop.classList.remove('open');return}
@@ -831,7 +863,7 @@ function renderKPI(){
     const gp=cur!=null&&gl.v!=null?cur-gl.v:null,gps=gp==null?'':`${gp>=0?'+':'−'}${Math.abs(gp).toFixed(1)} pp`;
     const bd=r==null?'':r>=1?`<span class="badge ok">${KI.ok}<span>Meta alcanzada<small>${gps}</small></span></span>`:r>=.9?`<span class="badge near">${KI.warn}<span>Cerca de la meta<small>${gps}</small></span></span>`:`<span class="badge far">${KI.warn}<span>Lejos de la meta<small>${gps}</small></span></span>`;
     const d=cur!=null&&ly!=null?cur-ly:null,dc=d==null?'eq':Math.abs(d)<.05?'eq':d>0?'up':'dn';
-    return `<div class="kb"><div class="kl"><h4>${k==='er'?'ER':'VTR'}</h4><small>${k==='er'?'(Engagement Rate)':'(Video Through Rate)'}</small><small class="ksp">${KI.IG}Instagram · ${k==='er'?'Feed':c.vAll?'todos los videos (no hay de &lt;30 s)':'videos &lt;30 s'}</small><span class="goal">Meta: ${pp(gl.v)}${gl.prov?'*':''}</span></div>${bottle(cur,gl.v,kcolor(r))}
+    return `<div class="kb"><div class="kl"><h4>${k==='er'?'ER':'VTR'}</h4><small>${k==='er'?'(Engagement Rate)':'(Video Through Rate)'}</small><small class="ksp">${KI.IG}${k==='er'?'Feed':c.vAll?'todos los videos (no hay de &lt;30 s)':'videos &lt;30 s'}</small><span class="goal">Meta: ${pp(gl.v)}${gl.prov?'*':''}</span></div>${bottle(cur,gl.v,kcolor(r))}
       <div class="kr">${bd}${KCM?'':`<div class="vsb">vs. ${KY-1}<b class="${dc}">${d==null?'—':(d>0?'▲ +':d<0?'▼ −':'')+Math.abs(d).toFixed(2)+' pp'}</b>${ly!=null?`(${ly.toFixed(2)}%)`:''}</div>`}<span class="cnt2">${k==='er'?c.n+' posteos':c.nv+' videos'}</span></div></div>`};
     $('k-main').innerHTML=`<div class="khd"><span class="igl">${KI.IG}</span><div><b>Instagram</b><small>Los vasos muestran solo Instagram: ER de Feed y VTR de videos de ${S.IG.c.vAll?'la campaña (no tiene videos de menos de 30 s)':'menos de 30 s'}</small></div></div>`+big('er')+big('vtr');
   const li=(g,k,name,sub)=>{const {c,l}=S[g];if(k==='vtr'&&c.vAll)sub=(g==='ALL'?'Todas las plataformas · ':'')+'todos los videos (no hay de <30 s)';const r=c[k]!=null?c[k]/KPI[k]:null;return `<div class="kli">${KI[g]}<span class="n">${name}<small>${sub?sub+' · ':''}Meta ${KPI[k]}%</small></span><span class="v" style="color:${kcolor(r)}">${pp(c[k])}</span>${delta(c[k],l[k])}</div>`};
@@ -1090,16 +1122,21 @@ const CSER=[['reach','Alcance','#2563eb'],['int','Interacciones','#ef4444'],['vi
 function cSetup(){const ys=[...new Set(ALLD.map(r=>+r.d.slice(0,4)))].sort((a,b)=>b-a),sel=$('c-y'),cv=sel.value;
   sel.innerHTML=ys.map(y=>`<option value="${y}">${y}</option>`).join('');if(ys.map(String).includes(cv))sel.value=cv;
   if(!cInit){cInit=true;ssMake('c-y','ss-cy',()=>'Año');sel.addEventListener('change',renderCamp);
-    msMake('ms-cdiv','División','Todas',renderCamp);msMake('ms-cct','Tipo de contenido','Todos',renderCamp)}
-  msFill('ms-cdiv',Object.keys(DIVS).filter(d=>ALLD.some(r=>r.div===d)));msFill('ms-cct',['Local','Global','Regional'].filter(v=>ALLD.some(r=>r.ct===v)));ssAll()}
+    msMake('ms-cdiv','División','Todas',renderCamp);msMake('ms-cct','Tipo de contenido','Todos',renderCamp);msMake('ms-cph','Fase','Todas',renderCamp)}
+  msFill('ms-cdiv',Object.keys(DIVS).filter(d=>ALLD.some(r=>r.div===d)));msFill('ms-cct',['Local','Global','Regional'].filter(v=>ALLD.some(r=>r.ct===v)));const ph=[...new Set(ALLD.map(cPh).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));msFill('ms-cph',ph);$('ms-cph').hidden=!ph.length;ssAll()}
+const cPh=r=>r.phase&&r.phase!=='N/A'?r.phase:'';const inPh=r=>{const s=MS['ms-cph'].sel;return !s.size||s.has(cPh(r))};
 const cYear=()=>+$('c-y').value;
-function cBase(){if(!$('c-y').options.length)return [];const y=cYear();return ALLD.filter(r=>+r.d.slice(0,4)===y).filter(inSet('ms-cdiv','div')).filter(inSet('ms-cct','ct'))}
+function cBase(){if(!$('c-y').options.length)return [];const y=cYear();return ALLD.filter(r=>+r.d.slice(0,4)===y).filter(inSet('ms-cdiv','div')).filter(inSet('ms-cct','ct')).filter(inPh)}
 function cMetrics(rows){const v=rows.filter(r=>isVid(r)&&r.vtr!=null&&r.vtr>0),e=rows.filter(r=>r.er!=null);
   return{n:rows.length,reach:sum(rows.map(r=>r.reach)),int:sum(rows.map(r=>r.int)),views:sum(rows.map(r=>r.views)),er:mean(e.map(r=>r.er)),vtr:mean(v.map(r=>r.vtr))}}
+// Comparar contra: una campaña (cualquier año) o los posteos que hablan del mismo producto (fuera de esta campaña). Respeta división, tipo de contenido y fase.
+let cVM='camp';
+const cVals=r=>cVM==='prod'?prodsOf(r):[r.camp];
 function cBench(base,camp){const q=norm($('c-vs').value.trim());if(!q)return null;
-  const rs=ALLD.filter(inSet('ms-cdiv','div')).filter(inSet('ms-cct','ct')).filter(r=>r.camp&&r.camp!=='Sin dato');const names=[...new Set(rs.map(r=>r.camp))];
-  const nm=names.find(n=>norm(n)===q)||(()=>{const m=names.filter(n=>norm(n).includes(q));return m.length===1?m[0]:null})();if(!nm||nm===camp)return null;
-  return{...cMetrics(rs.filter(r=>r.camp===nm)),lab:nm,labEn:nm}}
+  const rs=ALLD.filter(inSet('ms-cdiv','div')).filter(inSet('ms-cct','ct')).filter(inPh),names=[...new Set(rs.flatMap(cVals))].filter(n=>n&&n!=='Sin dato');
+  const nm=names.find(n=>norm(n)===q)||(()=>{const m=names.filter(n=>norm(n).includes(q));return m.length===1?m[0]:null})();if(!nm)return null;
+  if(cVM==='prod'){const pr=rs.filter(r=>r.camp!==camp&&prodsOf(r).includes(nm));return pr.length?{...cMetrics(pr),lab:`posteos de ${nm}`,labEn:`${nm} posts`}:null}
+  if(nm===camp)return null;return{...cMetrics(rs.filter(r=>r.camp===nm)),lab:nm,labEn:nm}}
 function cPlat(rows){return CPL.map(p=>{const rs=rows.filter(r=>r.p===p);return rs.length?{p,name:CPLN[p],...cMetrics(rs)}:null}).filter(Boolean)}
 // Top: mitad ER (IG) o VTR (TikTok) y mitad alcance, como percentil dentro de la campaña.
 const prank=(a,v)=>a.length<2?1:a.filter(x=>x<v).length/(a.length-1);
@@ -1131,31 +1168,54 @@ function cCard(o,i){const r=o.r,u=embedUrl(r),on=cPick.has(r.link);
   <div class="sc">Puntaje<span><i style="width:${Math.round(o.s*100)}%"></i></span>${Math.round(o.s*100)}</div>
   <a class="open" href="${esc(r.link)}" target="_blank" rel="noopener">Ver posteo ↗</a></div></article>`}
 const cTop=()=>[...CC.ig,...CC.tt].filter(o=>cPick.has(o.r.link)).map(o=>o.r);
+// Selección de posteos: los que se apagan en la lista no cuentan en el overview, las gráficas, el top ni las descargas.
+const cOff=new Set();let cOffCamp='',CALL=[],cTopKey='';
+const cKey=r=>r.link||r.d+'|'+r.p+'|'+r.txt;
 function renderCamp(){if(!ALLD.length)return;if(!$('c-y').options.length)cSetup();ssAll();
   const base=cBase(),res=cResolve(base),y=cYear();$('c-msg').textContent='';
-  if(!res.camp){CR=null;$('c-ttl').textContent='Reporte de campaña';$('c-sub').textContent=`${y} MKT CE · elige una campaña`;$('c-ppt').disabled=true;$('c-gs').disabled=true;
+  if(!res.camp){CR=null;cTopKey='';CALL=[];$('c-ttl').textContent='Reporte de campaña';$('c-sub').textContent=`${y} MKT CE · elige una campaña`;$('c-ppt').disabled=true;
     $('c-body').innerHTML=`<section class="card"><h3 style="margin:0;font-size:15px">${$('c-qc').value.trim()?'Varias campañas coinciden':'Elige una campaña'}</h3><p class="sub">Escribe en el buscador o elige una de las campañas con más alcance en ${y}.</p><div class="cpk">${res.list.length?res.list.map(c=>`<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join(''):'<span class="na2">Sin campañas con estos filtros.</span>'}</div></section>`;return}
-  const camp=res.camp,rows=base.filter(r=>r.camp===camp),M=cMetrics(rows),B=cBench(base,camp),pl=cPlat(rows);CC=cCands(rows);
-  const key=[camp,y,...MS['ms-cdiv'].sel,'|',...MS['ms-cct'].sel].join('~');
+  const camp=res.camp;if(camp!==cOffCamp){cOffCamp=camp;cOff.clear()}
+  CALL=base.filter(r=>r.camp===camp).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
+  $('c-body').innerHTML=`<div id="c-ovw"></div><div id="c-topw"></div>${cListHTML()}<p class="cfoot" id="c-foot"></p>`;cTopKey='';cDraw()}
+function cDraw(){const camp=cOffCamp,y=cYear(),rows=CALL.filter(r=>!cOff.has(cKey(r))),base=cBase();
+  $('c-ppt').disabled=!rows.length;$('c-ttl').textContent=`CE | ${camp}`;
+  const nAll=CALL.length,ds=(rows.length?rows:CALL).map(r=>r.d).sort(),A=ds[0],Z=ds[ds.length-1];
+  $('c-sub').textContent=`${y} MKT CE · ${fd(A)} – ${fd(Z)} · ${nf.format(rows.length)} ${rows.length===1?'posteo':'posteos'}${rows.length<nAll?` de ${nf.format(nAll)} (seleccionados)`:''}`;
+  $('c-lcnt').innerHTML=`<b>${nf.format(rows.length)}</b> de ${nf.format(nAll)} posteos incluidos en el reporte`;
+  if(!rows.length){CR=null;$('c-ovw').innerHTML='<section class="card"><p class="na2">No hay posteos seleccionados. Prende al menos uno en la lista de abajo.</p></section>';$('c-topw').innerHTML='';cTopKey='';$('c-foot').textContent='';return}
+  const M=cMetrics(rows),B=cBench(base,camp),pl=cPlat(rows);CC=cCands(rows);
+  const key=[camp,y,...MS['ms-cdiv'].sel,'|',...MS['ms-cct'].sel,'|',...MS['ms-cph'].sel].join('~');
   if(key!==cPickKey){cPickKey=key;cPick.clear();CC.ig.slice(0,CC.tt.length?3:4).forEach(o=>cPick.add(o.r.link));if(CC.tt.length)cPick.add(CC.tt[0].r.link)}
-  const ds=rows.map(r=>r.d).sort(),A=ds[0],Z=ds[ds.length-1];CR={camp,y,M,B,pl,A,Z};
-  $('c-ttl').textContent=`CE | ${camp}`;$('c-sub').textContent=`${y} MKT CE · ${fd(A)} – ${fd(Z)} · ${nf.format(M.n)} ${M.n===1?'posteo':'posteos'}`;$('c-ppt').disabled=false;$('c-gs').disabled=false;
+  const cand=new Set([...CC.ig,...CC.tt].map(o=>o.r.link));[...cPick].forEach(l=>{if(!cand.has(l))cPick.delete(l)});
+  CR={camp,y,M,B,pl,A,Z,rows};
   const cmp=(k,f,rt)=>{if(!B||M[k]==null||B[k]==null)return '';const d=rt?M[k]-B[k]:B[k]?(M[k]-B[k])/B[k]*100:null;if(d==null)return '';return `<b class="${d>=0?'up':'dn'}">${d>=0?'+':'−'}${Math.abs(d).toFixed(2)}${rt?' pp':'%'}</b> vs ${esc(B.lab)} (${f(B[k])})`};
   const ov=[['layers','Posteos','n',cK,0],['eye','Alcance','reach',cK,0],['heart','Interacciones','int',cK,0],['play','Reproducciones','views',cK,0],['trend','ER promedio','er',cP,1],['video','VTR promedio','vtr',cP,1]];
-  const nT=cTop().length;
-  $('c-body').innerHTML=`<section class="card csec"><h3>Overview</h3><div class="cin"><div class="cov">${ov.map(([i,l,k,f,rt])=>`<div><span class="l">${ic(i)}${l}</span><div class="v">${f(M[k])}</div><span class="c">${cmp(k,f,rt)}</span></div>`).join('')}</div>
-  <div class="cgr"><div class="cbar"><h4>Alcance, interacciones y reproducciones <small>· por plataforma</small></h4>${cBars(pl)}</div><div><h4>ER promedio <small>· por contenido</small></h4>${cHB(pl,'er','#2563eb')}</div><div><h4>VTR promedio <small>· videos</small></h4>${cHB(pl,'vtr','#7c3aed')}</div></div></div></section>
-  <section class="card csec"><h3 id="c-toph">Top ${nT}</h3><div class="cin"><p class="sub2" style="margin-top:0">Marca los posteos que van en la descarga (máximo 5). El puntaje pondera mitad ER en Instagram o VTR en TikTok y mitad alcance, comparados dentro de la campaña.</p>
+  $('c-ovw').innerHTML=`<section class="card csec"><h3>Overview</h3><div class="cin"><div class="cov">${ov.map(([i,l,k,f,rt])=>`<div><span class="l">${ic(i)}${l}</span><div class="v">${f(M[k])}</div><span class="c">${cmp(k,f,rt)}</span></div>`).join('')}</div>
+  <div class="cgr"><div class="cbar"><h4>Alcance, interacciones y reproducciones <small>· por plataforma</small></h4>${cBars(pl)}</div><div><h4>ER promedio <small>· por contenido</small></h4>${cHB(pl,'er','#2563eb')}</div><div><h4>VTR promedio <small>· videos</small></h4>${cHB(pl,'vtr','#7c3aed')}</div></div></div></section>`;
+  const tk=[...cand].join('|');
+  if(tk!==cTopKey){cTopKey=tk;$('c-topw').innerHTML=`<section class="card csec"><h3 id="c-toph">Top ${cTop().length}</h3><div class="cin"><p class="sub2" style="margin-top:0">Marca los posteos que van en la descarga (máximo 5). El puntaje pondera mitad ER en Instagram o VTR en TikTok y mitad alcance, comparados dentro de los posteos incluidos.</p>
   ${CC.ig.length?`<div class="cgrp">Instagram <small>· mejores ${CC.ig.length} por ER y alcance</small></div><div class="ctop">${CC.ig.map(cCard).join('')}</div>`:''}
   ${CC.tt.length?`<div class="cgrp" style="margin-top:14px">TikTok <small>· mejores ${CC.tt.length} por VTR y alcance</small></div><div class="ctop">${CC.tt.map(cCard).join('')}</div>`:''}
-  ${!CC.ig.length&&!CC.tt.length?'<p class="na2">Esta campaña no tiene posteos de Instagram o TikTok para el top.</p>':''}</div></section>
-  <p class="cfoot">Source: SNS Samsung ${esc(enRange(A,Z))}.${B?` Comparación contra la campaña ${esc(B.lab)}.`:$('c-vs').value.trim()?' No se encontró la campaña para comparar; elige una de las sugerencias.':''} ER = promedio por posteo; VTR = promedio de todos los videos.</p>`}
-$('c-body').addEventListener('click',e=>{const b=e.target.closest('.cpk button');if(b){$('c-qc').value=b.dataset.c;renderCamp()}});
+  ${!CC.ig.length&&!CC.tt.length?'<p class="na2">No hay posteos de Instagram o TikTok incluidos para el top.</p>':''}</div></section>`}
+  else $('c-toph').textContent=`Top ${cTop().length}`;
+  const q=$('c-vs').value.trim();
+  $('c-foot').textContent=`Source: SNS Samsung ${enRange(A,Z)}.${B?` Comparación contra ${B.lab}.`:q?` No se encontró ${cVM==='prod'?'el producto':'la campaña'} para comparar; elige una de las sugerencias.`:''} ER = promedio por posteo; VTR = promedio de todos los videos.`}
+const PNM={IG:'Instagram',IGS:'IG Stories',FB:'Facebook',FBS:'FB Stories',TT:'TikTok',X:'X',LI:'LinkedIn',YT:'YouTube',YTS:'YT Shorts'};
+function cListHTML(){return `<section class="card csec"><h3>Posteos de la campaña</h3><div class="cin"><div class="clh"><span id="c-lcnt"></span><button type="button" data-a="all">Incluir todos</button><button type="button" data-a="none">Quitar todos</button><span class="sub2" style="margin:0">Apaga los posteos que no quieras en el reporte.</span></div>
+  <div class="cwrap"><table class="ctab"><thead><tr><th></th><th>Fecha</th><th>Plataforma</th><th>Formato</th><th>Fase</th><th>Producto</th><th>Copy</th><th class="n">Alcance</th><th class="n">Interacciones</th><th class="n">ER</th><th class="n">VTR</th><th></th></tr></thead><tbody>
+  ${CALL.map(r=>{const k=cKey(r),on=!cOff.has(k);return `<tr class="${on?'':'off'}"><td><input type="checkbox" class="csel" data-k="${esc(k)}"${on?' checked':''} aria-label="Incluir posteo del ${esc(fd(r.d))}"></td><td>${esc(fd(r.d))}</td><td>${esc(PNM[r.p]||r.p)}</td><td>${esc(FMTN[r.fmt]||r.fmt||'')}</td><td>${esc(cPh(r))}</td><td>${esc(r.prod||'')}</td><td class="cp">${esc(r.txt||'')}</td><td class="n">${cK(r.reach)}</td><td class="n">${cK(r.int)}</td><td class="n">${cP(r.er)}</td><td class="n">${isVid(r)&&r.vtr>0?cP(r.vtr):'—'}</td><td>${r.link?`<a href="${esc(r.link)}" target="_blank" rel="noopener">Ver ↗</a>`:''}</td></tr>`}).join('')}</tbody></table></div></div></section>`}
+$('c-body').addEventListener('click',e=>{const b=e.target.closest('.cpk button');if(b){$('c-qc').value=b.dataset.c;renderCamp();return}
+  const a=e.target.closest('.clh button');if(!a)return;const on=a.dataset.a==='all';CALL.forEach(r=>on?cOff.delete(cKey(r)):cOff.add(cKey(r)));
+  document.querySelectorAll('#c-body .csel').forEach(i=>{i.checked=on;i.closest('tr').classList.toggle('off',!on)});cDraw()});
+$('c-body').addEventListener('change',e=>{const i=e.target.closest('.csel');if(!i)return;i.checked?cOff.delete(i.dataset.k):cOff.add(i.dataset.k);i.closest('tr').classList.toggle('off',!i.checked);cDraw()});
 $('c-body').addEventListener('change',e=>{const i=e.target.closest('.pick input');if(!i)return;const l=i.dataset.l;
   if(i.checked){if(cPick.size>=5){i.checked=false;$('c-msg').textContent='Máximo 5 posteos en el top.';return}cPick.add(l)}else cPick.delete(l);
   i.closest('.tc').classList.toggle('off',!i.checked);$('c-msg').textContent='';$('c-toph').textContent=`Top ${cTop().length}`});
 campSearch('c-qc','c-qcl',()=>cBase(),renderCamp,renderCamp);
-campSearch('c-vs','c-vsl',()=>ALLD,renderCamp,renderCamp);
+campSearch('c-vs','c-vsl',()=>ALLD,()=>CALL.length?cDraw():renderCamp(),()=>CALL.length?cDraw():renderCamp(),r=>cVals(r),'coincidencias');
+$('c-vm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cVM=b.dataset.m;document.querySelectorAll('#c-vm button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('c-vs').value='';$('c-vs').placeholder=cVM==='prod'?'Elige producto (opcional)':'Elige campaña (opcional)';if(CALL.length)cDraw()});
 // Descarga en PowerPoint con gráficas nativas (editables) usando PptxGenJS.
 // La librería va dentro del repo (vendor/) para no depender de un CDN que algunas redes bloquean; los CDN quedan de respaldo.
 const PPTX_SRC=['vendor/pptxgen.bundle.js','https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js','https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js'];
@@ -1201,30 +1261,76 @@ function cBuild(){const P=new PptxGenJS();P.layout='LAYOUT_WIDE';const s=P.addSl
 async function cPPT(){if(!CR)return;const b=$('c-ppt');b.disabled=true;$('c-msg').textContent='Generando PPT…';
   try{await loadPptx();const blob=await cBuild().write({outputType:'blob'}),u=URL.createObjectURL(blob),a=document.createElement('a');
     a.href=u;a.download=pptName()+'.pptx';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
-    $('c-msg').textContent='PPT listo. Si no se descargó, usa "Subir a Google Slides".'}
+    $('c-msg').textContent='PPT descargado.'}
   catch(e){console.error(e);$('c-msg').textContent=e&&e.message==='lib'?'No se pudo cargar la librería de PowerPoint. Recarga la página e intenta de nuevo.':'No se pudo generar el PPT ('+(e&&e.message||e)+').'}
   finally{b.disabled=false}}
-// Subir a Google Slides: se sube el PPTX a tu Drive y Google lo convierte en presentación.
-let slidesTC=null;
-function cSlides(){if(!CR)return;
-  if(!AUTH.clientId||!window.google||!google.accounts){$('c-msg').textContent='Para subir a Google Slides entra al dashboard con tu cuenta de Google.';return}
-  const w=window.open('about:blank','_blank');if(w)w.document.write('<p style="font:14px sans-serif;padding:20px">Subiendo la presentación a Google Slides…</p>');
-  const run=async tok=>{const b=$('c-gs');b.disabled=true;$('c-msg').textContent='Subiendo a Google Slides…';
-    try{await loadPptx();const blob=await cBuild().write({outputType:'blob'});
-      const fd=new FormData();fd.append('metadata',new Blob([JSON.stringify({name:pptName(),mimeType:'application/vnd.google-apps.presentation'})],{type:'application/json'}));
-      fd.append('file',new Blob([blob],{type:'application/vnd.openxmlformats-officedocument.presentationml.presentation'}));
-      const r=await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,webViewLink',{method:'POST',headers:{Authorization:'Bearer '+tok},body:fd});
-      if(!r.ok)throw new Error(r.status);const f=await r.json(),url=f.webViewLink||`https://docs.google.com/presentation/d/${f.id}/edit`;
-      if(w)w.location.href=url;else window.open(url,'_blank');$('c-msg').innerHTML=`Listo: <a href="${esc(url)}" target="_blank" rel="noopener">abrir en Google Slides</a>.`}
-    catch(e){if(w)w.close();$('c-msg').textContent='No se pudo subir a Google Slides ('+(e&&e.message||e)+').'}
-    finally{b.disabled=false}};
-  if(!slidesTC)slidesTC=google.accounts.oauth2.initTokenClient({client_id:AUTH.clientId,scope:'https://www.googleapis.com/auth/drive.file',callback:resp=>{if(resp.error||!resp.access_token){if(slidesTC._w)slidesTC._w.close();$('c-msg').textContent='No se dio permiso para subir a Drive.';return}slidesTC._run(resp.access_token)}});
-  slidesTC._w=w;slidesTC._run=run;slidesTC.requestAccessToken()}
-$('c-gs').addEventListener('click',cSlides);
+
 $('c-ppt').addEventListener('click',cPPT);
 
 const FMTN={Reel:'Reels',Carousel:'Carrusel',Photo:'Foto','False mosaic':'Falso mosaico',Video:'Video'};
-function setView(v){view=v;document.querySelectorAll('.vnav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));$('v-cuad').hidden=v!=='cuad';$('v-kpi').hidden=v!=='kpi';$('v-res').hidden=v!=='res';$('v-camp').hidden=v!=='camp';closeMenus();if(v==='kpi')renderKPI();else if(v==='res')renderRes();else if(v==='camp')renderCamp();else{draw()}}
+// ===== Qué funciona =====
+// Para cada métrica: el 20% de posteos con mejor resultado (mínimo 3) contra todos los posteos filtrados; muestra qué se repite más en los ganadores.
+const QPL=[['IG','IG Feed'],['IGS','IG Stories'],['TT','TikTok'],['FB','Facebook'],['FBS','FB Stories'],['YT','YouTube'],['YTS','YT Shorts'],['X','X'],['LI','LinkedIn']];
+const QM={reach:{l:'Alcance',i:'users',f:kfmt,ok:r=>r.reach>0},int:{l:'Interacción',i:'heart',f:kfmt,ok:r=>r.int!=null},er:{l:'ER',i:'trend',f:v=>cP(v),ok:r=>r.er!=null},vtr:{l:'VTR',i:'play',f:v=>cP(v),ok:r=>r.vtr>0}};
+const DOW=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const qDur=r=>!(r.dur>0)?'':r.dur<15?'Menos de 15 s':r.dur<30?'15 a 30 s':r.dur<60?'30 a 60 s':'Más de 60 s';
+const QD=[['fmt','Formato'],['cre','Tipo de creatividad'],['aud','Audiencia'],['ct','Tipo de contenido'],['div','División'],['dur','Duración del video',qDur],['dow','Día de publicación',r=>DOW[new Date(r.d+'T12:00').getDay()]]];
+let qInit=false,qP='IG',qN=5,qA=null,qB=null,qTopKey='';
+// Vista previa del posteo: IG y TikTok como en Cuadrantes; además Facebook y YouTube. Si hay imagen en el Sheet y no hay embed, se usa la imagen.
+function qEmb(r){const u=embedUrl(r);if(u)return u;const l=r.link||'';let m;
+  if(/^(FB|FBS)$/.test(r.p)&&/facebook\.com/.test(l))return /\/videos?\/|\/reel\/|watch/.test(l)?`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(l)}&show_text=false`:`https://www.facebook.com/plugins/post.php?href=${encodeURIComponent(l)}&show_text=true`;
+  if(/^(YT|YTS)$/.test(r.p)&&(m=l.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)))return `https://www.youtube.com/embed/${m[1]}`;
+  return ''}
+const qEH=r=>r.p==='TT'?560:r.p==='IG'?440:r.p==='YTS'?520:r.p==='YT'?200:r.p==='FB'||r.p==='FBS'?420:300;
+function qSetup(){
+  $('q-pl').innerHTML='<span class="sub2" style="margin:0 4px 0 0;align-self:center">Plataforma:</span>'+QPL.map(([p,n])=>{const nd=!ALLD.some(r=>r.p===p);return `<button type="button" data-p="${p}" aria-pressed="${p===qP}"${nd?' class="nd" title="Sin posteos en los datos"':''}><span class="dot" style="background:${PCOL[p]}"></span>${n}</button>`}).join('');
+  const ys=[...new Set(ALLD.map(r=>+r.d.slice(0,4)))].sort((a,b)=>b-a),sy=$('q-y'),cv=sy.value;
+  sy.innerHTML='<option value="">Todos</option>'+ys.map(y=>`<option value="${y}">${y}</option>`).join('');sy.value=ys.map(String).includes(cv)?cv:String(ys[0]||'');
+  const sm=$('q-m'),mv=sm.value;sm.innerHTML='<option value="">Todo el año</option>'+MESES.slice(1).map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');sm.value=mv;
+  if(!qInit){qInit=true;ssMake('q-y','ss-qy',()=>'Año');ssMake('q-m','ss-qm',()=>'Mes');sy.addEventListener('change',()=>{if(!sy.value)sm.value='';renderQF()});sm.addEventListener('change',renderQF);
+    msMake('ms-qdiv','División','Todas',renderQF);msMake('ms-qct','Tipo de contenido','Todos',renderQF);
+    $('q-pl').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;qP=b.dataset.p;$('q-pl').querySelectorAll('button[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderQF()});
+    $('q-n').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;qN=+b.dataset.n;$('q-n').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderQF()});
+    $('q-reset').addEventListener('click',()=>{['ms-qdiv','ms-qct'].forEach(id=>{MS[id].sel.clear();msFill(id,MS[id].vals)});$('q-qc').value='';$('q-qp').value='';$('q-m').value='';qA=qB=null;$('qcal-t').textContent='Fechas libres';$('qcal-f').classList.remove('on');renderQF()});
+    campSearch('q-qc','q-qcl',()=>qBase(true),renderQF,renderQF);campSearch('q-qp','q-qpl',()=>qBase(true),renderQF,renderQF,prodsOf,'productos')}
+  msFill('ms-qdiv',Object.keys(DIVS).filter(d=>ALLD.some(r=>r.div===d)));msFill('ms-qct',['Local','Global','Regional'].filter(v=>ALLD.some(r=>r.ct===v)));ssAll()}
+function setQRange(a,b){qA=a;qB=b;$('qcal-t').textContent=a?`${fd(a)} – ${fd(b)}`:'Fechas libres';$('qcal-f').classList.toggle('on',!!a);renderQF()}
+function qBase(noSearch){const y=$('q-y').value,m=+$('q-m').value;
+  let rs=ALLD.filter(r=>r.p===qP).filter(r=>qA?r.d>=qA&&r.d<=qB:(!y||r.d.slice(0,4)===y)&&(!m||+r.d.slice(5,7)===m)).filter(inSet('ms-qdiv','div')).filter(inSet('ms-qct','ct'));
+  if(noSearch)return rs;const qc=norm($('q-qc').value.trim()),qp=norm($('q-qp').value.trim());
+  return rs.filter(r=>!qc||norm(r.camp).includes(qc)).filter(r=>!qp||prodsOf(r).some(x=>norm(x).includes(qp)))}
+function qAnalyze(rows,k){const M=QM[k],rs=rows.filter(M.ok).sort((a,b)=>b[k]-a[k]);if(!rs.length)return{rs,top:[],dims:[]};
+  const nt=Math.min(rs.length,Math.max(3,Math.ceil(rs.length*.2))),top=rs.slice(0,nt);
+  const dims=QD.filter(([d])=>d!=='dur'||k==='vtr').map(([d,l,fn])=>{const g=fn||(r=>r[d]),ca={},ct={};
+    rs.forEach(r=>{const v=g(r);if(v&&v!=='Sin dato')ca[v]=(ca[v]||0)+1});top.forEach(r=>{const v=g(r);if(v&&v!=='Sin dato')ct[v]=(ct[v]||0)+1});
+    const na=Object.values(ca).reduce((a,b)=>a+b,0),nT=Object.values(ct).reduce((a,b)=>a+b,0);if(Object.keys(ca).length<2||!nT)return null;
+    const vals=Object.keys(ca).map(v=>{const st=(ct[v]||0)/nT,sa=ca[v]/na;return{v,nt:ct[v]||0,st,sa,lift:sa?st/sa:0,avg:mean(rs.filter(r=>g(r)===v).map(r=>r[k]))}}).sort((a,b)=>b.st-a.st||b.lift-a.lift);
+    return{d,l,vals}}).filter(Boolean);
+  return{rs,top,dims}}
+function qBest(an){const c=[];an.dims.forEach(D=>D.vals.forEach(x=>{if(x.nt>=2&&x.lift>=1.15&&x.st>=.3)c.push({...x,l:D.l})}));return c.sort((a,b)=>b.lift*b.st-a.lift*a.st).filter((x,i,a)=>a.findIndex(y=>y.l===x.l)===i).slice(0,2)}
+const qPc=v=>Math.round(v*100)+'%';
+function renderQF(){if(!ALLD.length)return;if(!qInit||!$('q-y').options.length)qSetup();
+  $('q-m').disabled=!!qA||!$('q-y').value;$('q-y').disabled=!!qA;ssAll();
+  const rows=qBase(),pn=(QPL.find(([p])=>p===qP)||[,''])[1];
+  $('q-sub').textContent=`${pn} · ${rows.length} posteos`;
+  const cols=Object.entries(QM).map(([k,M])=>{const a=qAnalyze(rows,k),b=qBest(a)[0];
+    const fm={};a.rs.forEach(r=>{const f=r.fmt||'Sin formato';(fm[f]=fm[f]||[]).push(r[k])});
+    const fms=Object.entries(fm).map(([f,v])=>[f,mean(v)]).sort((x,y)=>y[1]-x[1]);
+    const t=a.rs.slice(0,qN);
+    const card=`<div class="qcard"><span class="h">${ic(M.i)}${M.l}</span>
+      ${a.rs.length?`<span class="v">Promedio <b>${M.f(mean(a.rs.map(r=>r[k])))}</b></span>
+      ${fms.length>1||fms[0]&&fms[0][0]!=='Sin formato'?`<div class="qfm">${fms.map(([f,v])=>`<span>${esc(f)} <b>${M.f(v)}</b></span>`).join('')}</div>`:''}
+      ${a.rs.length>=5&&b?`<span class="r">Funciona: <em>${esc(b.v)}</em> <span style="color:var(--mute)">(${esc(b.l.toLowerCase())})</span></span>`:''}`
+      :`<span class="qna">${k==='vtr'&&rows.length?'No hay videos con VTR.':'Sin posteos con estos filtros.'}</span>`}</div>`;
+    const ex=t.map((r,i)=>{const u=qEmb(r),eh=u?qEH(r):r.img?300:150;
+      return `<article class="qex" style="--eh:${eh}px"><div class="emb"><span class="rk">${i+1}</span>${u?`<iframe src="${esc(u)}" loading="lazy" scrolling="no" title="${esc(M.l)} · posteo ${i+1}"></iframe>`:r.img?`<img src="${esc(r.img)}" alt="" loading="lazy">`:`<div class="noemb">${esc(r.txt||'Abre el posteo para verlo')}</div>`}</div>
+      <div class="ft"><b>${M.f(r[k])}</b><span>${esc(r.fmt||'')} · ${esc(fd(r.d))}</span></div>${r.link?`<a class="cover" href="${esc(r.link)}" target="_blank" rel="noopener" aria-label="Abrir posteo ${i+1} de ${esc(M.l)}"></a>`:''}</article>`}).join('');
+    return {k:k+t.map(r=>r.link).join('|'),h:`<div class="qcol">${card}<div class="qlist">${ex}</div></div>`,card}});
+  const key=qP+qN+cols.map(c=>c.k).join('#');
+  if(key===qTopKey){$('q-cols').querySelectorAll('.qcard').forEach((el,i)=>el.outerHTML=cols[i].card);return}
+  qTopKey=key;$('q-cols').innerHTML=cols.map(c=>c.h).join('')}
+$('qcal-f').onclick=e=>{e.stopPropagation();calOpen('qf')};
+function setView(v){view=v;document.querySelectorAll('.vnav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));$('v-cuad').hidden=v!=='cuad';$('v-kpi').hidden=v!=='kpi';$('v-res').hidden=v!=='res';$('v-camp').hidden=v!=='camp';$('v-qf').hidden=v!=='qf';closeMenus();if(v==='kpi')renderKPI();else if(v==='res')renderRes();else if(v==='camp')renderCamp();else if(v==='qf')renderQF();else{draw()}}
 document.querySelectorAll('.vnav button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
 $('igv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;igv=b.dataset.g==='vtr';document.querySelectorAll('#igv button').forEach(x=>x.setAttribute('aria-pressed',x===b));hidden.clear();topKey='';buildFilters();calInit();render()});
 function start(d){
@@ -1233,7 +1339,7 @@ function start(d){
   if(!DATA.length){$('cnt').textContent='No hay posteos de IG o TikTok en el rango configurado.';return}
   if(location.hash==='#tiktok'){plat='TT';$('tab-TT').setAttribute('aria-selected','true');$('tab-IG').setAttribute('aria-selected','false')}
   $('igv').style.display=plat==='IG'?'flex':'none';
-  buildFilters();calInit();render();stamp();kSetup();rSetup();if(view==='kpi')renderKPI();if(view==='res')renderRes();if(view==='camp')renderCamp();
+  buildFilters();calInit();render();stamp();kSetup();rSetup();if(view==='kpi')renderKPI();if(view==='res')renderRes();if(view==='camp')renderCamp();qSetup();if(view==='qf')renderQF();
 }
 const gate=$('gate'),gerr=$('gerr');let tokenClient=null;
 async function loadLive(token){
