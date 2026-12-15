@@ -359,7 +359,7 @@ svg a{cursor:pointer}svg a circle{transition:r .15s}svg a:hover circle{r:9}
 .qex{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;transition:transform .15s,box-shadow .15s}
 .qex:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(11,42,122,.12)}
 .qlist{display:flex;flex-direction:column;gap:10px}
-.qex .emb{position:relative;height:var(--eh);background:var(--line);overflow:hidden}.qex iframe{border:0;width:100%;height:100%;display:block}.qex img{width:100%;height:100%;object-fit:cover;display:block}
+.qex .emb{position:relative;height:var(--eh);background:var(--line);overflow:hidden}.qex iframe{border:0;width:100%;height:100%;display:block}.qex img{width:100%;height:100%;object-fit:contain;display:block;background:#0f172a}
 .qex .rk{position:absolute;top:8px;left:8px;z-index:2;background:var(--solid);color:#fff;font-weight:700;border-radius:999px;min-width:26px;height:26px;padding:0 6px;display:flex;align-items:center;justify-content:center;font-size:12px}
 .qex .ft{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:7px 10px;font-size:11.5px;color:var(--mute)}.qex .ft b{font-size:15px;color:var(--navy)}
 .qex .noemb{display:flex;align-items:center;justify-content:center;height:100%;padding:14px;text-align:center;color:var(--ink);font-size:12px;line-height:1.4}
@@ -505,6 +505,8 @@ const nf=new Intl.NumberFormat('es-MX');
 const fd=s=>s.split('-').reverse().join('/');
 const pct=(n,d)=>d?Math.round(n/d*100):0;
 
+// Links: "N/A" o texto que no es URL = sin link; "www.…" sin https se completa.
+const cleanUrl=x=>{x=String(x??'').trim();return /^https?:\/\//i.test(x)?x:/^www\./i.test(x)?'https://'+x:''};
 function parseSheet(v){
   const h=v[0].map(x=>String(x).trim()),C=k=>h.indexOf(k);
   const ix={d:C('Date'),p:C('Platform'),cat:C('Categoría'),prod:C('Product'),fmt:C('Formato'),camp:C('Campaign'),link:C('Enlace permanente'),txt:C('Descripción'),reach:C('Reach'),int:C('Total Interactions'),dur:C('Duración'),views:C('Video Views'),ct:C('Content Type'),w:C('Week'),cre:C('Type of creativity'),aud:C('Audience segment'),vtr:C('Retention'),er:C('ER'),org:C('Organic/Paid'),com:C('Comentarios'),phase:C('Phase'),clk:C('Clics'),img:C('Imagen'),shr:C('Shares'),imp:C('Impressions')};
@@ -518,8 +520,8 @@ function parseSheet(v){
     if(AUTH.from&&iso<AUTH.from||AUTH.to&&iso>AUTH.to)continue;
     const wk=parseInt(r[ix.w]),cat=String(r[ix.cat]||'').trim();
     out.push({d:iso,y,m:mo,w:isNaN(wk)?0:wk,p:pc,div:CAT_DIV[cat]||'Sin clasificar',cat:cat||'Sin dato',prod:String(r[ix.prod]||''),fmt:String(r[ix.fmt]||'').trim(),
-      camp:cl(r[ix.camp]),ct:cl(r[ix.ct]),cre:cl(r[ix.cre]),aud:cl(r[ix.aud]),link:String(r[ix.link]||'').trim(),txt:String(r[ix.txt]||'').replace(/​/g,'').slice(0,140),
-      reach:num(r[ix.reach]),int:num(r[ix.int]),dur:num(r[ix.dur]),er:num(r[ix.er]),views:num(r[ix.views]),vtr:num(r[ix.vtr]),org:ix.org>=0?String(r[ix.org]||'').trim():'',com:ix.com>=0?num(r[ix.com]):undefined,phase:ix.phase>=0?String(r[ix.phase]||'').trim():'',clk:ix.clk>=0?num(r[ix.clk]):undefined,img:ix.img>=0?String(r[ix.img]||'').trim():'',shr:ix.shr>=0?num(r[ix.shr]):undefined,imp:ix.imp>=0?num(r[ix.imp]):undefined});
+      camp:cl(r[ix.camp]),ct:cl(r[ix.ct]),cre:cl(r[ix.cre]),aud:cl(r[ix.aud]),link:cleanUrl(r[ix.link]),txt:String(r[ix.txt]||'').replace(/​/g,'').slice(0,140),
+      reach:num(r[ix.reach]),int:num(r[ix.int]),dur:num(r[ix.dur]),er:num(r[ix.er]),views:num(r[ix.views]),vtr:num(r[ix.vtr]),org:ix.org>=0?String(r[ix.org]||'').trim():'',com:ix.com>=0?num(r[ix.com]):undefined,phase:ix.phase>=0?String(r[ix.phase]||'').trim():'',clk:ix.clk>=0?num(r[ix.clk]):undefined,img:ix.img>=0?cleanUrl(r[ix.img]):'',shr:ix.shr>=0?num(r[ix.shr]):undefined,imp:ix.imp>=0?num(r[ix.imp]):undefined});
   }
   return out;
 }
@@ -1292,6 +1294,12 @@ function qEmb(r){const u=embedUrl(r);if(u)return u;const l=r.link||'';let m;
   if(/^(FB|FBS)$/.test(r.p)&&/facebook\.com/.test(l))return /\/videos?\/|\/reel\/|watch/.test(l)?`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(l)}&show_text=false`:`https://www.facebook.com/plugins/post.php?href=${encodeURIComponent(l)}&show_text=true`;
   if(/^(YT|YTS)$/.test(r.p)&&(m=l.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)))return `https://www.youtube.com/embed/${m[1]}`;
   return ''}
+// Columna Imagen: imagen directa (i.imgur.com/…jpg) se muestra tal cual; álbum de Imgur (imgur.com/a/…) con su embed.
+function qPic(r){const u=r.img||'';let m;if(!u)return null;
+  if(/\.(jpe?g|png|gif|webp)(\?|$)/i.test(u))return{t:'img',u};
+  if(m=u.match(/imgur\.com\/(?:a|gallery)\/(?:[^/?#]*-)?([A-Za-z0-9]{5,})/))return{t:'frame',u:`https://imgur.com/a/${m[1]}/embed?pub=true&context=false`};
+  if(m=u.match(/^https?:\/\/(?:www\.)?imgur\.com\/([A-Za-z0-9]{5,})$/))return{t:'img',u:`https://i.imgur.com/${m[1]}.jpg`};
+  return null}
 const qEH=r=>r.p==='TT'?560:r.p==='IG'?440:r.p==='YTS'?520:r.p==='YT'?200:r.p==='FB'||r.p==='FBS'?420:300;
 function qSetup(){
   $('q-pl').innerHTML='<span class="sub2" style="margin:0 4px 0 0;align-self:center">Plataforma:</span>'+QPL.map(([p,n])=>{const nd=!ALLD.some(r=>r.p===p);return `<button type="button" data-p="${p}" aria-pressed="${p===qP}"${nd?' class="nd" title="Sin posteos en los datos"':''}><span class="dot" style="background:${PCOL[p]}"></span>${n}</button>`}).join('');
@@ -1342,9 +1350,9 @@ function renderQF(){if(!ALLD.length)return;if(!qInit||!$('q-y').options.length)q
   const M=QM[qObj],t=an[qObj].rs.slice(0,qN);
   $('q-th').textContent=`Top ${t.length||qN} para ${M.l} · ${pn}`;
   const key=qP+qObj+qN+t.map(r=>r.link).join('|');if(key===qTopKey)return;qTopKey=key;
-  $('q-grid').innerHTML=t.length?t.map((r,i)=>{const u=qEmb(r),eh=u?qEH(r):r.img?300:150;
-      return `<article class="qex" style="--eh:${eh}px"><div class="emb"><span class="rk">${i+1}</span>${u?`<iframe src="${esc(u)}" loading="lazy" scrolling="no" title="${esc(M.l)} · posteo ${i+1}"></iframe>`:r.img?`<img src="${esc(r.img)}" alt="" loading="lazy">`:`<div class="noemb">${esc(r.txt||'Abre el posteo para verlo')}</div>`}</div>
-      <div class="ft"><b>${M.f(r[qObj])}</b><span>${esc(r.fmt||'')} · ${esc(fd(r.d))}</span></div>${r.link?`<a class="cover" href="${esc(r.link)}" target="_blank" rel="noopener" aria-label="Abrir posteo ${i+1}"></a>`:''}</article>`}).join('')
+  $('q-grid').innerHTML=t.length?t.map((r,i)=>{const u=qEmb(r),pc=u?null:qPic(r),eh=u?qEH(r):pc?(/S$/.test(r.p)?540:420):150,lk=r.link||r.img;
+      return `<article class="qex" style="--eh:${eh}px"><div class="emb"><span class="rk">${i+1}</span>${u||pc&&pc.t==='frame'?`<iframe src="${esc(u||pc.u)}" loading="lazy" scrolling="no" title="${esc(M.l)} · posteo ${i+1}"></iframe>`:pc?`<img src="${esc(pc.u)}" alt="" loading="lazy" onerror="this.outerHTML='<div class=&quot;noemb&quot;>'+this.dataset.t+'</div>'" data-t="${esc(esc(r.txt||'Sin vista previa'))}">`:`<div class="noemb">${esc(r.txt||'Sin vista previa en el Sheet')}</div>`}</div>
+      <div class="ft"><b>${M.f(r[qObj])}</b><span>${esc(r.fmt||'')} · ${esc(fd(r.d))}</span></div>${lk?`<a class="cover" href="${esc(lk)}" target="_blank" rel="noopener" aria-label="Abrir posteo ${i+1}"></a>`:''}</article>`}).join('')
     :`<p class="qna">${qObj==='vtr'&&rows.length?'No hay videos con VTR con estos filtros.':'No hay posteos con estos filtros.'}</p>`}
 $('qcal-f').onclick=e=>{e.stopPropagation();calOpen('qf')};
 function setView(v){view=v;document.querySelectorAll('.vnav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));$('v-cuad').hidden=v!=='cuad';$('v-kpi').hidden=v!=='kpi';$('v-res').hidden=v!=='res';$('v-camp').hidden=v!=='camp';$('v-qf').hidden=v!=='qf';closeMenus();if(v==='kpi')renderKPI();else if(v==='res')renderRes();else if(v==='camp')renderCamp();else if(v==='qf')renderQF();else{draw()}}
