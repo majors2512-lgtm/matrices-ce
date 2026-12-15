@@ -425,7 +425,7 @@ svg a{cursor:pointer}svg a circle{transition:r .15s}svg a:hover circle{r:9}
 <div class="rtop"><div><h2 class="kt" id="c-ttl">Reporte de campaña</h2><p class="ksub" id="c-sub"></p></div>
 <div class="kfil"><div class="cmpw"><label class="sbox"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="c-qc" type="search" placeholder="Buscar campaña" aria-label="Buscar campaña" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="c-qcl"></label><div class="cmpl" id="c-qcl" role="listbox"></div></div><div class="cvm" id="c-vm" role="group" aria-label="Comparar contra"><span>Comparar contra:</span><button type="button" data-m="camp" aria-pressed="true">Campaña</button><button type="button" data-m="prod" aria-pressed="false">Producto</button></div><div class="cmpw"><label class="sbox"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="c-vs" type="search" placeholder="Elige campaña (opcional)" aria-label="Campaña o producto para comparar" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="c-vsl"></label><div class="cmpl" id="c-vsl" role="listbox"></div></div>
 <div class="dd" id="ss-cy"></div><select id="c-y" style="display:none"></select><div class="dd" id="ms-cdiv"></div><div class="dd" id="ms-cct"></div><div class="dd" id="ms-cph"></div>
-<button class="dlb" id="c-ppt" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Descargar PPT</button><button class="dlb" id="c-csv" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Descargar CSV</button><span class="cmsg" id="c-msg" role="status"></span></div></div>
+<button class="dlb" id="c-ppt" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Descargar PPT</button><span class="cmsg" id="c-msg" role="status"></span></div></div>
 <div id="c-body"></div>
 </main>
 <div class="lsw" id="lsw"><span>Opción de diseño:</span><button data-l="a">A · Panel a la derecha</button><button data-l="b">B · Panel a la izquierda</button><button data-l="c">C · Top 3 al costado</button></div>
@@ -836,7 +836,7 @@ function renderKPI(){
     const gp=cur!=null&&gl.v!=null?cur-gl.v:null,gps=gp==null?'':`${gp>=0?'+':'−'}${Math.abs(gp).toFixed(1)} pp`;
     const bd=r==null?'':r>=1?`<span class="badge ok">${KI.ok}<span>Meta alcanzada<small>${gps}</small></span></span>`:r>=.9?`<span class="badge near">${KI.warn}<span>Cerca de la meta<small>${gps}</small></span></span>`:`<span class="badge far">${KI.warn}<span>Lejos de la meta<small>${gps}</small></span></span>`;
     const d=cur!=null&&ly!=null?cur-ly:null,dc=d==null?'eq':Math.abs(d)<.05?'eq':d>0?'up':'dn';
-    return `<div class="kb"><div class="kl"><h4>${k==='er'?'ER':'VTR'}</h4><small>${k==='er'?'(Engagement Rate)':'(Video Through Rate)'}</small><small class="ksp">${KI.IG}Instagram · ${k==='er'?'Feed':c.vAll?'todos los videos (no hay de &lt;30 s)':'videos &lt;30 s'}</small><span class="goal">Meta: ${pp(gl.v)}${gl.prov?'*':''}</span></div>${bottle(cur,gl.v,kcolor(r))}
+    return `<div class="kb"><div class="kl"><h4>${k==='er'?'ER':'VTR'}</h4><small>${k==='er'?'(Engagement Rate)':'(Video Through Rate)'}</small><small class="ksp">${KI.IG}${k==='er'?'Feed':c.vAll?'todos los videos (no hay de &lt;30 s)':'videos &lt;30 s'}</small><span class="goal">Meta: ${pp(gl.v)}${gl.prov?'*':''}</span></div>${bottle(cur,gl.v,kcolor(r))}
       <div class="kr">${bd}${KCM?'':`<div class="vsb">vs. ${KY-1}<b class="${dc}">${d==null?'—':(d>0?'▲ +':d<0?'▼ −':'')+Math.abs(d).toFixed(2)+' pp'}</b>${ly!=null?`(${ly.toFixed(2)}%)`:''}</div>`}<span class="cnt2">${k==='er'?c.n+' posteos':c.nv+' videos'}</span></div></div>`};
     $('k-main').innerHTML=`<div class="khd"><span class="igl">${KI.IG}</span><div><b>Instagram</b><small>Los vasos muestran solo Instagram: ER de Feed y VTR de videos de ${S.IG.c.vAll?'la campaña (no tiene videos de menos de 30 s)':'menos de 30 s'}</small></div></div>`+big('er')+big('vtr');
   const li=(g,k,name,sub)=>{const {c,l}=S[g];if(k==='vtr'&&c.vAll)sub=(g==='ALL'?'Todas las plataformas · ':'')+'todos los videos (no hay de <30 s)';const r=c[k]!=null?c[k]/KPI[k]:null;return `<div class="kli">${KI[g]}<span class="n">${name}<small>${sub?sub+' · ':''}Meta ${KPI[k]}%</small></span><span class="v" style="color:${kcolor(r)}">${pp(c[k])}</span>${delta(c[k],l[k])}</div>`};
@@ -1146,13 +1146,13 @@ const cOff=new Set();let cOffCamp='',CALL=[],cTopKey='';
 const cKey=r=>r.link||r.d+'|'+r.p+'|'+r.txt;
 function renderCamp(){if(!ALLD.length)return;if(!$('c-y').options.length)cSetup();ssAll();
   const base=cBase(),res=cResolve(base),y=cYear();$('c-msg').textContent='';
-  if(!res.camp){CR=null;cTopKey='';CALL=[];$('c-ttl').textContent='Reporte de campaña';$('c-sub').textContent=`${y} MKT CE · elige una campaña`;$('c-ppt').disabled=true;$('c-csv').disabled=true;
+  if(!res.camp){CR=null;cTopKey='';CALL=[];$('c-ttl').textContent='Reporte de campaña';$('c-sub').textContent=`${y} MKT CE · elige una campaña`;$('c-ppt').disabled=true;
     $('c-body').innerHTML=`<section class="card"><h3 style="margin:0;font-size:15px">${$('c-qc').value.trim()?'Varias campañas coinciden':'Elige una campaña'}</h3><p class="sub">Escribe en el buscador o elige una de las campañas con más alcance en ${y}.</p><div class="cpk">${res.list.length?res.list.map(c=>`<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join(''):'<span class="na2">Sin campañas con estos filtros.</span>'}</div></section>`;return}
   const camp=res.camp;if(camp!==cOffCamp){cOffCamp=camp;cOff.clear()}
   CALL=base.filter(r=>r.camp===camp).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
   $('c-body').innerHTML=`<div id="c-ovw"></div><div id="c-topw"></div>${cListHTML()}<p class="cfoot" id="c-foot"></p>`;cTopKey='';cDraw()}
 function cDraw(){const camp=cOffCamp,y=cYear(),rows=CALL.filter(r=>!cOff.has(cKey(r))),base=cBase();
-  $('c-ppt').disabled=$('c-csv').disabled=!rows.length;$('c-ttl').textContent=`CE | ${camp}`;
+  $('c-ppt').disabled=!rows.length;$('c-ttl').textContent=`CE | ${camp}`;
   const nAll=CALL.length,ds=(rows.length?rows:CALL).map(r=>r.d).sort(),A=ds[0],Z=ds[ds.length-1];
   $('c-sub').textContent=`${y} MKT CE · ${fd(A)} – ${fd(Z)} · ${nf.format(rows.length)} ${rows.length===1?'posteo':'posteos'}${rows.length<nAll?` de ${nf.format(nAll)} (seleccionados)`:''}`;
   $('c-lcnt').innerHTML=`<b>${nf.format(rows.length)}</b> de ${nf.format(nAll)} posteos incluidos en el reporte`;
@@ -1237,12 +1237,7 @@ async function cPPT(){if(!CR)return;const b=$('c-ppt');b.disabled=true;$('c-msg'
     $('c-msg').textContent='PPT descargado.'}
   catch(e){console.error(e);$('c-msg').textContent=e&&e.message==='lib'?'No se pudo cargar la librería de PowerPoint. Recarga la página e intenta de nuevo.':'No se pudo generar el PPT ('+(e&&e.message||e)+').'}
   finally{b.disabled=false}}
-// CSV de los posteos incluidos en el reporte.
-function cCSV(){if(!CR)return;const H=['Fecha','Plataforma','Formato','Fase','Producto','Campaña','Copy','Alcance','Interacciones','Reproducciones','ER (%)','VTR (%)','Link'];
-  const q=v=>{v=v==null?'':String(v);return /[",\n;]/.test(v)?`"${v.replace(/"/g,'""')}"`:v},f2=v=>v==null?'':(+v).toFixed(2);
-  const L=[H,...CR.rows.map(r=>[fd(r.d),PNM[r.p]||r.p,FMTN[r.fmt]||r.fmt||'',cPh(r),r.prod||'',r.camp,r.txt||'',r.reach??'',r.int??'',r.views??'',f2(r.er),isVid(r)&&r.vtr>0?f2(r.vtr):'',r.link||''])];
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+L.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv;charset=utf-8'}));a.download=pptName()+' posteos.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
-$('c-csv').addEventListener('click',cCSV);
+
 $('c-ppt').addEventListener('click',cPPT);
 
 const FMTN={Reel:'Reels',Carousel:'Carrusel',Photo:'Foto','False mosaic':'Falso mosaico',Video:'Video'};
