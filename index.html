@@ -345,27 +345,26 @@ svg a{cursor:pointer}svg a circle{transition:r .15s}svg a:hover circle{r:9}
 @media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.reset{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.tc,svg a circle{transition:none}.spin .ico{animation:none}}
 #v-qf:not([hidden]){display:flex;flex-direction:column;gap:14px}
-.qpl{display:flex;flex-wrap:wrap;gap:6px}.qpl button{font:600 12.5px Poppins,sans-serif;min-height:36px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--white);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}.qpl button .dot{width:9px;height:9px;border-radius:50%}.qpl button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
-.qsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.qsum button{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;transition:box-shadow .15s,border-color .15s}
-.qsum button:hover{box-shadow:0 6px 18px rgba(11,42,122,.1)}.qsum button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.qsum button[aria-selected=true]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
-.qsum .h{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--navy)}.qsum .h .ico{width:18px;height:18px}
-.qsum .v{font-size:12px;color:var(--mute)}.qsum .v b{color:var(--ink)}
-.qsum .r{font-size:12.5px;line-height:1.45;color:var(--ink)}.qsum .r em{font-style:normal;font-weight:600;color:var(--blue)}
-.qsum button[disabled]{opacity:.55;cursor:default}
-.qpat{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px 26px}
-.qpat h4{margin:0 0 8px;font-size:13px;color:var(--navy)}
-.qrow{display:grid;grid-template-columns:minmax(0,1fr) 120px 44px;align-items:center;gap:8px;font-size:12px;margin:5px 0}
-.qrow .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.qbar{position:relative;height:16px;background:var(--line);border-radius:4px;overflow:hidden}
-.qbar i{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:4px}.qbar s{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);opacity:.55}
-.qrow .lf{font-weight:700;text-align:right;color:var(--mute)}.qrow .lf.up{color:#16a34a}
-.qleg{display:flex;gap:14px;font-size:11.5px;color:var(--mute);margin-top:2px;flex-wrap:wrap}.qleg span{display:inline-flex;align-items:center;gap:5px}.qleg i{display:inline-block;width:12px;height:10px;background:var(--blue);border-radius:2px}.qleg s{display:inline-block;width:2px;height:12px;background:var(--ink);opacity:.55}
-.qth{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.tc .cp{font-size:12px;color:var(--ink);margin:6px 0 4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.tc .noemb{display:flex;align-items:center;justify-content:center;height:100%;padding:20px;text-align:center;color:var(--mute);font-size:12.5px}
-@media(max-width:1000px){.qsum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.qpl{display:flex;flex-wrap:wrap;gap:6px}.qpl button{font:600 12.5px Poppins,sans-serif;min-height:36px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--white);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}.qpl button .dot{width:9px;height:9px;border-radius:50%}.qpl button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.qpl button.nd{opacity:.6}
+#q-n button{padding:0 10px}
+.qcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}
+.qcol{display:flex;flex-direction:column;gap:10px;min-width:0}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:7px}
+.qcard .h{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--navy)}.qcard .h .ico{width:18px;height:18px}
+.qcard .v{font-size:12px;color:var(--mute)}.qcard .v b{color:var(--ink);font-size:15px}
+.qfm{display:flex;flex-wrap:wrap;gap:4px}.qfm span{font-size:11px;color:var(--mute);background:var(--bg,#f1f4fa);border:1px solid var(--line);border-radius:999px;padding:2px 8px}.qfm span b{color:var(--ink);font-weight:600}
+.qcard .r{font-size:12px;line-height:1.4;color:var(--ink)}.qcard .r em{font-style:normal;font-weight:600;color:var(--blue)}
+.qex{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;transition:transform .15s,box-shadow .15s}
+.qex:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(11,42,122,.12)}
+.qlist{display:flex;flex-direction:column;gap:10px}
+.qex .emb{position:relative;height:var(--eh);background:var(--line);overflow:hidden}.qex iframe{border:0;width:100%;height:100%;display:block}.qex img{width:100%;height:100%;object-fit:cover;display:block}
+.qex .rk{position:absolute;top:8px;left:8px;z-index:2;background:var(--solid);color:#fff;font-weight:700;border-radius:999px;min-width:26px;height:26px;padding:0 6px;display:flex;align-items:center;justify-content:center;font-size:12px}
+.qex .ft{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:7px 10px;font-size:11.5px;color:var(--mute)}.qex .ft b{font-size:15px;color:var(--navy)}
+.qex .noemb{display:flex;align-items:center;justify-content:center;height:100%;padding:14px;text-align:center;color:var(--ink);font-size:12px;line-height:1.4}
+.qex>a.cover{position:absolute;inset:0;z-index:3}
+.qna{font-size:12px;color:var(--mute);padding:4px 2px}
+@media(max-width:1100px){.qcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.qcols{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body class="lay-a">
@@ -451,12 +450,10 @@ svg a{cursor:pointer}svg a circle{transition:r .15s}svg a:hover circle{r:9}
 <div id="c-body"></div>
 </main>
 <main id="v-qf" hidden>
-<div class="rtop"><div><h2 class="kt">Qué funciona</h2><p class="ksub" id="q-sub">Ejemplos de los posteos que mejor funcionan y lo que tienen en común</p></div>
+<div class="rtop"><div><h2 class="kt">Qué funciona</h2><p class="ksub" id="q-sub"></p></div>
 <div class="qpl" id="q-pl" role="group" aria-label="Plataforma"></div>
-<div class="kfil"><div class="wrap" id="qcal-w"><button class="field" id="qcal-f" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="qcal-t">Fechas libres</span></button></div><div class="dd" id="ss-qy"></div><select id="q-y" style="display:none"></select><div class="dd" id="ss-qm"></div><select id="q-m" style="display:none"></select><div class="dd" id="ms-qdiv"></div><div class="dd" id="ms-qct"></div><div class="cmpw"><label class="sbox"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q-qc" type="search" placeholder="Buscar por campaña" aria-label="Buscar por campaña" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="q-qcl"></label><div class="cmpl" id="q-qcl" role="listbox"></div></div><div class="cmpw"><label class="sbox"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q-qp" type="search" placeholder="Buscar por producto" aria-label="Buscar por producto" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="q-qpl"></label><div class="cmpl" id="q-qpl" role="listbox"></div></div><button class="reset" id="q-reset" type="button" style="margin-left:0"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/></svg>Limpiar filtros</button></div></div>
-<div class="qsum" id="q-sum" role="tablist" aria-label="Qué funciona para"></div>
-<section class="card csec"><h3 id="q-ph"></h3><div class="cin"><p class="sub2" style="margin-top:0" id="q-pn"></p><div class="qpat" id="q-pat"></div></div></section>
-<section class="card top"><div class="qth"><h2 id="q-th" style="margin:0"></h2><div class="tn" id="q-n" role="group" aria-label="Cuántos posteos"><span>Ver top:</span><button type="button" data-n="3" aria-pressed="true">3</button><button type="button" data-n="5" aria-pressed="false">5</button><button type="button" data-n="10" aria-pressed="false">10</button></div></div><p class="sub2">Clic en una tarjeta para abrir el posteo.</p><div class="tops" id="q-tops"></div></section>
+<div class="kfil"><div class="wrap" id="qcal-w"><button class="field" id="qcal-f" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="qcal-t">Fechas libres</span></button></div><div class="dd" id="ss-qy"></div><select id="q-y" style="display:none"></select><div class="dd" id="ss-qm"></div><select id="q-m" style="display:none"></select><div class="dd" id="ms-qdiv"></div><div class="dd" id="ms-qct"></div><div class="cmpw"><label class="sbox"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q-qc" type="search" placeholder="Buscar por campaña" aria-label="Buscar por campaña" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="q-qcl"></label><div class="cmpl" id="q-qcl" role="listbox"></div></div><div class="cmpw"><label class="sbox"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q-qp" type="search" placeholder="Buscar por producto" aria-label="Buscar por producto" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="q-qpl"></label><div class="cmpl" id="q-qpl" role="listbox"></div></div><button class="reset" id="q-reset" type="button" style="margin-left:0"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/></svg>Limpiar filtros</button><div class="tn" id="q-n" role="group" aria-label="Cuántos ejemplos"><span>Ejemplos:</span><button type="button" data-n="5" aria-pressed="true">Top 5</button><button type="button" data-n="10" aria-pressed="false">Top 10</button><button type="button" data-n="15" aria-pressed="false">Top 15</button></div></div></div>
+<div class="qcols" id="q-cols"></div>
 </main>
 <div class="lsw" id="lsw"><span>Opción de diseño:</span><button data-l="a">A · Panel a la derecha</button><button data-l="b">B · Panel a la izquierda</button><button data-l="c">C · Top 3 al costado</button></div>
 <script>
@@ -1274,20 +1271,25 @@ const FMTN={Reel:'Reels',Carousel:'Carrusel',Photo:'Foto','False mosaic':'Falso 
 // ===== Qué funciona =====
 // Para cada métrica: el 20% de posteos con mejor resultado (mínimo 3) contra todos los posteos filtrados; muestra qué se repite más en los ganadores.
 const QPL=[['IG','IG Feed'],['IGS','IG Stories'],['TT','TikTok'],['FB','Facebook'],['FBS','FB Stories'],['YT','YouTube'],['YTS','YT Shorts'],['X','X'],['LI','LinkedIn']];
-const QM={reach:{l:'Alcance',i:'users',f:kfmt,ok:r=>r.reach>0},int:{l:'Interacción',i:'heart',f:kfmt,ok:r=>r.int!=null},er:{l:'ER',i:'trend',f:v=>cP(v),ok:r=>r.er!=null},vtr:{l:'VTR',i:'play',f:v=>cP(v),ok:r=>isVid(r)&&r.vtr>0}};
+const QM={reach:{l:'Alcance',i:'users',f:kfmt,ok:r=>r.reach>0},int:{l:'Interacción',i:'heart',f:kfmt,ok:r=>r.int!=null},er:{l:'ER',i:'trend',f:v=>cP(v),ok:r=>r.er!=null},vtr:{l:'VTR',i:'play',f:v=>cP(v),ok:r=>r.vtr>0}};
 const DOW=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 const qDur=r=>!(r.dur>0)?'':r.dur<15?'Menos de 15 s':r.dur<30?'15 a 30 s':r.dur<60?'30 a 60 s':'Más de 60 s';
 const QD=[['fmt','Formato'],['cre','Tipo de creatividad'],['aud','Audiencia'],['ct','Tipo de contenido'],['div','División'],['dur','Duración del video',qDur],['dow','Día de publicación',r=>DOW[new Date(r.d+'T12:00').getDay()]]];
-let qInit=false,qP='IG',qMet='reach',qN=3,qA=null,qB=null,qTopKey='';
-function qSetup(){const pls=QPL.filter(([p])=>ALLD.some(r=>r.p===p));if(!pls.some(([p])=>p===qP))qP=(pls[0]||['IG'])[0];
-  $('q-pl').innerHTML='<span class="sub2" style="margin:0 4px 0 0;align-self:center">Plataforma:</span>'+pls.map(([p,n])=>`<button type="button" data-p="${p}" aria-pressed="${p===qP}"><span class="dot" style="background:${PCOL[p]}"></span>${n}</button>`).join('');
+let qInit=false,qP='IG',qN=5,qA=null,qB=null,qTopKey='';
+// Vista previa del posteo: IG y TikTok como en Cuadrantes; además Facebook y YouTube. Si hay imagen en el Sheet y no hay embed, se usa la imagen.
+function qEmb(r){const u=embedUrl(r);if(u)return u;const l=r.link||'';let m;
+  if(/^(FB|FBS)$/.test(r.p)&&/facebook\.com/.test(l))return /\/videos?\/|\/reel\/|watch/.test(l)?`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(l)}&show_text=false`:`https://www.facebook.com/plugins/post.php?href=${encodeURIComponent(l)}&show_text=true`;
+  if(/^(YT|YTS)$/.test(r.p)&&(m=l.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)))return `https://www.youtube.com/embed/${m[1]}`;
+  return ''}
+const qEH=r=>r.p==='TT'?560:r.p==='IG'?440:r.p==='YTS'?520:r.p==='YT'?200:r.p==='FB'||r.p==='FBS'?420:300;
+function qSetup(){
+  $('q-pl').innerHTML='<span class="sub2" style="margin:0 4px 0 0;align-self:center">Plataforma:</span>'+QPL.map(([p,n])=>{const nd=!ALLD.some(r=>r.p===p);return `<button type="button" data-p="${p}" aria-pressed="${p===qP}"${nd?' class="nd" title="Sin posteos en los datos"':''}><span class="dot" style="background:${PCOL[p]}"></span>${n}</button>`}).join('');
   const ys=[...new Set(ALLD.map(r=>+r.d.slice(0,4)))].sort((a,b)=>b-a),sy=$('q-y'),cv=sy.value;
   sy.innerHTML='<option value="">Todos</option>'+ys.map(y=>`<option value="${y}">${y}</option>`).join('');sy.value=ys.map(String).includes(cv)?cv:String(ys[0]||'');
   const sm=$('q-m'),mv=sm.value;sm.innerHTML='<option value="">Todo el año</option>'+MESES.slice(1).map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');sm.value=mv;
   if(!qInit){qInit=true;ssMake('q-y','ss-qy',()=>'Año');ssMake('q-m','ss-qm',()=>'Mes');sy.addEventListener('change',()=>{if(!sy.value)sm.value='';renderQF()});sm.addEventListener('change',renderQF);
     msMake('ms-qdiv','División','Todas',renderQF);msMake('ms-qct','Tipo de contenido','Todos',renderQF);
     $('q-pl').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;qP=b.dataset.p;$('q-pl').querySelectorAll('button[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderQF()});
-    $('q-sum').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b||b.disabled)return;qMet=b.dataset.m;renderQF()});
     $('q-n').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;qN=+b.dataset.n;$('q-n').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderQF()});
     $('q-reset').addEventListener('click',()=>{['ms-qdiv','ms-qct'].forEach(id=>{MS[id].sel.clear();msFill(id,MS[id].vals)});$('q-qc').value='';$('q-qp').value='';$('q-m').value='';qA=qB=null;$('qcal-t').textContent='Fechas libres';$('qcal-f').classList.remove('on');renderQF()});
     campSearch('q-qc','q-qcl',()=>qBase(true),renderQF,renderQF);campSearch('q-qp','q-qpl',()=>qBase(true),renderQF,renderQF,prodsOf,'productos')}
@@ -1309,29 +1311,24 @@ function qBest(an){const c=[];an.dims.forEach(D=>D.vals.forEach(x=>{if(x.nt>=2&&
 const qPc=v=>Math.round(v*100)+'%';
 function renderQF(){if(!ALLD.length)return;if(!qInit||!$('q-y').options.length)qSetup();
   $('q-m').disabled=!!qA||!$('q-y').value;$('q-y').disabled=!!qA;ssAll();
-  const rows=qBase(),pn=(QPL.find(([p])=>p===qP)||[,''])[1],an={};Object.keys(QM).forEach(k=>an[k]=qAnalyze(rows,k));
-  if(!an[qMet].rs.length){const f=Object.keys(QM).find(k=>an[k].rs.length);if(f)qMet=f}
-  $('q-sub').textContent=`${pn} · ${rows.length} posteos con estos filtros. Compara el 20% con mejor resultado contra el total.`;
-  $('q-sum').innerHTML=Object.entries(QM).map(([k,M])=>{const a=an[k],b=qBest(a);
-    return `<button type="button" role="tab" data-m="${k}" aria-selected="${k===qMet}"${a.rs.length?'':' disabled'}><span class="h">${ic(M.i)}Qué funciona para ${M.l}</span>
-    <span class="v">${a.rs.length?`Promedio <b>${M.f(mean(a.rs.map(r=>r[k])))}</b> · Mejor <b>${M.f(a.rs[0][k])}</b>`:k==='vtr'?'No hay videos con VTR':'Sin datos'}</span>
-    <span class="r">${a.rs.length<5?(a.rs.length?'Pocos posteos para sacar patrones.':''):b.length?b.map(x=>`<em>${esc(x.v)}</em> (${esc(x.l.toLowerCase())}): ${qPc(x.st)} del top vs ${qPc(x.sa)} del total`).join('<br>'):'Sin un patrón claro: los mejores se parecen al resto.'}</span></button>`}).join('');
-  const M=QM[qMet],a=an[qMet];
-  $('q-ph').textContent=`Qué tienen en común los mejores posteos por ${M.l}`;
-  $('q-pn').innerHTML=a.rs.length<5?'Hay muy pocos posteos con estos filtros para comparar. Amplía las fechas o quita filtros.':`Top ${a.top.length} de ${a.rs.length} posteos por ${M.l}. La barra es qué parte del top tiene cada característica; la línea, qué parte del total. Si la barra pasa la línea, esa característica aparece más en los ganadores.<span class="qleg"><span><i></i>% del top</span><span><s></s>% del total</span><span><b style="color:#16a34a">×1.5</b> veces más frecuente en el top</span></span>`;
-  $('q-pat').innerHTML=a.rs.length<5?'':a.dims.map(D=>`<div><h4>${esc(D.l)}</h4>${D.vals.slice(0,4).map(x=>`<div class="qrow" title="${esc(x.v)}: ${x.nt} posteos en el top · ${M.l} promedio ${M.f(x.avg)}"><span class="n">${esc(x.v)}</span><span class="qbar"><i style="width:${(x.st*100).toFixed(1)}%"></i><s style="left:calc(${(x.sa*100).toFixed(1)}% - 1px)"></s></span><span class="lf${x.lift>=1.15&&x.nt>=2?' up':''}">${x.nt?'×'+x.lift.toFixed(1):'—'}</span></div>`).join('')}</div>`).join('');
-  $('q-th').textContent=`Top ${Math.min(qN,a.rs.length)} posteos por ${M.l} · ${pn}`;
-  const t=a.rs.slice(0,qN),key=qP+qMet+t.map(r=>r.link).join('|');if(key===qTopKey)return;qTopKey=key;
-  if(!t.length){$('q-tops').innerHTML='<p class="sub2">No hay posteos con estos filtros.</p>';return}
-  $('q-tops').innerHTML=t.map((r,i)=>{const u=embedUrl(r),eh=u?(r.p==='TT'?'580px':'460px'):'140px';return `<article class="tc" style="--eh:${eh}">
-    <div class="emb"><span class="rk">${i+1}</span>${u?`<iframe src="${esc(u)}" loading="lazy" scrolling="no" title="Posteo ${i+1}"></iframe>`:`<div class="noemb">Vista previa no disponible para ${esc(pn)}. Abre el posteo para verlo.</div>`}</div>
-    <div class="info"><div class="big">${M.f(r[qMet])} <small>${M.l}</small></div>
-    <div class="meta">Alcance: <b>${kfmt(r.reach)}</b> · Interacciones: <b>${r.int!=null?nf.format(r.int):'—'}</b></div>
-    <div class="meta">ER: <b>${cP(r.er)}</b> · VTR: <b>${vtrTxt(r)}</b> · ${esc(fd(r.d))}</div>
-    ${r.txt?`<p class="cp">${esc(r.txt)}</p>`:''}
-    <span class="chip">${esc(r.fmt||'—')}</span><span class="chip">${esc(r.cre)}</span><span class="chip">${esc(r.aud)}</span><span class="chip">${esc(r.camp)}</span>
-    <span class="open">Ver posteo ↗</span></div>
-    ${r.link?`<a class="cover" href="${esc(r.link)}" target="_blank" rel="noopener" aria-label="Abrir posteo ${i+1}"></a>`:''}</article>`}).join('')}
+  const rows=qBase(),pn=(QPL.find(([p])=>p===qP)||[,''])[1];
+  $('q-sub').textContent=`${pn} · ${rows.length} posteos`;
+  const cols=Object.entries(QM).map(([k,M])=>{const a=qAnalyze(rows,k),b=qBest(a)[0];
+    const fm={};a.rs.forEach(r=>{const f=r.fmt||'Sin formato';(fm[f]=fm[f]||[]).push(r[k])});
+    const fms=Object.entries(fm).map(([f,v])=>[f,mean(v)]).sort((x,y)=>y[1]-x[1]);
+    const t=a.rs.slice(0,qN);
+    const card=`<div class="qcard"><span class="h">${ic(M.i)}${M.l}</span>
+      ${a.rs.length?`<span class="v">Promedio <b>${M.f(mean(a.rs.map(r=>r[k])))}</b></span>
+      ${fms.length>1||fms[0]&&fms[0][0]!=='Sin formato'?`<div class="qfm">${fms.map(([f,v])=>`<span>${esc(f)} <b>${M.f(v)}</b></span>`).join('')}</div>`:''}
+      ${a.rs.length>=5&&b?`<span class="r">Funciona: <em>${esc(b.v)}</em> <span style="color:var(--mute)">(${esc(b.l.toLowerCase())})</span></span>`:''}`
+      :`<span class="qna">${k==='vtr'&&rows.length?'No hay videos con VTR.':'Sin posteos con estos filtros.'}</span>`}</div>`;
+    const ex=t.map((r,i)=>{const u=qEmb(r),eh=u?qEH(r):r.img?300:150;
+      return `<article class="qex" style="--eh:${eh}px"><div class="emb"><span class="rk">${i+1}</span>${u?`<iframe src="${esc(u)}" loading="lazy" scrolling="no" title="${esc(M.l)} · posteo ${i+1}"></iframe>`:r.img?`<img src="${esc(r.img)}" alt="" loading="lazy">`:`<div class="noemb">${esc(r.txt||'Abre el posteo para verlo')}</div>`}</div>
+      <div class="ft"><b>${M.f(r[k])}</b><span>${esc(r.fmt||'')} · ${esc(fd(r.d))}</span></div>${r.link?`<a class="cover" href="${esc(r.link)}" target="_blank" rel="noopener" aria-label="Abrir posteo ${i+1} de ${esc(M.l)}"></a>`:''}</article>`}).join('');
+    return {k:k+t.map(r=>r.link).join('|'),h:`<div class="qcol">${card}<div class="qlist">${ex}</div></div>`,card}});
+  const key=qP+qN+cols.map(c=>c.k).join('#');
+  if(key===qTopKey){$('q-cols').querySelectorAll('.qcard').forEach((el,i)=>el.outerHTML=cols[i].card);return}
+  qTopKey=key;$('q-cols').innerHTML=cols.map(c=>c.h).join('')}
 $('qcal-f').onclick=e=>{e.stopPropagation();calOpen('qf')};
 function setView(v){view=v;document.querySelectorAll('.vnav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));$('v-cuad').hidden=v!=='cuad';$('v-kpi').hidden=v!=='kpi';$('v-res').hidden=v!=='res';$('v-camp').hidden=v!=='camp';$('v-qf').hidden=v!=='qf';closeMenus();if(v==='kpi')renderKPI();else if(v==='res')renderRes();else if(v==='camp')renderCamp();else if(v==='qf')renderQF();else{draw()}}
 document.querySelectorAll('.vnav button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
