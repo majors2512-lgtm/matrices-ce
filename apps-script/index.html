@@ -1224,7 +1224,8 @@ $('c-vm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 // Descarga en PowerPoint con gráficas nativas (editables) usando PptxGenJS.
 // La librería va dentro del repo (vendor/) para no depender de un CDN que algunas redes bloquean; los CDN quedan de respaldo.
 const PPTX_SRC=['https://majors2512-lgtm.github.io/matrices-ce/vendor/pptxgen.bundle.js','https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js','https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js'];
-function loadPptx(i=0){return window.PptxGenJS?Promise.resolve():new Promise((ok,ko)=>{const s=document.createElement('script');s.src=PPTX_SRC[i];s.onload=ok;s.onerror=()=>i+1<PPTX_SRC.length?loadPptx(i+1).then(ok,ko):ko(new Error('lib'));document.head.appendChild(s)})}
+function loadPptxGAS(){return window.PptxGenJS?Promise.resolve():new Promise((ok,ko)=>google.script.run.withSuccessHandler(t=>{try{const sc=document.createElement('script');sc.textContent=t;document.head.appendChild(sc);window.PptxGenJS?ok():ko(new Error('lib'))}catch(e){ko(e)}}).withFailureHandler(ko).getLibPPT())}
+function loadPptx(i=0){if(i===0&&!window.PptxGenJS)return loadPptxGAS().catch(()=>loadPptx(1));return window.PptxGenJS?Promise.resolve():new Promise((ok,ko)=>{const s=document.createElement('script');s.src=PPTX_SRC[i];s.onload=ok;s.onerror=()=>i+1<PPTX_SRC.length?loadPptx(i+1).then(ok,ko):ko(new Error('lib'));document.head.appendChild(s)})}
 const pptName=()=>`CE ${CR.camp}${String(CR.camp).includes(CR.y)?'':' '+CR.y}`.replace(/[\\/:*?"<>|]/g,'');
 const enN=new Intl.NumberFormat('en-US'),kE=v=>v==null?'—':v>=1e6?(v/1e6).toFixed(1)+'M':v>=1e3?(v/1e3).toFixed(1)+'K':String(Math.round(v));
 function cBuild(){const P=new PptxGenJS();P.layout='LAYOUT_WIDE';const s=P.addSlide(),F='Arial',NV='1F2F98',W=13.333,R=CR,M=R.M,B=R.B,top=cTop();

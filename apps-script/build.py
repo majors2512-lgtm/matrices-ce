@@ -22,8 +22,12 @@ s = re.sub(r'<link rel="(icon|apple-touch-icon)"[^>]*>\n?', '', s)
 # Logos incrustados (Apps Script no sirve archivos de imagen).
 for f in ('logos-white.png', 'logos.png'):
     s = s.replace(f'src="{f}"', f'src="{data_uri(f)}"')
-# Librería de PowerPoint: desde GitHub Pages y CDN de respaldo.
+# Librería de PowerPoint: va en el archivo "pptx" del proyecto de Apps Script (se pide solo al descargar);
+# GitHub Pages y los CDN quedan de respaldo.
 s = sub("const PPTX_SRC=['vendor/pptxgen.bundle.js',", f"const PPTX_SRC=['{PAGES}vendor/pptxgen.bundle.js',", s)
+s = sub("function loadPptx(i=0){return window.PptxGenJS?Promise.resolve():",
+  "function loadPptxGAS(){return window.PptxGenJS?Promise.resolve():new Promise((ok,ko)=>google.script.run.withSuccessHandler(t=>{try{const sc=document.createElement('script');sc.textContent=t;document.head.appendChild(sc);window.PptxGenJS?ok():ko(new Error('lib'))}catch(e){ko(e)}}).withFailureHandler(ko).getLibPPT())}\n"
+  "function loadPptx(i=0){if(i===0&&!window.PptxGenJS)return loadPptxGAS().catch(()=>loadPptx(1));return window.PptxGenJS?Promise.resolve():", s)
 # Sin selector de diseño de la vista previa.
 s = sub("if(!AUTH.clientId){$('lsw').style.display='flex';", "if(false){$('lsw').style.display='flex';", s)
 # Botón Actualizar: vuelve a pedir los datos a Apps Script.
@@ -54,3 +58,6 @@ loadGAS().catch(()=>{});""" + s[j:]
 out = root / 'apps-script' / 'index.html'
 out.write_text(s, encoding='utf-8')
 print(f'{out.relative_to(root)}: {len(s.encode()):,} bytes')
+lib = (root / 'vendor' / 'pptxgen.bundle.js').read_text(encoding='utf-8')
+(root / 'apps-script' / 'pptx.html').write_text(lib, encoding='utf-8')
+print(f'apps-script/pptx.html: {len(lib.encode()):,} bytes')

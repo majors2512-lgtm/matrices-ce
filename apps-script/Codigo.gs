@@ -65,6 +65,12 @@ function getDatos() {
   return JSON.stringify(out);
 }
 
+/** Devuelve la librería de PowerPoint (archivo "pptx" del proyecto) para el botón Descargar PPT. */
+function getLibPPT() {
+  revisarAcceso_();
+  return HtmlService.createHtmlOutputFromFile('pptx').getContent();
+}
+
 /** Crea un Google Sheet nuevo en el Drive de quien lo pide con el listado de posteos. */
 function crearSheet(matriz, titulo, colPct, colNum) {
   revisarAcceso_();
