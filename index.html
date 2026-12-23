@@ -1144,10 +1144,17 @@ function cSetup(){const ys=[...new Set(ALLD.map(r=>+r.d.slice(0,4)))].sort((a,b)
   sel.innerHTML=ys.map(y=>`<option value="${y}">${y}</option>`).join('');if(ys.map(String).includes(cv))sel.value=cv;
   if(!cInit){cInit=true;ssMake('c-y','ss-cy',()=>'Año');sel.addEventListener('change',renderCamp);
     msMake('ms-cdiv','División','Todas',renderCamp);msMake('ms-cct','Tipo de contenido','Todos',renderCamp);msMake('ms-cph','Fase','Todas',renderCamp)}
-  msFill('ms-cdiv',Object.keys(DIVS).filter(d=>ALLD.some(r=>r.div===d)));msFill('ms-cct',['Local','Global','Regional'].filter(v=>ALLD.some(r=>r.ct===v)));const ph=[...new Set(ALLD.map(cPh).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));msFill('ms-cph',ph);$('ms-cph').hidden=!ph.length;ssAll()}
+  msFill('ms-cdiv',Object.keys(DIVS).filter(d=>ALLD.some(r=>r.div===d)));msFill('ms-cct',['Local','Global','Regional'].filter(v=>ALLD.some(r=>r.ct===v)));ssAll()}
 const cPh=r=>r.phase&&r.phase!=='N/A'?r.phase:'';const inPh=r=>{const s=MS['ms-cph'].sel;return !s.size||s.has(cPh(r))};
+// Opciones de Fase: solo las de la campaña elegida (sin campaña, las del año). Al cambiar de campaña se quitan las fases marcadas de la anterior.
+let cPhCamp='';
+function cPhFill(rows,camp){const st=MS['ms-cph'],ph=[...new Set(rows.map(cPh).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
+  const moved=cPhCamp&&cPhCamp!==camp;cPhCamp=camp;if(moved)st.sel.clear();
+  if(moved||ph.join('|')!==st.vals.join('|'))msFill('ms-cph',ph);$('ms-cph').hidden=!ph.length}
 const cYear=()=>+$('c-y').value;
-function cBase(){if(!$('c-y').options.length)return [];const y=cYear();return ALLD.filter(r=>+r.d.slice(0,4)===y).filter(inSet('ms-cdiv','div')).filter(inSet('ms-cct','ct')).filter(inPh)}
+// Posteos del año con división y tipo de contenido, antes de filtrar por fase.
+function cBaseAll(){if(!$('c-y').options.length)return [];const y=cYear();return ALLD.filter(r=>+r.d.slice(0,4)===y).filter(inSet('ms-cdiv','div')).filter(inSet('ms-cct','ct'))}
+const cBase=()=>cBaseAll().filter(inPh);
 function cMetrics(rows){const v=rows.filter(r=>isVid(r)&&r.vtr!=null&&r.vtr>0),e=rows.filter(r=>r.er!=null);
   return{n:rows.length,reach:sum(rows.map(r=>r.reach)),int:sum(rows.map(r=>r.int)),views:sum(rows.map(r=>r.views)),er:mean(e.map(r=>r.er)),vtr:mean(v.map(r=>r.vtr))}}
 // Comparar contra: una campaña (cualquier año) o los posteos que hablan del mismo producto (fuera de esta campaña). Respeta división, tipo de contenido y fase.
@@ -1193,7 +1200,8 @@ const cTop=()=>[...CC.ig,...CC.tt].filter(o=>cPick.has(o.r.link)).map(o=>o.r);
 const cOff=new Set();let cOffCamp='',CALL=[],cTopKey='';
 const cKey=r=>r.link||r.d+'|'+r.p+'|'+r.txt;
 function renderCamp(){if(!ALLD.length)return;if(!$('c-y').options.length)cSetup();ssAll();
-  const base=cBase(),res=cResolve(base),y=cYear();$('c-msg').textContent='';
+  const all=cBaseAll(),found=cResolve(all).camp||'';cPhFill(found?all.filter(r=>r.camp===found):all,found);
+  const base=all.filter(inPh),res=found?{camp:found}:cResolve(base),y=cYear();$('c-msg').textContent='';
   if(!res.camp){CR=null;cTopKey='';CALL=[];$('c-ttl').textContent='Reporte de campaña';$('c-sub').textContent=`${y} MKT CE · elige una campaña`;$('c-ppt').disabled=true;
     $('c-body').innerHTML=`<section class="card"><h3 style="margin:0;font-size:15px">${$('c-qc').value.trim()?'Varias campañas coinciden':'Elige una campaña'}</h3><p class="sub">Escribe en el buscador o elige una de las campañas con más alcance en ${y}.</p><div class="cpk">${res.list.length?res.list.map(c=>`<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join(''):'<span class="na2">Sin campañas con estos filtros.</span>'}</div></section>`;return}
   const camp=res.camp;if(camp!==cOffCamp){cOffCamp=camp;cOff.clear()}
@@ -1233,7 +1241,7 @@ $('c-body').addEventListener('change',e=>{const i=e.target.closest('.csel');if(!
 $('c-body').addEventListener('change',e=>{const i=e.target.closest('.pick input');if(!i)return;const l=i.dataset.l;
   if(i.checked){if(cPick.size>=5){i.checked=false;$('c-msg').textContent='Máximo 5 posteos en el top.';return}cPick.add(l)}else cPick.delete(l);
   i.closest('.tc').classList.toggle('off',!i.checked);$('c-msg').textContent='';$('c-toph').textContent=`Top ${cTop().length}`});
-campSearch('c-qc','c-qcl',()=>cBase(),renderCamp,renderCamp);
+campSearch('c-qc','c-qcl',()=>cBaseAll(),renderCamp,renderCamp);
 campSearch('c-vs','c-vsl',()=>ALLD,()=>CALL.length?cDraw():renderCamp(),()=>CALL.length?cDraw():renderCamp(),r=>cVals(r),'coincidencias');
 $('c-vm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cVM=b.dataset.m;document.querySelectorAll('#c-vm button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   $('c-vs').value='';$('c-vs').placeholder=cVM==='prod'?'Elige producto (opcional)':'Elige campaña (opcional)';if(CALL.length)cDraw()});
